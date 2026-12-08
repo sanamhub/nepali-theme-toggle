@@ -44,23 +44,7 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-text">
-        <h1 id="hero-title">The theme toggle from Nepal's&nbsp;flag</h1>
-        <p class="lede">
-          The sun for light, the moon for dark, drawn to the construction in Nepal's constitution. One web component
-          for any framework, with React bindings, a shadcn/ui item, and no flash of the wrong theme on load.
-        </p>
-        <div class="get">
-          <div class="cmd">
-            <code>npm i nepali-theme-toggle</code>
-            <button class="copy" type="button" data-copy="npm i nepali-theme-toggle">Copy</button>
-          </div>
-          <a class="button" href="#agents">Set it up with your AI agent</a>
-        </div>
-        <p class="meta">
-          Version 1.0.0, MIT. About 6 KB gzipped, no dependencies. <a href={NPM}>npm</a>, <a href={REPO}>source</a>.
-        </p>
-      </div>
+      <h1 id="hero-title" class="hero-title">The theme toggle from Nepal's&nbsp;flag</h1>
 
       <div class="stage" data-stage>
         <div class="stage-sky" aria-hidden="true">
@@ -84,6 +68,23 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
             ))
           }
         </fieldset>
+      </div>
+
+      <div class="hero-text">
+        <p class="lede">
+          The sun for light, the moon for dark, drawn to the construction in Nepal's constitution. One web component
+          for any framework, with React bindings, a shadcn/ui item, and no flash of the wrong theme on load.
+        </p>
+        <div class="get">
+          <div class="cmd">
+            <code>npm i nepali-theme-toggle</code>
+            <button class="copy" type="button" data-copy="npm i nepali-theme-toggle">Copy</button>
+          </div>
+          <a class="button" href="#agents">Set it up with your AI agent</a>
+        </div>
+        <p class="meta">
+          Version 1.0.0, MIT. About 6 KB gzipped, no dependencies. <a href={NPM}>npm</a>, <a href={REPO}>source</a>.
+        </p>
       </div>
     </section>
 

@@ -181,18 +181,38 @@ pre {
 }
 
 /* Hero */
+/* The title comes first in the source and the stage second, so on a phone the toggle sits right
+   under the title, above the fold. On wide screens the text column wraps around the stage. */
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    ". stage"
+    "title stage"
+    "text stage"
+    ". stage";
+  column-gap: clamp(2rem, 5vw, 4.5rem);
   max-width: var(--wide);
   margin: 0 auto;
   padding: clamp(2rem, 6vw, 5rem) var(--gutter) clamp(3rem, 7vw, 6rem);
 }
+.hero-title {
+  grid-area: title;
+}
+.hero .stage {
+  grid-area: stage;
+}
+.hero-text {
+  grid-area: text;
+}
 @media (max-width: 58rem) {
   .hero {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "title" "stage" "text";
+    row-gap: 1.5rem;
+    padding-top: clamp(1.25rem, 5vw, 2.5rem);
   }
 }
 h1 {
@@ -391,6 +411,34 @@ h1 {
 :root[data-theme="dark"] .w-night {
   opacity: 1;
   transform: none;
+}
+
+@media (max-width: 40rem) {
+  .stage {
+    min-height: 0;
+    border-radius: 22px;
+  }
+  .stage-toggle {
+    gap: 0.75rem;
+    padding: 1.75rem 1rem 0.9rem;
+  }
+  .giant {
+    --ntt-size: 4rem;
+  }
+  .picker {
+    padding: 0.85rem 0.75rem 1rem;
+  }
+  .picker span {
+    min-height: 2.75rem;
+    padding: 0 0.8rem;
+  }
+  .hero .lede {
+    margin-top: 0;
+    font-size: var(--step-0);
+  }
+  .hero .get {
+    margin-top: 1.25rem;
+  }
 }
 
 /* Pill radios: the transition picker and the playground's controls. */
