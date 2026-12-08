@@ -12,3 +12,15 @@ agree on the shape before you write it.
    category at 100.
 5. Use [Conventional Commits](https://www.conventionalcommits.org/) and add a line to
    `CHANGELOG.md` under Unreleased for anything a user of the package would notice.
+
+## Releasing
+
+1. Set the version in `packages/nepali-theme-toggle/package.json` and move the Unreleased notes in
+   `CHANGELOG.md` under a `## [X.Y.Z] - YYYY-MM-DD` heading. Merge that to main.
+2. Tag the merge commit `vX.Y.Z` on main and push the tag. The `release` workflow checks the tag,
+   tests and builds, publishes to npm through trusted publishing (provenance included, no token),
+   and opens the GitHub release. A pre-release version goes to the `next` dist-tag.
+3. The site deploys from main by itself, and its snippets load `nepali-theme-toggle@1` from
+   jsDelivr, so a new 1.x reaches them without a site change.
+
+If a publish fails, fix forward with a new patch version: npm never takes back a version number.
