@@ -1,13 +1,129 @@
 ---
+// Not found: the page is in load-shedding. The bulb is lit in the light theme and dark in the dark
+// one, and the toggle here turns the page with the load-shedding flicker. It still brings no page.
+import { renderToggle } from "nepali-theme-toggle";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { NE } from "../data/nepali";
 import Base from "../layouts/Base.astro";
 ---
 
-<Base noindex>
-  <main class="section" style="border:0;min-height:70vh">
-    <h1>Not here</h1>
-    <p class="lede">This page does not exist. The toggle, the playground and the docs are all on the <a href="/">home page</a>.</p>
+<Base title="Page not found: Nepali Theme Toggle" noindex>
+  <Header transition="batti" />
+  <main id="main" class="lost">
+    <svg class="bulb" viewBox="0 0 120 210" aria-hidden="true">
+      <circle class="bulb-halo" cx="60" cy="140" r="58"></circle>
+      <path class="bulb-wire" d="M60 0V46"></path>
+      <rect class="bulb-cap" x="47" y="44" width="26" height="24" rx="3"></rect>
+      <path class="bulb-glass" d="M48 68H72C72 86 96 98 96 130C96 154 80 172 60 172C40 172 24 154 24 130C24 98 48 86 48 68Z"
+      ></path>
+      <path class="bulb-filament" d="M53 70V108L56.5 116L60 108L63.5 116L67 108V70"></path>
+    </svg>
+    <p class="lost-ne" lang="ne">{NE.loadShedding}</p>
+    <h1>This page is in load-shedding</h1>
+    <p class="lede">There is nothing at this address. The switch works, but it will not bring the page back.</p>
+    <div class="lost-actions">
+      <Fragment set:html={renderToggle({ size: "lg", transition: "batti", label: "Dark theme" })} />
+      <a class="button" href="/">Go to the home page</a>
+    </div>
   </main>
+  <Footer />
   <script>
-    import "nepali-theme-toggle/define";
+    import "../scripts/guide";
   </script>
 </Base>
+
+<style>
+  .lost {
+    display: grid;
+    justify-items: center;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 3rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+    text-align: center;
+  }
+  .lost .lede {
+    margin-inline: auto;
+  }
+  .lost-ne {
+    margin: 0.5rem 0 0.75rem;
+    color: var(--ink-2);
+    font-family: var(--font-deva), var(--font);
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+  .lost-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem 1.5rem;
+    margin-top: 2rem;
+  }
+  .bulb {
+    width: clamp(6rem, 18vw, 8.5rem);
+    overflow: visible;
+    transform-origin: 50% 0;
+  }
+  .bulb-wire {
+    stroke: var(--rule-strong);
+    stroke-width: 2;
+  }
+  .bulb-cap {
+    fill: var(--ink-2);
+  }
+  .bulb-glass,
+  .bulb-filament,
+  .bulb-halo {
+    transition:
+      fill 0.5s ease,
+      stroke 0.5s ease,
+      opacity 0.5s ease;
+  }
+  .bulb-glass {
+    fill: #ffe7a3;
+    stroke: #e8b84a;
+    stroke-width: 2;
+  }
+  .bulb-filament {
+    fill: none;
+    stroke: #d98e04;
+    stroke-width: 2.5;
+    stroke-linejoin: round;
+  }
+  .bulb-halo {
+    fill: #ffd25e;
+    opacity: 0.35;
+    filter: blur(14px);
+  }
+  :root[data-theme="dark"] .bulb-glass {
+    fill: color-mix(in srgb, var(--ink) 8%, transparent);
+    stroke: var(--rule-strong);
+  }
+  :root[data-theme="dark"] .bulb-filament {
+    stroke: var(--ink-2);
+  }
+  :root[data-theme="dark"] .bulb-halo {
+    opacity: 0;
+  }
+  /* The one moment: the bulb sways once on its wire. */
+  @media (prefers-reduced-motion: no-preference) {
+    .bulb {
+      animation: sway 2.4s cubic-bezier(0.3, 0.6, 0.4, 1) 0.2s both;
+    }
+  }
+  @keyframes sway {
+    0% {
+      rotate: 9deg;
+    }
+    35% {
+      rotate: -6deg;
+    }
+    65% {
+      rotate: 3deg;
+    }
+    100% {
+      rotate: 0deg;
+    }
+  }
+</style>

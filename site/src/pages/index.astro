@@ -1,8 +1,10 @@
 ---
 // The one page. Every toggle on it is the real element, drawn on the server (renderToggle) so it
 // is in place before any script, then upgraded by src/scripts/page.ts.
-import { renderToggle, themeScript } from "nepali-theme-toggle";
+import { renderToggle } from "nepali-theme-toggle";
+import Footer from "../components/Footer.astro";
 import Glyph from "../components/Glyph.astro";
+import Header from "../components/Header.astro";
 import Base from "../layouts/Base.astro";
 import {
   AGENT_PROMPT,
@@ -10,6 +12,7 @@ import {
   FAQ,
   FEATURES,
   FRAMEWORKS,
+  FUN_INFO,
   NPM,
   REGISTRY_ITEM,
   REPO,
@@ -19,29 +22,17 @@ import {
   VARIANTS,
   VERSION,
 } from "../data/content";
+import { headBytes } from "../data/markdown";
 import { NE } from "../data/nepali";
+import { homeGraph } from "../data/schema";
 
 const T = (options: Parameters<typeof renderToggle>[0]) =>
   renderToggle({ transition: DEFAULT_CHOICE.transition, ...options });
 const first = snippet("html", DEFAULT_CHOICE);
-const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).length;
 ---
 
-<Base>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="top">
-    <a class="brand" href="/" aria-label="Nepali Theme Toggle, home">
-      <Glyph name="flag" class="brand-flag" />
-      <span class="brand-name">nepali-theme-toggle</span>
-      <span class="brand-ne" lang="ne">{NE.name}</span>
-    </a>
-    <nav aria-label="Site">
-      <a href="#playground">Playground</a>
-      <a href="#api">API</a>
-      <a href={REPO}>GitHub</a>
-      <Fragment set:html={T({ label: "Dark theme", attributes: { class: "top-toggle" } })} />
-    </nav>
-  </header>
+<Base graph={homeGraph()} markdown="/index.md">
+  <Header home />
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
@@ -68,6 +59,16 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
               </label>
             ))
           }
+          <div class="picker-fun">
+            {
+              FUN_INFO.map((f) => (
+                <label>
+                  <input type="radio" name="page-transition" value={f.id} aria-label={`${f.name}, just for fun`} />
+                  <span lang="ne">{NE[f.id]}</span>
+                </label>
+              ))
+            }
+          </div>
         </fieldset>
       </div>
 
@@ -176,6 +177,29 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
           ))
         }
       </ul>
+      <div class="fun">
+        <h3>Just for fun</h3>
+        <p>
+          Four more, from Nepal's feeds. They live on this site only, not in the package: each is a few dozen lines
+          with <code>defineTransition</code>, and so can yours be.
+        </p>
+        <ul class="fun-list">
+          {
+            FUN_INFO.map((f) => (
+              <li>
+                <span class="fun-ne" lang="ne" aria-hidden="true">{NE[f.id]}</span>
+                <div>
+                  <h4>{f.name}</h4>
+                  <p>{f.text}</p>
+                  <button class="text-button" type="button" data-play={f.id}>
+                    Try {f.name.toLowerCase()} on this page
+                  </button>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </section>
 
     <section id="playground" class="section playground" aria-labelledby="playground-title">
@@ -207,15 +231,15 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
             <legend>Colour</legend>
             {(
               [
-                ["", "Flag crimson", "#dc143c"],
-                ["#003893", "Flag blue", "#003893"],
-                ["#0f766e", "Rhododendron leaf", "#0f766e"],
-                ["#1f2937", "Ink", "#1f2937"],
+                ["", "Flag crimson", "crimson"],
+                ["#003893", "Flag blue", "blue"],
+                ["#0f766e", "Rhododendron leaf", "leaf"],
+                ["#1f2937", "Ink", "ink"],
               ] as const
             ).map(([value, name, swatch]) => (
               <label class="swatch-label">
                 <input type="radio" name="colour" value={value} checked={value === ""} />
-                <span><i class="swatch" style={`background:${swatch}`} />{name}</span>
+                <span><i class={`swatch swatch-${swatch}`} />{name}</span>
               </label>
             ))}
           </fieldset>
@@ -248,16 +272,37 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
         <h2 id="features-title">The details are done</h2>
         <p>The parts of a theme switch that usually get left for later.</p>
       </div>
-      <dl class="features">
+      <ul class="features">
         {
-          FEATURES.map(([term, text]) => (
-            <div>
-              <dt>{term}</dt>
-              <dd>{term === "No flash on load" ? text.replace("600-byte", `${headBytes}-byte`) : text}</dd>
-            </div>
-          ))
+          FEATURES.map(({ term, short, proof }) => {
+            const fill = (value: string) => value.replace("{head}", String(headBytes));
+            return (
+              <li>
+                <div class="proof" aria-hidden={proof.kind === "live" ? undefined : "true"}>
+                  {proof.kind === "code" && proof.items.map((item) => <code>{fill(item)}</code>)}
+                  {proof.kind === "keys" && proof.items.map((item) => <kbd>{item}</kbd>)}
+                  {proof.kind === "figure" && (
+                    <span class="figure">
+                      {proof.value}
+                      <small>{proof.unit}</small>
+                    </span>
+                  )}
+                  {proof.kind === "live" && (
+                    <Fragment
+                      set:html={
+                        renderToggle({ size: "sm", label: "Dark theme" }) +
+                        renderToggle({ size: "sm", variant: "segmented" })
+                      }
+                    />
+                  )}
+                </div>
+                <h3>{term}</h3>
+                <p>{short}</p>
+              </li>
+            );
+          })
         }
-      </dl>
+      </ul>
     </section>
 
     <section id="agents" class="section agents" aria-labelledby="agents-title">
@@ -368,26 +413,7 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="foot-main">
-      <Glyph name="flag" class="foot-flag" />
-      <div>
-        <p class="foot-ne" lang="ne">{NE.fromFlag}</p>
-        <p class="foot-credit">
-          Made with <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><path
-              d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z"
-            ></path></svg> by <a href="https://github.com/sanamhub">Sanam Pakuwal</a>, first for{" "}
-          <a href="https://nepdate.com">nepdate.com</a>. MIT license.
-        </p>
-      </div>
-    </div>
-    <nav class="foot-links" aria-label="Project links">
-      <a href={REPO}>GitHub</a>
-      <a href={NPM}>npm</a>
-      <a href="/llms.txt">llms.txt</a>
-      <a href="/index.md">Markdown</a>
-    </nav>
-  </footer>
+  <Footer />
 
   <script>
     import "../scripts/page";
