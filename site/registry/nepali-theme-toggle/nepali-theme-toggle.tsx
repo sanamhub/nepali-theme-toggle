@@ -55,6 +55,10 @@ export interface NepaliThemeToggleProps {
   variant?: "switch" | "button" | "segmented" | "flag";
   size?: keyof typeof SIZES;
   transition?: ThemeTransition;
+  /** The page transition's length in milliseconds. Default per transition, or --ntt-page-duration. */
+  duration?: number;
+  /** The page transition's easing, any CSS easing function. Default per transition, or --ntt-page-ease. */
+  easing?: string;
   /** The accessible name. Default "Dark theme" ("Theme" for the segmented variant). */
   label?: string;
   className?: string;
@@ -64,6 +68,8 @@ export function NepaliThemeToggle({
   variant = "switch",
   size = "md",
   transition = "fade",
+  duration,
+  easing,
   label,
   className,
 }: NepaliThemeToggleProps) {
@@ -80,7 +86,7 @@ export function NepaliThemeToggle({
     // next-themes applies the class in an effect, so flush it inside the transition's update.
     const update = () => flushSync(() => setTheme(next));
     if (to === resolvedTheme) return update();
-    void runThemeTransition(transition, update, { from, to });
+    void runThemeTransition(transition, update, { from, to, duration, easing });
   };
   const flip = (event: React.MouseEvent<HTMLElement>) => pick(dark ? "light" : "dark", event.currentTarget);
 

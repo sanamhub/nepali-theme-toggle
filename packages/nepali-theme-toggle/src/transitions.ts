@@ -48,15 +48,18 @@ export interface TransitionOptions {
   to?: "light" | "dark";
   /** Milliseconds. Default per transition, see `DEFAULT_DURATION`. */
   duration?: number;
+  /** A CSS easing function, such as `"linear"` or `"cubic-bezier(.4, 0, .2, 1)"`. Default per transition. */
+  easing?: string;
   /** An element to lift out of the page's snapshot, so it animates live above the transition. */
   lift?: HTMLElement;
 }
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
+const FLAG_EASE = "cubic-bezier(0.65, 0, 0.35, 1)";
 // The clip transitions draw the new page over the old one without the default crossfade.
 const CSS = `html.ntt-clip::view-transition-old(root),html.ntt-clip::view-transition-new(root){animation:none;mix-blend-mode:normal}
 html.ntt-clip::view-transition-new(root){z-index:2}
-html.ntt-fade::view-transition-old(root),html.ntt-fade::view-transition-new(root){animation-duration:var(--ntt-vt-duration,400ms);animation-timing-function:ease}
+html.ntt-fade::view-transition-old(root),html.ntt-fade::view-transition-new(root){animation-duration:var(--ntt-vt-duration,400ms);animation-timing-function:var(--ntt-vt-easing,ease)}
 ::view-transition-group(ntt-lifted),::view-transition-new(ntt-lifted){animation:none}
 ::view-transition-old(ntt-lifted){display:none}
 ::view-transition-group(ntt-lifted){z-index:3}`;
@@ -114,9 +117,11 @@ export async function runTransition(
   ensureStyle();
   const root = document.documentElement;
   const duration = options.duration ?? DEFAULT_DURATION[builtIn];
+  const easing = options.easing ?? (builtIn === "fade" ? "ease" : builtIn === "flag" ? FLAG_EASE : EASE);
   root.classList.remove("ntt-fade", "ntt-clip");
   root.classList.add(builtIn === "fade" ? "ntt-fade" : "ntt-clip");
   root.style.setProperty("--ntt-vt-duration", `${duration}ms`);
+  root.style.setProperty("--ntt-vt-easing", easing);
   // Two elements with the same view-transition-name would make the browser skip the transition.
   if (lifted && lifted !== options.lift) lifted.style.viewTransitionName = "";
   lifted = options.lift;
@@ -131,7 +136,7 @@ export async function runTransition(
         { clipPath: frames },
         {
           duration,
-          easing: builtIn === "flag" ? "cubic-bezier(0.65, 0, 0.35, 1)" : EASE,
+          easing,
           pseudoElement: "::view-transition-new(root)",
         },
       );
@@ -143,6 +148,7 @@ export async function runTransition(
     if (id === latest) {
       root.classList.remove("ntt-fade", "ntt-clip");
       root.style.removeProperty("--ntt-vt-duration");
+      root.style.removeProperty("--ntt-vt-easing");
       if (lifted) lifted.style.viewTransitionName = "";
       lifted = undefined;
     }

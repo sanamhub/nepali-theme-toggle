@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test } from "bun:test";
+import { pageTiming } from "../src/element.ts";
 import {
   defineNepaliThemeToggle,
   defineTransition,
@@ -281,6 +282,35 @@ describe("runTransition", () => {
     await runTransition("circle", () => calls++);
     await runTransition("unknown", () => calls++);
     expect(calls).toBe(3);
+  });
+});
+
+describe("page transition timing", () => {
+  test("is the transition's own without attributes or custom properties", () => {
+    const element = document.createElement("nepali-theme-toggle");
+    document.body.append(element);
+    expect(pageTiming(element)).toEqual({ duration: undefined, easing: undefined });
+  });
+
+  // The test DOM does not inherit custom properties, so they are set on the element; browsers
+  // inherit them from :root as usual.
+  test("reads the custom properties, in milliseconds or seconds", () => {
+    const element = document.createElement("nepali-theme-toggle");
+    element.style.setProperty("--ntt-page-duration", "0.3s");
+    element.style.setProperty("--ntt-page-ease", "linear");
+    document.body.append(element);
+    expect(pageTiming(element)).toEqual({ duration: 300, easing: "linear" });
+  });
+
+  test("the attributes win, and a value it cannot read is left out", () => {
+    const element = document.createElement("nepali-theme-toggle");
+    element.style.setProperty("--ntt-page-duration", "300ms");
+    element.setAttribute("duration", "800");
+    element.setAttribute("easing", "ease-in-out");
+    document.body.append(element);
+    expect(pageTiming(element)).toEqual({ duration: 800, easing: "ease-in-out" });
+    element.setAttribute("duration", "slow");
+    expect(pageTiming(element).duration).toBeUndefined();
   });
 });
 

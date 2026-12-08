@@ -222,7 +222,6 @@ export class NepaliThemeToggle extends Base {
     const before = controller.resolved;
     const after = preference === "system" ? null : preference;
     const box = this.getBoundingClientRect();
-    const duration = Number(this.getAttribute("duration")) || undefined;
     const update = () => controller.set(preference);
     // Nothing on the page changes colour (the same theme, or system resolving to the same one):
     // no page transition, just the toggle's own movement.
@@ -230,10 +229,27 @@ export class NepaliThemeToggle extends Base {
     await runTransition(this.transition, update, {
       origin: { x: box.left + box.width / 2, y: box.top + box.height / 2 },
       to: after ?? predicted(preference),
-      duration,
+      ...pageTiming(this),
       lift: this,
     });
   }
+}
+
+/**
+ * The page transition's timing: the `duration` and `easing` attributes, else the inherited
+ * `--ntt-page-duration` and `--ntt-page-ease` custom properties, else the transition's own.
+ */
+export function pageTiming(element: Element): { duration?: number; easing?: string } {
+  const style = getComputedStyle(element);
+  const duration = milliseconds(element.getAttribute("duration") ?? style.getPropertyValue("--ntt-page-duration"));
+  const easing = (element.getAttribute("easing") || style.getPropertyValue("--ntt-page-ease")).trim();
+  return { duration, easing: easing || undefined };
+}
+
+// "600", "600ms" or "0.6s" as milliseconds; anything else is no value.
+function milliseconds(value: string): number | undefined {
+  const match = /^\s*(\d+(?:\.\d+)?|\.\d+)(ms|s)?\s*$/.exec(value);
+  return match ? Number(match[1]) * (match[2] === "s" ? 1000 : 1) : undefined;
 }
 
 function predicted(preference: Preference): "light" | "dark" {

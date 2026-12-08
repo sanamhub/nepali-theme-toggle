@@ -15,6 +15,9 @@ All notable changes to the `nepali-theme-toggle` package. The format follows
 - `ThemeController.destroy()`, which removes its listeners and observer.
 - `renderToggle({ nonce })`, for the `<style>` in a server-rendered toggle under a strict CSP.
 - `shadowMarkup` and `markupKey`, the shadow root's markup without styles and its identity.
+- The page transition's timing from CSS: `--ntt-page-duration` and `--ntt-page-ease` inherit, so
+  one rule sets every toggle. An `easing` attribute, React prop and `runTransition` option join
+  `duration`; attributes win over the custom properties.
 - `STYLES`, the element's CSS, for a CSP hash of a server-rendered toggle's style.
 
 ### Changed

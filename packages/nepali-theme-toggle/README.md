@@ -58,7 +58,8 @@ Two things are inline and take a nonce: the head script (`themeScriptTag(options
 | `variant`                                   | `switch`, `button`, `segmented`, `flag`                | `switch`                             |
 | `size`                                      | `sm` (24 px), `md` (32 px), `lg` (40 px), `xl` (56 px) | `md`                                 |
 | `transition`                                | `none`, `fade`, `circle`, `sunrise`, `flag`, or yours  | `fade`                               |
-| `duration`                                  | milliseconds                                           | per transition                       |
+| `duration`                                  | the page transition's length in milliseconds           | per transition                       |
+| `easing`                                    | the page transition's easing, any CSS easing function  | per transition                       |
 | `attribute`                                 | `data-theme`, any `data-*` name, or `class`            | `data-theme`                         |
 | `storage-key`                               | the localStorage key                                   | `theme`                              |
 | `default-preference`                        | `light`, `dark`, `system`                              | `system`                             |
@@ -78,6 +79,20 @@ Use the same `storage-key` and `attribute` on the head script and on every toggl
 | `--ntt-track`, `--ntt-border`  | the track                            | from `currentColor` |
 | `--ntt-ring`                   | the focus ring                       | `currentColor`      |
 | `--ntt-duration`, `--ntt-ease` | the knob's movement                  | `450ms`, ease out   |
+| `--ntt-page-duration`          | the page transition's length         | per transition      |
+| `--ntt-page-ease`              | the page transition's easing         | per transition      |
+
+The custom properties inherit, so one rule sets every toggle on the site. The page transition's
+attributes win over its custom properties:
+
+```css
+:root {
+  --ntt-page-duration: 300ms;
+  --ntt-page-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+```
+
+The defaults are fade 400 ms, circle 650 ms, sunrise 750 ms and flag 950 ms (`DEFAULT_DURATION`).
 
 Parts for `::part()`: `control`, `track`, `knob`, `sun`, `moon`, `option`, `flag`.
 
@@ -112,19 +127,19 @@ attribute is removed, it puts it back. `controller.destroy()` stops all of that.
 ```ts
 import { defineTransition } from "nepali-theme-toggle";
 
-defineTransition("drop", async (update, { origin }) => {
+defineTransition("drop", async (update, { origin, duration = 600, easing = "ease-out" }) => {
   const transition = document.startViewTransition(update);
   await transition.ready;
   document.documentElement.animate(
     { clipPath: [`circle(0 at ${origin?.x}px 0)`, `circle(150vmax at ${origin?.x}px 0)`] },
-    { duration: 600, pseudoElement: "::view-transition-new(root)" },
+    { duration, easing, pseudoElement: "::view-transition-new(root)" },
   );
   await transition.finished;
 });
 // <nepali-theme-toggle transition="drop">
 ```
 
-A transition must call `update` once. It only runs with view transitions and without reduced
+A transition gets the toggle's `duration` and `easing`, if any, and must call `update` once. It only runs with view transitions and without reduced
 motion; otherwise the theme changes at once. The site's playful page turns are written this way.
 
 ## Browser support

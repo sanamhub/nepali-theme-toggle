@@ -137,6 +137,8 @@ and make the toggle use that library's storage key (`storage-key="..."`).
 | `label`                                    | accessible name                                                        | `Dark theme` |
 
 Colours: `--ntt-crimson` (knob), `--ntt-blue` (flag border, button ring), `--ntt-emblem` (sun and moon).
+Page transition timing: `duration` (ms) and `easing` attributes, or `--ntt-page-duration` and
+`--ntt-page-ease` on `:root` for every toggle.
 The track takes its colour from `currentColor`, so it fits light and dark headers without changes.
 
 Pick `switch` for most headers, `button` where space is tight, `segmented` when the site should offer
