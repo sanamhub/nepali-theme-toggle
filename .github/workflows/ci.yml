@@ -31,6 +31,8 @@ jobs:
         run: bun run test
       - name: Build the package, the registry and the site
         run: bun run build
+      - name: Check the package's manifest and exports
+        run: bunx publint packages/nepali-theme-toggle --strict
       - name: Type-check the package, the site and the registry source
         run: |
           bun run typecheck

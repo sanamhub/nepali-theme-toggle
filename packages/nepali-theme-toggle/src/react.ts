@@ -9,7 +9,8 @@ import { themeScript } from "./script.js";
 import { BOX, SIZE_REM, type Size, type Variant } from "./template.js";
 import type { TransitionName } from "./transitions.js";
 
-export interface NepaliThemeToggleProps extends ThemeOptions {
+// The element always writes color-scheme, so that option is not a prop.
+export interface NepaliThemeToggleProps extends Omit<ThemeOptions, "colorScheme"> {
   variant?: Variant;
   size?: Size;
   transition?: TransitionName;
@@ -22,6 +23,7 @@ export interface NepaliThemeToggleProps extends ThemeOptions {
   className?: string;
   style?: CSSProperties;
   id?: string;
+  /** Called on every theme change, from this toggle, another toggle, another tab or the system. */
   onThemeChange?: (state: ThemeState) => void;
 }
 
@@ -99,8 +101,18 @@ export function useTheme(options: ThemeOptions = {}) {
   };
 }
 
-/** The no-flash script. Render it in <head>, before your stylesheets, with the same options as the toggles. */
+/**
+ * The no-flash script. Render it in <head>, before your stylesheets, with the same options as the
+ * toggles, and add `suppressHydrationWarning` to <html>. The server sends it as a script, which runs
+ * before the first paint; on the client it renders as `text/plain`, so React neither runs it again
+ * nor warns about a script tag.
+ */
 export function ThemeScript(props: ThemeOptions & { nonce?: string }) {
   const { nonce, ...options } = props;
-  return createElement("script", { nonce, dangerouslySetInnerHTML: { __html: themeScript(options) } });
+  return createElement("script", {
+    nonce,
+    type: typeof window === "undefined" ? undefined : "text/plain",
+    suppressHydrationWarning: true,
+    dangerouslySetInnerHTML: { __html: themeScript(options) },
+  });
 }

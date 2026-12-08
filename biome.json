@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!**/dist", "!site/public/r", "!site/.astro", "!**/*.astro", "!site/public"]
+    "includes": ["**", "!**/dist", "!site/public/r", "!site/.astro", "!**/*.astro", "!site/public", "!**/SKILL.md"]
   },
   "formatter": {
     "enabled": true,

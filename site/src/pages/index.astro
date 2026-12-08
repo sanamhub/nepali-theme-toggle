@@ -17,6 +17,7 @@ import {
   snippet,
   TRANSITION_INFO,
   VARIANTS,
+  VERSION,
 } from "../data/content";
 import { NE } from "../data/nepali";
 
@@ -83,7 +84,7 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
           <a class="button" href="#agents">Set it up with your AI agent</a>
         </div>
         <p class="meta">
-          Version 1.0.0, MIT. About 6 KB gzipped, no dependencies. <a href={NPM}>npm</a>, <a href={REPO}>source</a>.
+          Version {VERSION}, MIT. 6 KB gzipped, no dependencies. <a href={NPM}>npm</a>, <a href={REPO}>source</a>.
         </p>
       </div>
     </section>
@@ -132,10 +133,10 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
         {
           (
             [
-              ["sm", "20 px"],
-              ["md", "24 px"],
-              ["lg", "32 px"],
-              ["xl", "48 px"],
+              ["sm", "24 px"],
+              ["md", "32 px"],
+              ["lg", "40 px"],
+              ["xl", "56 px"],
             ] as const
           ).map(([size, px]) => (
             <li>

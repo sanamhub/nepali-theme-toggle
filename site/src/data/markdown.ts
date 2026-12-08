@@ -42,7 +42,7 @@ ${snippets}
 
 ${VARIANTS.map((v) => `- \`variant="${v.id}"\`, ${v.name}: ${v.text}`).join("\n")}
 
-Sizes: \`sm\` (20 px), \`md\` (24 px, default), \`lg\` (32 px), \`xl\` (48 px), or any size with the \`--ntt-size\` custom property.
+Sizes: \`sm\` (24 px), \`md\` (32 px, default), \`lg\` (40 px), \`xl\` (56 px), or any size with the \`--ntt-size\` custom property.
 
 ## Page transitions
 

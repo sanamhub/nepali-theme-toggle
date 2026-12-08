@@ -1,12 +1,11 @@
 ---
-
 name: nepali-theme-toggle
 description: Add the Nepali theme toggle (a light and dark switch drawn from the sun and moon of Nepal's flag) to a website or web app, in any framework, wired to the project's existing dark mode with no flash on load. Use when asked to add a theme toggle, dark mode switch, or the Nepali or Nepal flag theme switcher.
 license: MIT
 metadata:
-homepage: https://nepali-theme-toggle.sanam.me
-repository: https://github.com/sanamhub/nepali-theme-toggle
-version: 1.0.0
+  homepage: "https://nepali-theme-toggle.sanam.me"
+  repository: "https://github.com/sanamhub/nepali-theme-toggle"
+  version: "1.1.0"
 ---
 
 # Add the Nepali theme toggle
@@ -83,6 +82,7 @@ import { NepaliThemeToggle, ThemeScript } from "nepali-theme-toggle/react";
 
 In the Next.js App Router, put `<ThemeScript />` in `app/layout.tsx` inside `<head>` and add
 `suppressHydrationWarning` to `<html>`, because the script changes its attributes before React hydrates.
+With a strict Content-Security-Policy, pass the nonce: `<ThemeScript nonce={nonce} />`.
 `useTheme()` from the same module gives `{ theme, preference, setTheme, toggleTheme }`.
 
 If the project already uses next-themes without shadcn/ui, prefer the shadcn registry item above (it
@@ -129,7 +129,7 @@ and make the toggle use that library's storage key (`storage-key="..."`).
 | Attribute (React prop)                     | Values                                                                 | Default      |
 | ------------------------------------------ | ---------------------------------------------------------------------- | ------------ |
 | `variant`                                  | `switch`, `button`, `segmented` (light, system, dark), `flag`          | `switch`     |
-| `size`                                     | `sm` 20px, `md` 24px, `lg` 32px, `xl` 48px; any size with `--ntt-size` | `md`         |
+| `size`                                     | `sm` 24px, `md` 32px, `lg` 40px, `xl` 56px; any size with `--ntt-size` | `md`         |
 | `transition`                               | `none`, `fade`, `circle`, `sunrise`, `flag`                            | `fade`       |
 | `attribute`                                | `data-theme`, any `data-*`, or `class`                                 | `data-theme` |
 | `storage-key` (`storageKey`)               | localStorage key                                                       | `theme`      |

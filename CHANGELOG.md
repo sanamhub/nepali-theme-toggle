@@ -6,6 +6,37 @@ All notable changes to the `nepali-theme-toggle` package. The format follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
+### Added
+
+- `defineTransition(name, run)`: page transitions of your own, usable in the `transition`
+  attribute and in `runTransition`.
+- `ThemeController.destroy()`, which removes its listeners and observer.
+- `renderToggle({ nonce })`, for the `<style>` in a server-rendered toggle under a strict CSP.
+- `shadowMarkup` and `markupKey`, the shadow root's markup without styles and its identity.
+
+### Changed
+
+- Larger sizes, in line with common switch sizes and WCAG 2.2 target size: `sm` 24 px, `md` 32 px
+  (was 24), `lg` 40 px, `xl` 56 px. The segmented variant is wider, so each option is at least
+  24 px across at `sm`.
+- The element's and the transitions' styles are adopted stylesheets, so a `style-src` without
+  `'unsafe-inline'` no longer blocks them.
+- `themechange` fires on every toggle for every change, including changes from another toggle,
+  another tab or the system setting.
+- `ThemeScript` renders as `text/plain` on the client, so React does not warn about it or run it
+  twice.
+- The script-tag build exports only the browser API and is 6.0 KB gzipped (was 6.3).
+
+### Fixed
+
+- A server-rendered shadow root was always redrawn when the element upgraded, losing focus.
+- A second click during a page transition could leave the first transition's classes behind.
+- The theme attribute is put back if another script (such as React resetting `<html>`) removes it.
+- The `colorScheme` option is no longer offered on the React toggle, which ignored it.
+- `nepali-theme-toggle/cdn` has types, and `jsdelivr` and `unpkg` point at the script-tag build.
+
 ## [1.0.0] - 2026-12-08
 
 ### Added
@@ -23,5 +54,6 @@ All notable changes to the `nepali-theme-toggle` package. The format follows
 - A single-file build for a script tag (`dist/nepali-theme-toggle.js`) and `styles.css`, which
   holds the element's space before it is defined.
 
-[Unreleased]: https://github.com/sanamhub/nepali-theme-toggle/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/sanamhub/nepali-theme-toggle/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/sanamhub/nepali-theme-toggle/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sanamhub/nepali-theme-toggle/releases/tag/v1.0.0

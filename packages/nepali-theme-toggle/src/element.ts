@@ -11,10 +11,25 @@ import {
   type ThemeController,
   type ThemeState,
 } from "./controller.js";
-import { isVariant, shadowHtml, type Variant } from "./template.js";
+import { isVariant, markupKey, STYLES, shadowMarkup, type Variant } from "./template.js";
 import { isTransition, runTransition, type TransitionName } from "./transitions.js";
 
 export interface ThemeChangeDetail extends ThemeState {}
+
+// One stylesheet object shared by every toggle's shadow root. Adopted stylesheets are not inline
+// styles, so a Content-Security-Policy without 'unsafe-inline' for styles does not block them.
+let sheet: CSSStyleSheet | null | undefined;
+function sharedSheet(): CSSStyleSheet | null {
+  if (sheet === undefined) {
+    try {
+      sheet = new CSSStyleSheet();
+      sheet.replaceSync(STYLES);
+    } catch {
+      sheet = null;
+    }
+  }
+  return sheet;
+}
 
 const Base: typeof HTMLElement = typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
 
@@ -34,6 +49,7 @@ export class NepaliThemeToggle extends Base {
   #controller: ThemeController | null = null;
   #unsubscribe: (() => void) | null = null;
   #rendered = "";
+  #shown = "";
 
   constructor() {
     super();
@@ -52,7 +68,10 @@ export class NepaliThemeToggle extends Base {
     this.setAttribute("variant", value);
   }
 
-  /** The page transition on click: "none", "fade" (default), "circle", "sunrise" or "flag". */
+  /**
+   * The page transition on click: "none", "fade" (default), "circle", "sunrise", "flag", or a name
+   * registered with `defineTransition`.
+   */
   get transition(): TransitionName {
     const value = this.getAttribute("transition");
     return isTransition(value) ? value : "fade";
@@ -93,12 +112,14 @@ export class NepaliThemeToggle extends Base {
   disconnectedCallback() {
     this.#unsubscribe?.();
     this.#unsubscribe = null;
+    this.#shown = "";
   }
 
   attributeChangedCallback(name: string, previous: string | null, next: string | null) {
     if (previous === next || !this.isConnected) return;
     if (name === "storage-key" || name === "attribute" || name === "default-preference") {
       this.#controller = null;
+      this.#shown = "";
       this.connectedCallback();
       return;
     }
@@ -121,20 +142,22 @@ export class NepaliThemeToggle extends Base {
   #render() {
     const root = this.shadowRoot;
     if (!root) return;
-    const html = shadowHtml(this.variant, {
+    const labels = {
       label: this.getAttribute("label") ?? undefined,
       light: this.getAttribute("label-light") ?? undefined,
       system: this.getAttribute("label-system") ?? undefined,
       dark: this.getAttribute("label-dark") ?? undefined,
-    });
-    if (html === this.#rendered) return;
-    // A server-rendered shadow root with the same markup stays as it is; only differences redraw.
-    if (!this.#rendered && root.innerHTML === html) {
-      this.#rendered = html;
-      return;
-    }
-    root.innerHTML = html;
-    this.#rendered = html;
+    };
+    const key = markupKey(this.variant, labels);
+    if (key === this.#rendered) return;
+    this.#rendered = key;
+    // A shadow root the server drew for the same variant and labels stays as it is, so nothing
+    // redraws and focus is kept.
+    if (root.querySelector("[data-ntt]")?.getAttribute("data-ntt") === key) return;
+    const shared = sharedSheet();
+    if (shared && !root.adoptedStyleSheets.includes(shared))
+      root.adoptedStyleSheets = [...root.adoptedStyleSheets, shared];
+    root.innerHTML = (shared ? "" : `<style>${STYLES}</style>`) + shadowMarkup(this.variant, labels);
   }
 
   #sync(state: ThemeState) {
@@ -149,6 +172,15 @@ export class NepaliThemeToggle extends Base {
     }
     this.toggleAttribute("data-dark", dark);
     this.dataset.preference = state.preference;
+    // Every change reaches every toggle: a click here or on another toggle, another tab, the system
+    // setting. The first sync after connecting only draws the state, without an event.
+    const shown = `${state.preference} ${state.resolved}`;
+    if (this.#shown && shown !== this.#shown) {
+      this.dispatchEvent(
+        new CustomEvent<ThemeChangeDetail>("themechange", { detail: state, bubbles: true, composed: true }),
+      );
+    }
+    this.#shown = shown;
   }
 
   #onClick(event: MouseEvent) {
@@ -191,12 +223,7 @@ export class NepaliThemeToggle extends Base {
     const after = preference === "system" ? null : preference;
     const box = this.getBoundingClientRect();
     const duration = Number(this.getAttribute("duration")) || undefined;
-    const update = () => {
-      controller.set(preference);
-      this.dispatchEvent(
-        new CustomEvent<ThemeChangeDetail>("themechange", { detail: controller.state, bubbles: true, composed: true }),
-      );
-    };
+    const update = () => controller.set(preference);
     // Nothing on the page changes colour (the same theme, or system resolving to the same one):
     // no page transition, just the toggle's own movement.
     if ((after ?? predicted(preference)) === before) return update();
