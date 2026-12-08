@@ -15,6 +15,7 @@ All notable changes to the `nepali-theme-toggle` package. The format follows
 - `ThemeController.destroy()`, which removes its listeners and observer.
 - `renderToggle({ nonce })`, for the `<style>` in a server-rendered toggle under a strict CSP.
 - `shadowMarkup` and `markupKey`, the shadow root's markup without styles and its identity.
+- `STYLES`, the element's CSS, for a CSP hash of a server-rendered toggle's style.
 
 ### Changed
 

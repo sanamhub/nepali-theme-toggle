@@ -48,7 +48,8 @@ holds the element's space until it is defined.
 The element's styles are adopted stylesheets, which a `style-src` without `'unsafe-inline'` allows.
 Two things are inline and take a nonce: the head script (`themeScriptTag(options, nonce)`, or
 `<ThemeScript nonce>` in React), and the `<style>` in a server-rendered toggle
-(`renderToggle({ nonce })`).
+(`renderToggle({ nonce })`). For a static site, hash them instead: the head script is
+`themeScript(options)` and the style's content is the exported `STYLES`.
 
 ## Attributes
 

@@ -24,6 +24,7 @@ export {
   type Size,
   shadowHtml,
   shadowMarkup,
+  STYLES,
   VARIANTS,
   type Variant,
 } from "./template.js";
