@@ -1,0 +1,73 @@
+---
+// One setup guide per framework. The answer comes first, then the code (the same snippet the
+// playground writes for the default choices), what is particular to the framework, and the others.
+import { renderToggle } from "nepali-theme-toggle";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import { DEFAULT_CHOICE, FRAMEWORK_PAGES, snippet } from "../../data/content";
+import { guideGraph } from "../../data/schema";
+import Base from "../../layouts/Base.astro";
+
+export function getStaticPaths() {
+  return FRAMEWORK_PAGES.map((page) => ({ params: { guide: page.slug }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const code = snippet(page.id, DEFAULT_CHOICE);
+const others = FRAMEWORK_PAGES.filter((other) => other.id !== page.id);
+---
+
+<Base title={page.title} description={page.description} graph={guideGraph(page)} markdown={`/${page.slug}.md`}>
+  <Header />
+  <main id="main" class="guide">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="/">Nepali Theme Toggle</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">{page.short}</span>
+    </nav>
+    <h1>{page.heading}</h1>
+    <p class="lede">{page.answer}</p>
+
+    <div class="guide-demo">
+      <Fragment set:html={renderToggle({ size: "lg", transition: DEFAULT_CHOICE.transition, label: "Dark theme" })} />
+      <p>This is the toggle you are adding. Try it.</p>
+    </div>
+
+    {
+      code.install && (
+        <>
+          <h2>Install</h2>
+          <div class="cmd">
+            <code>{code.install}</code>
+            <button class="copy" type="button" data-copy={code.install}>
+              Copy
+            </button>
+          </div>
+        </>
+      )
+    }
+
+    <h2>Code</h2>
+    <div class="codebox">
+      <pre><code data-guide-code>{code.code}</code></pre>
+      <button class="copy" type="button" data-copy-from="[data-guide-code]">Copy</button>
+    </div>
+
+    <h2>Good to know</h2>
+    <ul class="guide-notes">{page.notes.map((note) => <li>{note}</li>)}</ul>
+
+    <h2>Another look</h2>
+    <p>
+      Four shapes (switch, button, segmented, flag), four sizes and five page turns. The <a href="/#playground"
+        >playground</a
+      > writes this code for any of them, and the <a href="/#api">API</a> lists every attribute.
+    </p>
+
+    <h2>Other setups</h2>
+    <ul class="guide-others">{others.map((other) => <li><a href={`/${other.slug}/`}>{other.heading}</a></li>)}</ul>
+  </main>
+  <Footer />
+  <script>
+    import "../../scripts/guide";
+  </script>
+</Base>

@@ -1,8 +1,10 @@
 // nepali-theme-toggle.sanam.me: one static page plus the files agents and tools read (llms.txt,
 // skill.md, index.md, the shadcn registry under /r/). Served by a Cloudflare Worker (wrangler.jsonc).
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { defineConfig, fontProviders } from "astro/config";
+import { STYLES, themeScript } from "nepali-theme-toggle";
 
 const require = createRequire(import.meta.url);
 
@@ -16,8 +18,19 @@ const latinRange = latinCss
   .map((part) => part.trim());
 if (!latinRange) throw new Error("astro.config.mjs: no latin subset in @fontsource-variable/anek-latin");
 
+// Content-Security-Policy: Astro hashes the scripts and styles it bundles; the head script and the
+// style in each server-drawn toggle are inline, so their hashes are added here. The element's own
+// styles are adopted stylesheets and need nothing.
+const sha256 = (text) => `sha256-${createHash("sha256").update(text).digest("base64")}`;
+
 export default defineConfig({
   site: "https://nepali-theme-toggle.sanam.me",
+  security: {
+    csp: {
+      scriptDirective: { hashes: [sha256(themeScript())] },
+      styleDirective: { hashes: [sha256(STYLES)] },
+    },
+  },
   trailingSlash: "ignore",
   build: { format: "directory", inlineStylesheets: "always" },
   fonts: [

@@ -3,6 +3,8 @@
 import "nepali-theme-toggle/define";
 import { getThemeController, runTransition, type TransitionName } from "nepali-theme-toggle";
 import { type Choice, DEFAULT_CHOICE, type Framework, snippet } from "../data/content";
+import { FUN, loadFun } from "./fun-register";
+import "./copy";
 
 const toggles = () => document.querySelectorAll("nepali-theme-toggle");
 const STORE = "ntt-site-transition";
@@ -26,6 +28,7 @@ try {
 }
 picker?.addEventListener("change", (event) => {
   const name = (event.target as HTMLInputElement).value as TransitionName;
+  if ((FUN as readonly string[]).includes(name)) void loadFun();
   applyTransition(name);
   try {
     localStorage.setItem(STORE, name);
@@ -112,25 +115,5 @@ for (const tab of tabs) {
     if (!next) return;
     event.preventDefault();
     select(next, true);
-  });
-}
-
-// Copy buttons: data-copy holds the text, data-copy-from names the element that does.
-for (const button of document.querySelectorAll<HTMLButtonElement>("[data-copy], [data-copy-from]")) {
-  const label = button.textContent ?? "Copy";
-  button.addEventListener("click", async () => {
-    const from = button.dataset.copyFrom;
-    const text = button.dataset.copy ?? (from ? document.querySelector(from)?.textContent : "") ?? "";
-    try {
-      await navigator.clipboard.writeText(text.trim());
-      button.textContent = "Copied";
-      button.dataset.done = "";
-    } catch {
-      button.textContent = "Select and copy";
-    }
-    setTimeout(() => {
-      button.textContent = label;
-      delete button.dataset.done;
-    }, 1600);
   });
 }

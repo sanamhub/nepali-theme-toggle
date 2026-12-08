@@ -10,4 +10,10 @@ export const NE = {
   fromFlag: "नेपालको झण्डाबाट",
   sun: "सूर्य",
   moon: "चन्द्रमा",
+  // The playful page turns, and the 404 page.
+  dhunga: "ढुङ्गा",
+  ghanti: "घण्टी",
+  batti: "बत्ती गयो",
+  changa: "चङ्गा",
+  loadShedding: "यो पेज लोडसेडिङमा छ।",
 } as const;

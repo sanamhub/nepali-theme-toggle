@@ -30,6 +30,137 @@ export const FRAMEWORKS: ReadonlyArray<{ id: Framework; name: string }> = [
   { id: "astro", name: "Astro" },
 ];
 
+/**
+ * One setup guide per framework, at /<slug>/. Each answers "how do I add a dark mode toggle to X"
+ * in its first paragraph, then gives the code and what is particular to that framework.
+ */
+export const FRAMEWORK_PAGES: ReadonlyArray<{
+  id: Framework;
+  slug: string;
+  /** The name in the footer's list. */
+  short: string;
+  /** The page's heading. */
+  heading: string;
+  /** The document title and the link previews' title. */
+  title: string;
+  description: string;
+  /** The direct answer, first on the page. */
+  answer: string;
+  notes: readonly string[];
+}> = [
+  {
+    id: "html",
+    slug: "html",
+    short: "HTML",
+    heading: "A dark mode toggle for any website, in plain HTML",
+    title: "Dark mode toggle in plain HTML, no build step: Nepali Theme Toggle",
+    description:
+      "Add a light and dark theme toggle to any HTML page with one script tag: no build step, no flash of the wrong theme, the choice remembered.",
+    answer:
+      'Paste the head script into <head> before your stylesheets, load the element from jsDelivr with one module script, and put <nepali-theme-toggle> where the toggle goes. Style the dark theme with [data-theme="dark"]. No build step and no framework: the page opens in the saved theme, follows the device until the visitor picks, and remembers the choice.',
+    notes: [
+      "The head script must be inline and come before your stylesheets, or the page paints in the default theme first and then flips.",
+      "Pin the major version in the script URL (nepali-theme-toggle@1) so a future major version never changes your page unannounced.",
+      "Use the same storage-key and attribute on every toggle and on the head script, if you change them.",
+    ],
+  },
+  {
+    id: "react",
+    slug: "react",
+    short: "React and Next.js",
+    heading: "A dark mode toggle for React and Next.js",
+    title: "Dark mode toggle for React and Next.js, no flash on load: Nepali Theme Toggle",
+    description:
+      "Add a light and dark theme toggle to React or the Next.js App Router: ThemeScript in the head, NepaliThemeToggle in the header, useTheme anywhere.",
+    answer:
+      "Install nepali-theme-toggle, render <ThemeScript /> inside <head> in your root layout, add suppressHydrationWarning to <html>, and render <NepaliThemeToggle /> in your header. useTheme() gives the theme and its setters in any component. It works with the Next.js App Router and server rendering, with no flash of the wrong theme.",
+    notes: [
+      'Tailwind\'s dark: variant or shadcn/ui expect a .dark class: pass attribute="class" to both ThemeScript and NepaliThemeToggle.',
+      "suppressHydrationWarning on <html> is needed because the head script sets the theme before React hydrates.",
+      "With a Content-Security-Policy, pass the request's nonce: <ThemeScript nonce={nonce} />.",
+      "Already on next-themes? The shadcn/ui item is built on it, so you keep one theme state.",
+    ],
+  },
+  {
+    id: "shadcn",
+    slug: "shadcn",
+    short: "shadcn/ui",
+    heading: "A shadcn/ui theme toggle drawn from Nepal's flag",
+    title: "shadcn/ui dark mode toggle with next-themes: Nepali Theme Toggle",
+    description:
+      "Add the Nepali theme toggle to a shadcn/ui project with one command: a React and Tailwind component on next-themes, copied into your code.",
+    answer:
+      'Run npx shadcn@latest add with the registry URL below. It copies components/ui/nepali-theme-toggle.tsx and lib/theme-transition.ts into your project and installs next-themes. Wrap the app in next-themes\' ThemeProvider with attribute="class", then render <NepaliThemeToggle /> where your mode toggle was.',
+    notes: [
+      "The component is yours after it is copied: change its classes like any other shadcn/ui component.",
+      "It takes variant, size, transition and label, like the web component.",
+      "If the project has a mode-toggle component, replace its use rather than showing two toggles.",
+    ],
+  },
+  {
+    id: "vue",
+    slug: "vue",
+    short: "Vue and Nuxt",
+    heading: "A dark mode toggle for Vue and Nuxt",
+    title: "Dark mode toggle for Vue 3 and Nuxt: Nepali Theme Toggle",
+    description:
+      "Use the Nepali theme toggle in Vue 3 or Nuxt: register the custom element once, tell the Vue compiler about it, and add the head script.",
+    answer:
+      "Install nepali-theme-toggle, import \"nepali-theme-toggle/define\" once on the client, and tell Vue's compiler that nepali-theme-toggle is a custom element (isCustomElement in vite.config, or vue.compilerOptions in nuxt.config). Put the head script in index.html, or in Nuxt's app head, and use <nepali-theme-toggle /> in your header component.",
+    notes: [
+      "In Nuxt, register the element in a client-only plugin (plugins/theme-toggle.client.ts).",
+      "Attributes such as variant and transition are plain strings, so bind them only when they change.",
+      "Listen for theme changes with @themechange; the event's detail has preference and resolved.",
+    ],
+  },
+  {
+    id: "svelte",
+    slug: "svelte",
+    short: "Svelte and SvelteKit",
+    heading: "A dark mode toggle for Svelte and SvelteKit",
+    title: "Dark mode toggle for Svelte 5 and SvelteKit: Nepali Theme Toggle",
+    description:
+      "Use the Nepali theme toggle in Svelte or SvelteKit: the head script in app.html and the custom element in your layout.",
+    answer:
+      'Install nepali-theme-toggle, paste the head script into src/app.html inside <head>, import "nepali-theme-toggle/define" in your root +layout.svelte, and put <nepali-theme-toggle></nepali-theme-toggle> in the header. Svelte passes attributes to custom elements as they are, so there is nothing else to configure.',
+    notes: [
+      "The define import runs in the browser only, which is what a layout's script does after hydration.",
+      "Listen for changes with onthemechange on the element.",
+    ],
+  },
+  {
+    id: "angular",
+    slug: "angular",
+    short: "Angular",
+    heading: "A dark mode toggle for Angular",
+    title: "Dark mode toggle for Angular: Nepali Theme Toggle",
+    description:
+      "Use the Nepali theme toggle in Angular: register the custom element in main.ts and add CUSTOM_ELEMENTS_SCHEMA to the component that shows it.",
+    answer:
+      'Install nepali-theme-toggle, import "nepali-theme-toggle/define" in main.ts, add CUSTOM_ELEMENTS_SCHEMA to the schemas of the component that shows the toggle, and use <nepali-theme-toggle></nepali-theme-toggle> in its template. Paste the head script into index.html inside <head> so the page opens in the saved theme.',
+    notes: [
+      "With server rendering, the element draws itself when it upgrades in the browser; styles.css from the package holds its space until then.",
+      "Listen for changes with (themechange) on the element.",
+    ],
+  },
+  {
+    id: "astro",
+    slug: "astro",
+    short: "Astro",
+    heading: "A dark mode toggle for Astro",
+    title: "Dark mode toggle for Astro, server-rendered: Nepali Theme Toggle",
+    description:
+      "Add the Nepali theme toggle to an Astro site: the head script with is:inline, the toggle drawn on the server with renderToggle, the element defined in a script.",
+    answer:
+      'Install nepali-theme-toggle, put <script is:inline set:html={themeScript()} /> in your layout\'s <head>, render the toggle with <Fragment set:html={renderToggle()} /> so it is drawn on the server, and import "nepali-theme-toggle/define" in a <script>. The toggle is in place, in the right position, before any JavaScript loads.',
+    notes: [
+      "renderToggle writes a declarative shadow root; the element keeps it when it upgrades, so nothing redraws.",
+      "This site is built that way. nepdate.com, where the toggle started, is an Astro site too.",
+      "With Astro's CSP support, add the hashes of the head script and of the toggle's style, or pass a nonce to renderToggle.",
+    ],
+  },
+];
+
 export interface Choice {
   variant: "switch" | "button" | "segmented" | "flag";
   size: "sm" | "md" | "lg" | "xl";
@@ -192,6 +323,30 @@ export const VARIANTS = [
   },
 ] as const;
 
+// The site's playful page turns (src/scripts/fun.ts). Not in the package.
+export const FUN_INFO = [
+  {
+    id: "dhunga",
+    name: "Dhunga",
+    text: "A stone, thrown from the toggle into the corner. It cracks the page and the new theme breaks through. For Harka Sampang, who carries his own.",
+  },
+  {
+    id: "ghanti",
+    name: "Ghanti",
+    text: "A temple bell drops in over the toggle and rings, and every ring carries the new theme further. For Balen's ghanti.",
+  },
+  {
+    id: "batti",
+    name: "Batti gayo",
+    text: "Load-shedding, remembered: the lights flicker, go out, and come back in the other theme.",
+  },
+  {
+    id: "changa",
+    name: "Changa",
+    text: "A Dashain kite in the flag's colours crosses the sky, and the new theme follows its string.",
+  },
+] as const;
+
 export const TRANSITION_INFO = [
   { id: "fade", name: "Fade", text: "The whole page crossfades. Calm, and the default." },
   { id: "circle", name: "Circle", text: "The new theme opens as a circle from the toggle." },
@@ -204,16 +359,64 @@ export const TRANSITION_INFO = [
   { id: "none", name: "None", text: "An instant change, also what reduced motion gets." },
 ] as const;
 
-export const FEATURES = [
-  ["No flash on load", "A 600-byte head script sets the theme before the first paint, and places every knob."],
-  ["Follows the device", "Starts from the system setting and follows it until the visitor picks."],
-  ["Stays in step", "Every toggle on the page, every open tab, and any other script that sets the theme."],
-  ["Your theme's convention", "Sets data-theme, any data attribute, or the dark class Tailwind and shadcn use."],
-  ["Accessible", "A real switch or radio group: keyboard, screen readers, forced colours, right to left."],
-  ["Reduced motion", "With prefers-reduced-motion the page and the knob change without animation."],
-  ["Server rendering", "renderToggle() writes a declarative shadow root, so it is drawn before any JavaScript."],
-  ["Small", "No dependencies; 6 KB gzipped for everything, glyphs included."],
-] as const;
+// Each detail: a short line and something to see for the page, the full sentence for Markdown.
+// "{head}" is the head script's size in bytes, measured at build time.
+export type Proof =
+  | { kind: "code"; items: readonly string[] }
+  | { kind: "keys"; items: readonly string[] }
+  | { kind: "live" }
+  | { kind: "figure"; value: string; unit: string };
+
+export const FEATURES: ReadonlyArray<{ term: string; short: string; text: string; proof: Proof }> = [
+  {
+    term: "No flash on load",
+    short: "The theme is set before the first paint.",
+    text: "A {head}-byte head script sets the theme before the first paint, and places every knob.",
+    proof: { kind: "code", items: ["<head>", "{head} B"] },
+  },
+  {
+    term: "Follows the device",
+    short: "Uses the system setting until the visitor picks.",
+    text: "Starts from the system setting and follows it until the visitor picks.",
+    proof: { kind: "code", items: ["prefers-color-scheme"] },
+  },
+  {
+    term: "Stays in step",
+    short: "Every toggle, every tab, any other script. Try one.",
+    text: "Every toggle on the page, every open tab, and any other script that sets the theme.",
+    proof: { kind: "live" },
+  },
+  {
+    term: "Your convention",
+    short: "Sets what your CSS already reads.",
+    text: "Sets data-theme, any data attribute, or the dark class Tailwind and shadcn use.",
+    proof: { kind: "code", items: ["data-theme", "data-*", ".dark"] },
+  },
+  {
+    term: "Accessible",
+    short: "A real switch or radio group, in forced colours and right to left.",
+    text: "A real switch or radio group: keyboard, screen readers, forced colours, right to left.",
+    proof: { kind: "keys", items: ["Tab", "Space", "←", "→"] },
+  },
+  {
+    term: "Reduced motion",
+    short: "Asked for less motion? The theme changes at once.",
+    text: "With prefers-reduced-motion the page and the knob change without animation.",
+    proof: { kind: "code", items: ["prefers-reduced-motion"] },
+  },
+  {
+    term: "Server rendering",
+    short: "Drawn before any JavaScript runs.",
+    text: "renderToggle() writes a declarative shadow root, so it is drawn before any JavaScript.",
+    proof: { kind: "code", items: ["renderToggle()", "shadowrootmode"] },
+  },
+  {
+    term: "Small",
+    short: "Glyphs included, no dependencies.",
+    text: "No dependencies; 6 KB gzipped for everything, glyphs included.",
+    proof: { kind: "figure", value: "6", unit: "KB gzipped" },
+  },
+];
 
 export const FAQ = [
   {

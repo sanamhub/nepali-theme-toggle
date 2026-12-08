@@ -18,6 +18,9 @@ import {
   VERSION,
 } from "./content";
 
+/** The head script's size in bytes, as a page carries it. */
+export const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).length;
+
 export function markdownPage(options: { allSnippets?: boolean } = {}): string {
   const frameworks = options.allSnippets ? FRAMEWORKS : FRAMEWORKS.filter((f) => f.id === "html" || f.id === "react");
   const snippets = frameworks
@@ -50,7 +53,7 @@ ${TRANSITION_INFO.map((t) => `- \`transition="${t.id}"\`, ${t.name}: ${t.text}`)
 
 ## What it handles
 
-${FEATURES.map(([term, text]) => `- **${term}.** ${text}`).join("\n")}
+${FEATURES.map(({ term, text }) => `- **${term}.** ${text.replace("{head}", String(headBytes))}`).join("\n")}
 
 ## API
 

@@ -1,0 +1,30 @@
+---
+// The site header: the name, the main links and a toggle. On the home page the links are anchors;
+// elsewhere they lead back to the home page's sections.
+import { renderToggle } from "nepali-theme-toggle";
+import { DEFAULT_CHOICE, REPO } from "../data/content";
+import { NE } from "../data/nepali";
+import Glyph from "./Glyph.astro";
+
+interface Props {
+  home?: boolean;
+  transition?: string;
+}
+const { home = false, transition = DEFAULT_CHOICE.transition } = Astro.props;
+const base = home ? "" : "/";
+---
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="brand" href="/" aria-label="Nepali Theme Toggle, home">
+    <Glyph name="flag" class="brand-flag" />
+    <span class="brand-name">nepali-theme-toggle</span>
+    <span class="brand-ne" lang="ne">{NE.name}</span>
+  </a>
+  <nav aria-label="Site">
+    <a href={`${base}#playground`}>Playground</a>
+    <a href={`${base}#api`}>API</a>
+    <a href={REPO}>GitHub</a>
+    <Fragment set:html={renderToggle({ transition, label: "Dark theme", attributes: { class: "top-toggle" } })} />
+  </nav>
+</header>
