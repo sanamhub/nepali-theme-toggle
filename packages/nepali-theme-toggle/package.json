@@ -1,0 +1,79 @@
+{
+  "name": "nepali-theme-toggle",
+  "version": "1.0.0",
+  "description": "A light and dark theme toggle drawn from the sun and moon of Nepal's flag. One web component for any framework, with React bindings and a no-flash head script.",
+  "keywords": [
+    "theme-toggle",
+    "dark-mode",
+    "theme-switcher",
+    "web-component",
+    "custom-element",
+    "view-transitions",
+    "react",
+    "nepal",
+    "nepali"
+  ],
+  "homepage": "https://nepali-theme-toggle.sanam.me",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sanamhub/nepali-theme-toggle.git",
+    "directory": "packages/nepali-theme-toggle"
+  },
+  "bugs": "https://github.com/sanamhub/nepali-theme-toggle/issues",
+  "license": "MIT",
+  "author": "Sanam Pakuwal (https://github.com/sanamhub)",
+  "type": "module",
+  "sideEffects": [
+    "./dist/define.js",
+    "./dist/nepali-theme-toggle.js",
+    "./dist/styles.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./define": {
+      "types": "./dist/define.d.ts",
+      "default": "./dist/define.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./cdn": "./dist/nepali-theme-toggle.js",
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@happy-dom/global-registrator": "21.0.4",
+    "@types/react": "19.3.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "6.0.3"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

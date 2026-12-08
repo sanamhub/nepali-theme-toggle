@@ -1,0 +1,106 @@
+"use client";
+// React bindings: <NepaliThemeToggle> renders the custom element (registered on the client only, so
+// server rendering is safe), useTheme() reads and sets the theme from any component, and
+// <ThemeScript> puts the no-flash script in the document head.
+
+import { type CSSProperties, createElement, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { getThemeController, type Preference, type ThemeOptions, type ThemeState } from "./controller.js";
+import { themeScript } from "./script.js";
+import { BOX, SIZE_REM, type Size, type Variant } from "./template.js";
+import type { TransitionName } from "./transitions.js";
+
+export interface NepaliThemeToggleProps extends ThemeOptions {
+  variant?: Variant;
+  size?: Size;
+  transition?: TransitionName;
+  /** Transition length in milliseconds. */
+  duration?: number;
+  /** The switch's accessible name. Default "Dark theme" ("Theme" for the segmented variant). */
+  label?: string;
+  /** The segmented variant's three choices. */
+  labels?: { light?: string; system?: string; dark?: string };
+  className?: string;
+  style?: CSSProperties;
+  id?: string;
+  onThemeChange?: (state: ThemeState) => void;
+}
+
+export function NepaliThemeToggle(props: NepaliThemeToggleProps) {
+  const { variant = "switch", size, onThemeChange, className, style, id } = props;
+  const ref = useRef<HTMLElement>(null);
+  const [defined, setDefined] = useState(false);
+
+  useEffect(() => {
+    let live = true;
+    void import("./define.js")
+      .then(() => customElements.whenDefined("nepali-theme-toggle"))
+      .then(() => live && setDefined(true));
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element || !onThemeChange) return;
+    const listener = (event: Event) => onThemeChange((event as CustomEvent<ThemeState>).detail);
+    element.addEventListener("themechange", listener);
+    return () => element.removeEventListener("themechange", listener);
+  }, [onThemeChange]);
+
+  // Until the element is defined it has no content, so hold its box to keep the layout still.
+  const [width, height] = BOX[variant];
+  const placeholder: CSSProperties | undefined = defined
+    ? undefined
+    : {
+        display: "inline-block",
+        verticalAlign: "middle",
+        fontSize: `var(--ntt-size, ${SIZE_REM[size ?? "md"]}rem)`,
+        inlineSize: `${width}em`,
+        blockSize: `${height}em`,
+      };
+
+  return createElement("nepali-theme-toggle", {
+    ref,
+    id,
+    className,
+    style: placeholder ? { ...placeholder, ...style } : style,
+    variant,
+    size,
+    transition: props.transition,
+    duration: props.duration,
+    "storage-key": props.storageKey,
+    attribute: props.attribute,
+    "default-preference": props.defaultPreference,
+    label: props.label,
+    "label-light": props.labels?.light,
+    "label-system": props.labels?.system,
+    "label-dark": props.labels?.dark,
+    suppressHydrationWarning: true,
+  });
+}
+
+const SERVER: ThemeState = { preference: "system", resolved: "light" };
+const noop = () => () => {};
+
+/** The current theme and setters. On the server it reports the system preference, resolved light. */
+export function useTheme(options: ThemeOptions = {}) {
+  const controller = typeof window === "undefined" ? null : getThemeController(options);
+  const state = useSyncExternalStore(
+    controller ? (listener) => controller.subscribe(listener) : noop,
+    () => controller?.state ?? SERVER,
+    () => SERVER,
+  );
+  return {
+    preference: state.preference,
+    theme: state.resolved,
+    setTheme: (preference: Preference) => controller?.set(preference),
+    toggleTheme: () => controller?.toggle(),
+  };
+}
+
+/** The no-flash script. Render it in <head>, before your stylesheets, with the same options as the toggles. */
+export function ThemeScript(props: ThemeOptions & { nonce?: string }) {
+  const { nonce, ...options } = props;
+  return createElement("script", { nonce, dangerouslySetInnerHTML: { __html: themeScript(options) } });
+}

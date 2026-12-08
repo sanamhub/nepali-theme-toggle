@@ -1,0 +1,86 @@
+---
+// The flag's emblems as inline SVG, from the package's own path data: the small flag in the header,
+// the faint sun and moon behind the hero toggle, and the construction plates.
+import { flagOutline, moon, sun } from "nepali-theme-toggle";
+
+interface Props {
+  name: "flag" | "sun" | "moon" | "sun-construction" | "moon-construction";
+  class?: string;
+}
+const { name, class: className } = Astro.props;
+const points = flagOutline.map(([x, y]) => `${x.toFixed(4)},${y.toFixed(4)}`).join(" ");
+
+// The moon's construction circles, from its paths: the crescent's outer arc (radius 12.84 through
+// both horns), its inner arc (radius 11.95 about the horns' midpoint), the disc and its ray tips.
+const hornsY = 23.483;
+const outerCentre = hornsY - Math.sqrt(12.84 ** 2 - 11.95 ** 2);
+const rayTip = Math.hypot(7.575, 29.045 - 27.538);
+---
+
+{
+  name === "flag" && (
+    <svg class={className} viewBox="-.06 -.06 1.12 1.4533" aria-hidden="true" focusable="false">
+      <polygon points={points} fill="#dc143c" stroke="#003893" stroke-width=".1" stroke-linejoin="miter" />
+      <g fill="#fff">
+        <g transform="translate(.25 .42) scale(.0125) translate(0 -28.2)">
+          <path d={moon.crescent} />
+          <circle cy={moon.disc.cy} r={moon.disc.r} />
+          <path d={moon.rays} />
+        </g>
+        <g transform="translate(.25 1.005) scale(.0135)">
+          <circle r={sun.disc.r} />
+          <path d={sun.rays} />
+        </g>
+      </g>
+    </svg>
+  )
+}
+{
+  name === "sun" && (
+    <svg class={className} viewBox={sun.viewBox} aria-hidden="true" focusable="false">
+      <circle r={sun.disc.r} />
+      <path d={sun.rays} />
+    </svg>
+  )
+}
+{
+  name === "moon" && (
+    <svg class={className} viewBox={moon.viewBox} aria-hidden="true" focusable="false">
+      <path d={moon.crescent} />
+      <circle cy={moon.disc.cy} r={moon.disc.r} />
+      <path d={moon.rays} />
+    </svg>
+  )
+}
+{
+  name === "sun-construction" && (
+    <svg class:list={["plate-svg", className]} viewBox="-15.5 -15.5 31 31" role="img" aria-label="The sun with its construction: the disc's circle and the circle through the twelve ray tips">
+      <g class="guide">
+        <circle r="12.84" />
+        <circle r={sun.disc.r} />
+        <path d="M-15 0H15M0-15V15" />
+      </g>
+      <g class="emblem">
+        <circle r={sun.disc.r} />
+        <path d={sun.rays} />
+      </g>
+    </svg>
+  )
+}
+{
+  name === "moon-construction" && (
+    <svg class:list={["plate-svg", className]} viewBox="-15.5 4.5 31 31" role="img" aria-label="The moon with its construction: the two arcs of the crescent, the disc's circle and the circle through the ray tips">
+      <g class="guide">
+        <circle cy={outerCentre} r="12.84" />
+        <circle cy={hornsY} r="11.95" />
+        <circle cy={moon.disc.cy} r={rayTip} />
+        <path d={`M-15 ${hornsY}H15M0 5V35`} />
+      </g>
+      <g class="emblem">
+        <path d={moon.crescent} />
+        <circle cy={moon.disc.cy} r={moon.disc.r} />
+        <path d={moon.rays} />
+      </g>
+    </svg>
+  )
+}

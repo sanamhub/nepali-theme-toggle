@@ -1,0 +1,107 @@
+# nepali-theme-toggle
+
+A light and dark theme toggle with the sun and moon of Nepal's flag, drawn to the construction in
+Schedule 1 of the Constitution of Nepal. A web component for any framework, React bindings, a head
+script that stops the flash of the wrong theme, and page transitions in a view transition.
+
+Site, playground and every framework's setup: **https://nepali-theme-toggle.sanam.me**
+
+```bash
+npm i nepali-theme-toggle
+```
+
+## Use it
+
+1. Put the head script in `<head>`, inline, before your stylesheets. It sets the saved theme on
+   `<html>` before the first paint. Get it from `themeScript()` (or `ThemeScript` in React).
+2. Register the element once: `import "nepali-theme-toggle/define";`
+3. Put `<nepali-theme-toggle></nepali-theme-toggle>` where it goes, usually the header.
+4. Style dark mode with `[data-theme="dark"]` (or `.dark` with `attribute="class"`).
+
+```html
+<nepali-theme-toggle variant="flag" size="lg" transition="circle"></nepali-theme-toggle>
+```
+
+### React
+
+```tsx
+import { NepaliThemeToggle, ThemeScript, useTheme } from "nepali-theme-toggle/react";
+
+// root layout, in <head>
+<ThemeScript attribute="class" />
+
+// header
+<NepaliThemeToggle attribute="class" transition="circle" />
+
+// anywhere
+const { theme, preference, setTheme, toggleTheme } = useTheme({ attribute: "class" });
+```
+
+### Server rendering
+
+`renderToggle(options)` returns the element's HTML with a declarative shadow root, so it is drawn,
+in the right position, before any JavaScript loads. Without it, `nepali-theme-toggle/styles.css`
+holds the element's space until it is defined.
+
+## Attributes
+
+| Attribute                                   | Values                                                 | Default                              |
+| ------------------------------------------- | ------------------------------------------------------ | ------------------------------------ |
+| `variant`                                   | `switch`, `button`, `segmented`, `flag`                | `switch`                             |
+| `size`                                      | `sm` (20 px), `md` (24 px), `lg` (32 px), `xl` (48 px) | `md`                                 |
+| `transition`                                | `none`, `fade`, `circle`, `sunrise`, `flag`            | `fade`                               |
+| `duration`                                  | milliseconds                                           | per transition                       |
+| `attribute`                                 | `data-theme`, any `data-*` name, or `class`            | `data-theme`                         |
+| `storage-key`                               | the localStorage key                                   | `theme`                              |
+| `default-preference`                        | `light`, `dark`, `system`                              | `system`                             |
+| `label`                                     | the accessible name                                    | `Dark theme` (`Theme` for segmented) |
+| `label-light`, `label-system`, `label-dark` | the segmented variant's choices                        | `Light`, `System`, `Dark`            |
+
+Use the same `storage-key` and `attribute` on the head script and on every toggle.
+
+## Styling
+
+| Custom property                | What it sets                         | Default             |
+| ------------------------------ | ------------------------------------ | ------------------- |
+| `--ntt-size`                   | any size; overrides `size`           | from `size`         |
+| `--ntt-crimson`                | the knob, the flag's cloth           | `#dc143c`           |
+| `--ntt-blue`                   | the flag's border, the button's ring | `#003893`           |
+| `--ntt-emblem`                 | the sun and the moon                 | `#fff`              |
+| `--ntt-track`, `--ntt-border`  | the track                            | from `currentColor` |
+| `--ntt-ring`                   | the focus ring                       | `currentColor`      |
+| `--ntt-duration`, `--ntt-ease` | the knob's movement                  | `450ms`, ease out   |
+
+Parts for `::part()`: `control`, `track`, `knob`, `sun`, `moon`, `option`, `flag`.
+
+## Events and methods
+
+- `themechange` (bubbles, composed): `detail` is `{ preference, resolved }`.
+- `element.toggle()`, `element.set("light" | "dark" | "system")`: change the theme with the element's transition.
+- `element.theme`, `element.preference`: the current state.
+
+## JavaScript API
+
+```ts
+import {
+  getThemeController, // the shared theme state per storage key: state, set, toggle, subscribe
+  themeScript, // the head script's source for given options
+  themeScriptTag, // the same in a <script> tag, with an optional nonce
+  renderToggle, // server HTML with a declarative shadow root
+  runTransition, // run any update inside one of the page transitions
+  sunSvg,
+  moonSvg, // the emblems as SVG strings
+} from "nepali-theme-toggle";
+```
+
+The controller follows the system setting while the preference is `system`, other tabs through the
+`storage` event, and any other script that changes the theme attribute on `<html>`.
+
+## Browser support
+
+Every browser with custom elements and shadow DOM. Page transitions need view transitions (Chrome
+and Edge 111, Safari 18, Firefox 144); elsewhere, and with reduced motion, the theme changes
+instantly.
+
+## Licence
+
+MIT

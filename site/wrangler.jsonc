@@ -1,0 +1,16 @@
+// nepali-theme-toggle.sanam.me: the static files Astro builds into dist/, served by a Cloudflare
+// Worker with no code of its own. Workers Builds runs `bun install --frozen-lockfile && bun run
+// build` in site/ and `bun run deploy` on main; pull requests get preview URLs.
+{
+  "name": "nepali-theme-toggle",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "routes": [{ "pattern": "nepali-theme-toggle.sanam.me", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": true,
+  "observability": { "enabled": false }
+}

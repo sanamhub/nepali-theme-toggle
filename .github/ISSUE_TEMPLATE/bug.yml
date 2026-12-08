@@ -1,0 +1,16 @@
+name: Bug
+description: Something does not work as the docs say
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what you expected
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Framework and browser
+      placeholder: Next.js 16, Chrome 143
+  - type: textarea
+    attributes:
+      label: The smallest code that shows it
+      render: html

@@ -1,0 +1,230 @@
+// <nepali-theme-toggle>: the custom element. It works in any framework, or none: it draws itself in
+// a shadow root (or takes over a declarative one from the server), keeps its ARIA state in step
+// with the shared ThemeController, and runs the chosen page transition when clicked.
+//
+//   <nepali-theme-toggle variant="switch" size="md" transition="circle"></nepali-theme-toggle>
+
+import {
+  getThemeController,
+  isPreference,
+  type Preference,
+  type ThemeController,
+  type ThemeState,
+} from "./controller.js";
+import { isVariant, shadowHtml, type Variant } from "./template.js";
+import { isTransition, runTransition, type TransitionName } from "./transitions.js";
+
+export interface ThemeChangeDetail extends ThemeState {}
+
+const Base: typeof HTMLElement = typeof HTMLElement === "undefined" ? (class {} as typeof HTMLElement) : HTMLElement;
+
+export class NepaliThemeToggle extends Base {
+  static observedAttributes = [
+    "variant",
+    "transition",
+    "storage-key",
+    "attribute",
+    "default-preference",
+    "label",
+    "label-light",
+    "label-system",
+    "label-dark",
+  ];
+
+  #controller: ThemeController | null = null;
+  #unsubscribe: (() => void) | null = null;
+  #rendered = "";
+
+  constructor() {
+    super();
+    // A declarative shadow root from the server is already attached; keep it.
+    if (!this.shadowRoot) this.attachShadow({ mode: "open" });
+    this.shadowRoot?.addEventListener("click", (event) => this.#onClick(event as MouseEvent));
+    this.shadowRoot?.addEventListener("keydown", (event) => this.#onKey(event as KeyboardEvent));
+  }
+
+  /** The variant drawn: "switch" (default), "button", "segmented" or "flag". */
+  get variant(): Variant {
+    const value = this.getAttribute("variant");
+    return isVariant(value) ? value : "switch";
+  }
+  set variant(value: Variant) {
+    this.setAttribute("variant", value);
+  }
+
+  /** The page transition on click: "none", "fade" (default), "circle", "sunrise" or "flag". */
+  get transition(): TransitionName {
+    const value = this.getAttribute("transition");
+    return isTransition(value) ? value : "fade";
+  }
+  set transition(value: TransitionName) {
+    this.setAttribute("transition", value);
+  }
+
+  /** The visitor's preference: "light", "dark" or "system". */
+  get preference(): Preference {
+    return this.#controller?.preference ?? "system";
+  }
+  /** The theme that shows: "light" or "dark". */
+  get theme(): "light" | "dark" {
+    return this.#controller?.resolved ?? "light";
+  }
+
+  /** Switches the theme with this toggle's transition, as a click would. */
+  toggle(): Promise<void> {
+    const controller = this.#connect();
+    return this.#change(controller.resolved === "dark" ? "light" : "dark");
+  }
+
+  /** Sets a preference with this toggle's transition. */
+  set(preference: Preference): Promise<void> {
+    this.#connect();
+    return this.#change(preference);
+  }
+
+  connectedCallback() {
+    this.#render();
+    const controller = this.#connect();
+    this.#unsubscribe?.();
+    this.#unsubscribe = controller.subscribe((state) => this.#sync(state));
+    this.#sync(controller.state);
+  }
+
+  disconnectedCallback() {
+    this.#unsubscribe?.();
+    this.#unsubscribe = null;
+  }
+
+  attributeChangedCallback(name: string, previous: string | null, next: string | null) {
+    if (previous === next || !this.isConnected) return;
+    if (name === "storage-key" || name === "attribute" || name === "default-preference") {
+      this.#controller = null;
+      this.connectedCallback();
+      return;
+    }
+    this.#render();
+    if (this.#controller) this.#sync(this.#controller.state);
+  }
+
+  #connect(): ThemeController {
+    if (!this.#controller) {
+      const fallback = this.getAttribute("default-preference");
+      this.#controller = getThemeController({
+        storageKey: this.getAttribute("storage-key") ?? undefined,
+        attribute: this.getAttribute("attribute") ?? undefined,
+        defaultPreference: isPreference(fallback) ? fallback : undefined,
+      });
+    }
+    return this.#controller;
+  }
+
+  #render() {
+    const root = this.shadowRoot;
+    if (!root) return;
+    const html = shadowHtml(this.variant, {
+      label: this.getAttribute("label") ?? undefined,
+      light: this.getAttribute("label-light") ?? undefined,
+      system: this.getAttribute("label-system") ?? undefined,
+      dark: this.getAttribute("label-dark") ?? undefined,
+    });
+    if (html === this.#rendered) return;
+    // A server-rendered shadow root with the same markup stays as it is; only differences redraw.
+    if (!this.#rendered && root.innerHTML === html) {
+      this.#rendered = html;
+      return;
+    }
+    root.innerHTML = html;
+    this.#rendered = html;
+  }
+
+  #sync(state: ThemeState) {
+    const root = this.shadowRoot;
+    if (!root) return;
+    const dark = state.resolved === "dark";
+    for (const control of root.querySelectorAll('[role="switch"]')) control.setAttribute("aria-checked", String(dark));
+    for (const option of root.querySelectorAll<HTMLElement>('[role="radio"]')) {
+      const picked = option.dataset.value === state.preference;
+      option.setAttribute("aria-checked", String(picked));
+      option.tabIndex = picked ? 0 : -1;
+    }
+    this.toggleAttribute("data-dark", dark);
+    this.dataset.preference = state.preference;
+  }
+
+  #onClick(event: MouseEvent) {
+    const target = event.target as Element | null;
+    const option = target?.closest<HTMLElement>('[role="radio"]');
+    if (option) {
+      const value = option.dataset.value;
+      if (isPreference(value)) void this.#change(value);
+      return;
+    }
+    if (target?.closest('[role="switch"]')) void this.toggle();
+  }
+
+  // The segmented variant is a radio group: arrows move and pick, like native radios.
+  #onKey(event: KeyboardEvent) {
+    const option = (event.target as Element | null)?.closest<HTMLElement>('[role="radio"]');
+    if (!option) return;
+    const options = Array.from(this.shadowRoot?.querySelectorAll<HTMLElement>('[role="radio"]') ?? []);
+    let index = options.indexOf(option);
+    const rtl = getComputedStyle(this).direction === "rtl";
+    if (event.key === " " || event.key === "Enter") {
+      event.preventDefault();
+      option.click();
+      return;
+    }
+    if (event.key === "ArrowRight" || event.key === "ArrowDown") index += rtl && event.key === "ArrowRight" ? -1 : 1;
+    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") index += rtl && event.key === "ArrowLeft" ? 1 : -1;
+    else if (event.key === "Home") index = 0;
+    else if (event.key === "End") index = options.length - 1;
+    else return;
+    event.preventDefault();
+    const next = options[(index + options.length) % options.length];
+    next?.focus();
+    next?.click();
+  }
+
+  async #change(preference: Preference) {
+    const controller = this.#connect();
+    const before = controller.resolved;
+    const after = preference === "system" ? null : preference;
+    const box = this.getBoundingClientRect();
+    const duration = Number(this.getAttribute("duration")) || undefined;
+    const update = () => {
+      controller.set(preference);
+      this.dispatchEvent(
+        new CustomEvent<ThemeChangeDetail>("themechange", { detail: controller.state, bubbles: true, composed: true }),
+      );
+    };
+    // Nothing on the page changes colour (the same theme, or system resolving to the same one):
+    // no page transition, just the toggle's own movement.
+    if ((after ?? predicted(preference)) === before) return update();
+    await runTransition(this.transition, update, {
+      origin: { x: box.left + box.width / 2, y: box.top + box.height / 2 },
+      to: after ?? predicted(preference),
+      duration,
+      lift: this,
+    });
+  }
+}
+
+function predicted(preference: Preference): "light" | "dark" {
+  if (preference !== "system") return preference;
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+}
+
+/** Registers <nepali-theme-toggle> once. Safe to call more than once, and on the server (does nothing). */
+export function defineNepaliThemeToggle(tag = "nepali-theme-toggle"): void {
+  if (typeof customElements === "undefined" || customElements.get(tag)) return;
+  customElements.define(tag, tag === "nepali-theme-toggle" ? NepaliThemeToggle : class extends NepaliThemeToggle {});
+}
+
+declare global {
+  interface HTMLElementTagNameMap {
+    "nepali-theme-toggle": NepaliThemeToggle;
+  }
+  interface HTMLElementEventMap {
+    themechange: CustomEvent<ThemeChangeDetail>;
+  }
+}

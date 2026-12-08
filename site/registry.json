@@ -1,0 +1,27 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "nepali-theme-toggle",
+  "homepage": "https://nepali-theme-toggle.sanam.me",
+  "items": [
+    {
+      "name": "nepali-theme-toggle",
+      "type": "registry:ui",
+      "title": "Nepali Theme Toggle",
+      "description": "A light and dark theme toggle drawn from the sun and moon of Nepal's flag: switch, button, segmented and flag variants, four sizes, and fade, circle, sunrise and flag page transitions. React, Tailwind CSS and next-themes.",
+      "author": "Sanam Pakuwal (https://github.com/sanamhub)",
+      "dependencies": ["next-themes"],
+      "registryDependencies": ["utils"],
+      "files": [
+        {
+          "path": "registry/nepali-theme-toggle/nepali-theme-toggle.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "registry/nepali-theme-toggle/theme-transition.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Wrap your app in next-themes' ThemeProvider with attribute=\"class\", then render <NepaliThemeToggle /> in your header. Props: variant (switch, button, segmented, flag), size (sm, md, lg, xl), transition (none, fade, circle, sunrise, flag)."
+    }
+  ]
+}

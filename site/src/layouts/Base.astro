@@ -1,0 +1,114 @@
+---
+// The document shell: the no-flash script first, then fonts, metadata for search engines and
+// link previews, and structured data that describes the library, its author and the questions.
+import { Font } from "astro:assets";
+import { themeScript } from "nepali-theme-toggle";
+import { DESCRIPTION, FAQ, NPM, REPO, SITE, TITLE, VERSION } from "../data/content";
+import "../styles/site.css";
+
+interface Props {
+  /** For pages search engines should skip, such as the 404 page. */
+  noindex?: boolean;
+}
+const { noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, SITE).href;
+const image = `${SITE}/og.png`;
+
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE}/#website`,
+      url: `${SITE}/`,
+      name: "Nepali Theme Toggle",
+      alternateName: "नेपाली थिम टगल",
+      inLanguage: "en",
+      publisher: { "@id": `${SITE}/#author` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${SITE}/#author`,
+      name: "Sanam Pakuwal",
+      url: "https://sanam.me",
+      sameAs: ["https://github.com/sanamhub"],
+      address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": `${SITE}/#code`,
+      name: "nepali-theme-toggle",
+      description: DESCRIPTION,
+      codeRepository: REPO,
+      programmingLanguage: ["TypeScript", "JavaScript", "CSS"],
+      runtimePlatform: "Web browser",
+      license: "https://opensource.org/licenses/MIT",
+      version: VERSION,
+      author: { "@id": `${SITE}/#author` },
+      sameAs: [NPM],
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE}/#app`,
+      name: "Nepali Theme Toggle",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "Any (web browser)",
+      softwareVersion: VERSION,
+      description: DESCRIPTION,
+      url: `${SITE}/`,
+      image,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      author: { "@id": `${SITE}/#author` },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${SITE}/#faq`,
+      mainEntity: FAQ.map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline set:html={themeScript()} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{TITLE}</title>
+    <meta name="description" content={DESCRIPTION} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#F3F5FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#060D22" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="author" content="Sanam Pakuwal" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="text/markdown" href="/index.md" title="This page as Markdown" />
+    <link rel="help" type="text/plain" href="/llms.txt" title="llms.txt" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nepali Theme Toggle" />
+    <meta property="og:title" content={TITLE} />
+    <meta property="og:description" content={DESCRIPTION} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Nepali theme toggle: a crimson knob carrying the sun of Nepal's flag, beside one carrying the moon" />
+    <meta property="og:locale" content="en" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={TITLE} />
+    <meta name="twitter:description" content={DESCRIPTION} />
+    <meta name="twitter:image" content={image} />
+    <Font cssVariable="--font-latin" preload />
+    <Font cssVariable="--font-deva" />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(graph)} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
