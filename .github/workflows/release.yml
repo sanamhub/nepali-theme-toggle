@@ -55,9 +55,31 @@ jobs:
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
+      # Trusted publishing needs npm 11.5.1 or later and Node 24's bundled npm is older, so install
+      # the CLI here. Same version as the nepdate-typescript release.
+      - name: Install the npm CLI trusted publishing needs
+        run: |
+          npm install --global npm@11.21.1
+          npm --version
+      # npm points latest at anything published without --tag, so a pre-release goes to next.
+      # A version already on npm (the first release was published by hand) is skipped, and the
+      # job goes on to the GitHub release.
       - name: Publish to npm
         working-directory: packages/nepali-theme-toggle
-        run: npm publish --provenance --access public
+        env:
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${REF_NAME#v}"
+          if npm view "nepali-theme-toggle@$version" version >/dev/null 2>&1; then
+            echo "nepali-theme-toggle@$version is already on npm"
+            exit 0
+          fi
+          case "$version" in
+            *-*) dist_tag=next ;;
+            *) dist_tag=latest ;;
+          esac
+          npm publish --access public --tag "$dist_tag"
       - name: GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
