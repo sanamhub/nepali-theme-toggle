@@ -27,7 +27,7 @@ npm i nepali-theme-toggle
 ```tsx
 import { NepaliThemeToggle, ThemeScript, useTheme } from "nepali-theme-toggle/react";
 
-// root layout, in <head>
+// root layout, in <head>; add suppressHydrationWarning to <html>
 <ThemeScript attribute="class" />
 
 // header
@@ -43,14 +43,23 @@ const { theme, preference, setTheme, toggleTheme } = useTheme({ attribute: "clas
 in the right position, before any JavaScript loads. Without it, `nepali-theme-toggle/styles.css`
 holds the element's space until it is defined.
 
+### Content-Security-Policy
+
+The element's styles are adopted stylesheets, which a `style-src` without `'unsafe-inline'` allows.
+Two things are inline and take a nonce: the head script (`themeScriptTag(options, nonce)`, or
+`<ThemeScript nonce>` in React), and the `<style>` in a server-rendered toggle
+(`renderToggle({ nonce })`). For a static site, hash them instead: the head script is
+`themeScript(options)` and the style's content is the exported `STYLES`.
+
 ## Attributes
 
 | Attribute                                   | Values                                                 | Default                              |
 | ------------------------------------------- | ------------------------------------------------------ | ------------------------------------ |
 | `variant`                                   | `switch`, `button`, `segmented`, `flag`                | `switch`                             |
-| `size`                                      | `sm` (20 px), `md` (24 px), `lg` (32 px), `xl` (48 px) | `md`                                 |
-| `transition`                                | `none`, `fade`, `circle`, `sunrise`, `flag`            | `fade`                               |
-| `duration`                                  | milliseconds                                           | per transition                       |
+| `size`                                      | `sm` (24 px), `md` (32 px), `lg` (40 px), `xl` (56 px) | `md`                                 |
+| `transition`                                | `none`, `fade`, `circle`, `sunrise`, `flag`, or yours  | `fade`                               |
+| `duration`                                  | the page transition's length in milliseconds           | per transition                       |
+| `easing`                                    | the page transition's easing, any CSS easing function  | per transition                       |
 | `attribute`                                 | `data-theme`, any `data-*` name, or `class`            | `data-theme`                         |
 | `storage-key`                               | the localStorage key                                   | `theme`                              |
 | `default-preference`                        | `light`, `dark`, `system`                              | `system`                             |
@@ -70,12 +79,27 @@ Use the same `storage-key` and `attribute` on the head script and on every toggl
 | `--ntt-track`, `--ntt-border`  | the track                            | from `currentColor` |
 | `--ntt-ring`                   | the focus ring                       | `currentColor`      |
 | `--ntt-duration`, `--ntt-ease` | the knob's movement                  | `450ms`, ease out   |
+| `--ntt-page-duration`          | the page transition's length         | per transition      |
+| `--ntt-page-ease`              | the page transition's easing         | per transition      |
+
+The custom properties inherit, so one rule sets every toggle on the site. The page transition's
+attributes win over its custom properties:
+
+```css
+:root {
+  --ntt-page-duration: 300ms;
+  --ntt-page-ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+```
+
+The defaults are fade 400 ms, circle 650 ms, sunrise 750 ms and flag 950 ms (`DEFAULT_DURATION`).
 
 Parts for `::part()`: `control`, `track`, `knob`, `sun`, `moon`, `option`, `flag`.
 
 ## Events and methods
 
-- `themechange` (bubbles, composed): `detail` is `{ preference, resolved }`.
+- `themechange` (bubbles, composed): `detail` is `{ preference, resolved }`. Every toggle fires it on
+  every change, whether it came from that toggle, another toggle, another tab or the system setting.
 - `element.toggle()`, `element.set("light" | "dark" | "system")`: change the theme with the element's transition.
 - `element.theme`, `element.preference`: the current state.
 
@@ -88,19 +112,42 @@ import {
   themeScriptTag, // the same in a <script> tag, with an optional nonce
   renderToggle, // server HTML with a declarative shadow root
   runTransition, // run any update inside one of the page transitions
+  defineTransition, // add a transition of your own, for the transition attribute
   sunSvg,
   moonSvg, // the emblems as SVG strings
 } from "nepali-theme-toggle";
 ```
 
 The controller follows the system setting while the preference is `system`, other tabs through the
-`storage` event, and any other script that changes the theme attribute on `<html>`.
+`storage` event, and any other script that changes the theme attribute on `<html>`. If that
+attribute is removed, it puts it back. `controller.destroy()` stops all of that.
+
+### Your own transitions
+
+```ts
+import { defineTransition } from "nepali-theme-toggle";
+
+defineTransition("drop", async (update, { origin, duration = 600, easing = "ease-out" }) => {
+  const transition = document.startViewTransition(update);
+  await transition.ready;
+  document.documentElement.animate(
+    { clipPath: [`circle(0 at ${origin?.x}px 0)`, `circle(150vmax at ${origin?.x}px 0)`] },
+    { duration, easing, pseudoElement: "::view-transition-new(root)" },
+  );
+  await transition.finished;
+});
+// <nepali-theme-toggle transition="drop">
+```
+
+A transition gets the toggle's `duration` and `easing`, if any, and must call `update` once. It only runs with view transitions and without reduced
+motion; otherwise the theme changes at once. The site's playful page turns are written this way.
 
 ## Browser support
 
-Every browser with custom elements and shadow DOM. Page transitions need view transitions (Chrome
-and Edge 111, Safari 18, Firefox 144); elsewhere, and with reduced motion, the theme changes
-instantly.
+Browsers from Baseline 2023 on: the element uses `color-mix()`, `:dir()`, adopted stylesheets and,
+for server rendering, declarative shadow DOM (Chrome and Edge 120, Safari 17, Firefox 123). Page
+transitions need view transitions (Chrome and Edge 111, Safari 18, Firefox 144); elsewhere, and
+with reduced motion, the theme changes at once.
 
 ## License
 

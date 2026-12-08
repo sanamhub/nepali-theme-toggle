@@ -17,16 +17,21 @@ export { themeScript, themeScriptTag } from "./script.js";
 export {
   isVariant,
   type Labels,
+  markupKey,
   type RenderOptions,
   renderToggle,
   SIZES,
   type Size,
+  STYLES,
   shadowHtml,
+  shadowMarkup,
   VARIANTS,
   type Variant,
 } from "./template.js";
 export {
+  type BuiltInTransition,
   DEFAULT_DURATION,
+  defineTransition,
   isTransition,
   keyframes,
   prefersStill,
@@ -34,4 +39,5 @@ export {
   TRANSITIONS,
   type TransitionName,
   type TransitionOptions,
+  type TransitionRunner,
 } from "./transitions.js";

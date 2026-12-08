@@ -1,2 +1,5 @@
 [test]
 preload = ["./test/setup.ts"]
+coverage = true
+coverageThreshold = { lines = 0.85, functions = 0.85 }
+coverageSkipTestFiles = true

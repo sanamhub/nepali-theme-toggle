@@ -42,7 +42,7 @@ ${snippets}
 
 ${VARIANTS.map((v) => `- \`variant="${v.id}"\`, ${v.name}: ${v.text}`).join("\n")}
 
-Sizes: \`sm\` (20 px), \`md\` (24 px, default), \`lg\` (32 px), \`xl\` (48 px), or any size with the \`--ntt-size\` custom property.
+Sizes: \`sm\` (24 px), \`md\` (32 px, default), \`lg\` (40 px), \`xl\` (56 px), or any size with the \`--ntt-size\` custom property.
 
 ## Page transitions
 
@@ -61,14 +61,15 @@ Attributes on \`<nepali-theme-toggle>\` (React props in camelCase):
 | variant | switch, button, segmented, flag | switch |
 | size | sm, md, lg, xl | md |
 | transition | none, fade, circle, sunrise, flag | fade |
-| duration | milliseconds | per transition |
+| duration | the page transition's length in milliseconds | per transition |
+| easing | the page transition's easing, any CSS easing function | per transition |
 | attribute | data-theme, any data-* name, or class | data-theme |
 | storage-key | the localStorage key | theme |
 | default-preference | light, dark, system | system |
 | label | the accessible name | Dark theme |
 | label-light, label-system, label-dark | the segmented choices | Light, System, Dark |
 
-CSS custom properties: \`--ntt-size\`, \`--ntt-crimson\` (#dc143c), \`--ntt-blue\` (#003893), \`--ntt-emblem\` (#fff), \`--ntt-track\`, \`--ntt-border\`, \`--ntt-ring\`, \`--ntt-duration\`, \`--ntt-ease\`.
+CSS custom properties: \`--ntt-size\`, \`--ntt-crimson\` (#dc143c), \`--ntt-blue\` (#003893), \`--ntt-emblem\` (#fff), \`--ntt-track\`, \`--ntt-border\`, \`--ntt-ring\`, \`--ntt-duration\`, \`--ntt-ease\` (the knob), \`--ntt-page-duration\`, \`--ntt-page-ease\` (the page transition; they inherit, so \`:root\` sets every toggle, and the attributes win).
 
 Parts: control, track, knob, sun, moon, option, flag. Event: \`themechange\` with \`detail.preference\` and \`detail.resolved\`. Methods: \`toggle()\`, \`set(preference)\`.
 

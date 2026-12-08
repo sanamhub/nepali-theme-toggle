@@ -7,7 +7,7 @@ import { themeScript } from "nepali-theme-toggle";
 export const SITE = "https://nepali-theme-toggle.sanam.me";
 export const REPO = "https://github.com/sanamhub/nepali-theme-toggle";
 export const NPM = "https://www.npmjs.com/package/nepali-theme-toggle";
-export const VERSION = "1.0.0";
+export const VERSION = "1.1.0";
 export const CDN = "https://cdn.jsdelivr.net/npm/nepali-theme-toggle@1/dist/nepali-theme-toggle.js";
 export const REGISTRY_ITEM = `${SITE}/r/nepali-theme-toggle.json`;
 export const SKILL = `${SITE}/skill.md`;
@@ -196,7 +196,11 @@ export const TRANSITION_INFO = [
   { id: "fade", name: "Fade", text: "The whole page crossfades. Calm, and the default." },
   { id: "circle", name: "Circle", text: "The new theme opens as a circle from the toggle." },
   { id: "sunrise", name: "Sunrise", text: "Night falls from the top; the sun rises from the bottom." },
-  { id: "flag", name: "Flag", text: "The flag's outline grows from the toggle until it is the page." },
+  {
+    id: "flag",
+    name: "Flag",
+    text: "The flag sweeps across from its hoist, its two pennants leading the new theme in.",
+  },
   { id: "none", name: "None", text: "An instant change, also what reduced motion gets." },
 ] as const;
 
@@ -208,7 +212,7 @@ export const FEATURES = [
   ["Accessible", "A real switch or radio group: keyboard, screen readers, forced colours, right to left."],
   ["Reduced motion", "With prefers-reduced-motion the page and the knob change without animation."],
   ["Server rendering", "renderToggle() writes a declarative shadow root, so it is drawn before any JavaScript."],
-  ["Small", "No dependencies; about 6 KB gzipped for everything, glyphs included."],
+  ["Small", "No dependencies; 6 KB gzipped for everything, glyphs included."],
 ] as const;
 
 export const FAQ = [

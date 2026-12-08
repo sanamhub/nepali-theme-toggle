@@ -44,7 +44,13 @@ export class ThemeController {
   #listeners = new Set<Listener>();
   #media: MediaQueryList | null = null;
   #observer: MutationObserver | null = null;
-  #writing = false;
+  #onMedia = () => {
+    if (this.#state.preference === "system") this.#commit("system", false);
+  };
+  #onStorage = (event: StorageEvent) => {
+    if (event.key !== this.storageKey) return;
+    this.#commit(isPreference(event.newValue) ? event.newValue : this.defaultPreference, false);
+  };
 
   constructor(options: ThemeOptions = {}) {
     this.storageKey = options.storageKey ?? "theme";
@@ -56,18 +62,16 @@ export class ThemeController {
     if (typeof window === "undefined") return;
 
     this.#media = window.matchMedia("(prefers-color-scheme: dark)");
-    this.#media.addEventListener("change", () => {
-      if (this.#state.preference === "system") this.#commit("system", false);
-    });
-    window.addEventListener("storage", (event) => {
-      if (event.key !== this.storageKey) return;
-      this.#commit(isPreference(event.newValue) ? event.newValue : this.defaultPreference, false);
-    });
-    // Another script (a framework's own theme code, a docs theme) changed the page: follow it.
+    this.#media.addEventListener("change", this.#onMedia);
+    window.addEventListener("storage", this.#onStorage);
+    // Another script (a framework's own theme code, a docs theme) changed the page: follow it. If
+    // the attribute was removed (React resets <html> attributes it rendered, for one), put it back.
+    // The callback runs after this controller's own writes have finished, so it only acts on a
+    // difference.
     this.#observer = new MutationObserver(() => {
-      if (this.#writing) return;
       const shown = this.#shown();
-      if (shown && shown !== this.#state.resolved) this.#commit(shown, false);
+      if (!shown) this.#apply();
+      else if (shown !== this.#state.resolved) this.#commit(shown, false);
     });
     this.#observer.observe(document.documentElement, {
       attributes: true,
@@ -94,6 +98,15 @@ export class ThemeController {
   /** Switches to the opposite of what shows now, as an explicit light or dark. */
   toggle(): void {
     this.set(this.#state.resolved === "dark" ? "light" : "dark");
+  }
+
+  /** Stops following the system, other tabs and the page, and drops every subscriber. */
+  destroy(): void {
+    this.#media?.removeEventListener("change", this.#onMedia);
+    if (typeof window !== "undefined") window.removeEventListener("storage", this.#onStorage);
+    this.#observer?.disconnect();
+    this.#listeners.clear();
+    for (const [key, controller] of controllers) if (controller === this) controllers.delete(key);
   }
 
   /** Calls `listener` on every change. Returns the unsubscribe function. */
@@ -150,7 +163,6 @@ export class ThemeController {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
     const { preference, resolved } = this.#state;
-    this.#writing = true;
     if (this.attribute === "class") {
       root.classList.toggle("dark", resolved === "dark");
       root.classList.toggle("light", resolved === "light");
@@ -161,10 +173,6 @@ export class ThemeController {
     // The toggles' own CSS reads these, so a knob is in place before its script runs.
     root.style.setProperty("--ntt-on", resolved === "dark" ? "1" : "0");
     root.style.setProperty("--ntt-pick", String(PREFERENCES.indexOf(preference)));
-    // MutationObserver callbacks run after this task, so clear the flag after them.
-    queueMicrotask(() => {
-      this.#writing = false;
-    });
   }
 }
 

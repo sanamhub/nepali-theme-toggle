@@ -17,6 +17,7 @@ import {
   snippet,
   TRANSITION_INFO,
   VARIANTS,
+  VERSION,
 } from "../data/content";
 import { NE } from "../data/nepali";
 
@@ -83,7 +84,7 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
           <a class="button" href="#agents">Set it up with your AI agent</a>
         </div>
         <p class="meta">
-          Version 1.0.0, MIT. About 6 KB gzipped, no dependencies. <a href={NPM}>npm</a>, <a href={REPO}>source</a>.
+          Version {VERSION}, MIT. 6 KB gzipped, no dependencies. <a href={NPM}>npm</a>, <a href={REPO}>source</a>.
         </p>
       </div>
     </section>
@@ -132,10 +133,10 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
         {
           (
             [
-              ["sm", "20 px"],
-              ["md", "24 px"],
-              ["lg", "32 px"],
-              ["xl", "48 px"],
+              ["sm", "24 px"],
+              ["md", "32 px"],
+              ["lg", "40 px"],
+              ["xl", "56 px"],
             ] as const
           ).map(([size, px]) => (
             <li>
@@ -290,7 +291,8 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
             <tr><td><code>variant</code></td><td>switch, button, segmented, flag</td><td>switch</td></tr>
             <tr><td><code>size</code></td><td>sm, md, lg, xl</td><td>md</td></tr>
             <tr><td><code>transition</code></td><td>none, fade, circle, sunrise, flag</td><td>fade</td></tr>
-            <tr><td><code>duration</code></td><td>milliseconds</td><td>per transition</td></tr>
+            <tr><td><code>duration</code></td><td>the page transition's length in milliseconds</td><td>per transition</td></tr>
+            <tr><td><code>easing</code></td><td>the page transition's easing</td><td>per transition</td></tr>
             <tr><td><code>attribute</code></td><td>data-theme, any data-* name, or class</td><td>data-theme</td></tr>
             <tr><td><code>storage-key</code></td><td>the localStorage key</td><td>theme</td></tr>
             <tr><td><code>default-preference</code></td><td>light, dark, system</td><td>system</td></tr>
@@ -310,6 +312,7 @@ const headBytes = new TextEncoder().encode(`<script>${themeScript()}</script>`).
             <dt><code>--ntt-track</code>, <code>--ntt-border</code></dt><dd>The track; default from currentColor</dd>
             <dt><code>--ntt-ring</code></dt><dd>The focus ring</dd>
             <dt><code>--ntt-duration</code>, <code>--ntt-ease</code></dt><dd>The knob's movement</dd>
+            <dt><code>--ntt-page-duration</code>, <code>--ntt-page-ease</code></dt><dd>The page transition, for every toggle when set on <code>:root</code></dd>
           </dl>
         </div>
         <div>

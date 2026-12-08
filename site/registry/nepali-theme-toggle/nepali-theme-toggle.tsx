@@ -45,7 +45,7 @@ function SystemGlyph(props: React.SVGProps<SVGSVGElement>) {
   );
 }
 
-const SIZES = { sm: "text-[1.25rem]", md: "text-[1.5rem]", lg: "text-[2rem]", xl: "text-[3rem]" } as const;
+const SIZES = { sm: "text-[1.5rem]", md: "text-[2rem]", lg: "text-[2.5rem]", xl: "text-[3.5rem]" } as const;
 const EASE = "duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none";
 const CRIMSON = "bg-[var(--ntt-crimson,#dc143c)] text-[var(--ntt-emblem,#fff)]";
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -55,6 +55,10 @@ export interface NepaliThemeToggleProps {
   variant?: "switch" | "button" | "segmented" | "flag";
   size?: keyof typeof SIZES;
   transition?: ThemeTransition;
+  /** The page transition's length in milliseconds. Default per transition, or --ntt-page-duration. */
+  duration?: number;
+  /** The page transition's easing, any CSS easing function. Default per transition, or --ntt-page-ease. */
+  easing?: string;
   /** The accessible name. Default "Dark theme" ("Theme" for the segmented variant). */
   label?: string;
   className?: string;
@@ -63,7 +67,9 @@ export interface NepaliThemeToggleProps {
 export function NepaliThemeToggle({
   variant = "switch",
   size = "md",
-  transition = "circle",
+  transition = "fade",
+  duration,
+  easing,
   label,
   className,
 }: NepaliThemeToggleProps) {
@@ -80,7 +86,7 @@ export function NepaliThemeToggle({
     // next-themes applies the class in an effect, so flush it inside the transition's update.
     const update = () => flushSync(() => setTheme(next));
     if (to === resolvedTheme) return update();
-    void runThemeTransition(transition, update, { from, to });
+    void runThemeTransition(transition, update, { from, to, duration, easing });
   };
   const flip = (event: React.MouseEvent<HTMLElement>) => pick(dark ? "light" : "dark", event.currentTarget);
 
@@ -107,7 +113,7 @@ export function NepaliThemeToggle({
         role="radiogroup"
         aria-label={label ?? "Theme"}
         className={cn(
-          "relative inline-flex h-[1em] w-[2.75em] items-center rounded-full p-[0.0833em] align-middle leading-none",
+          "relative inline-flex h-[1em] w-[3em] items-center rounded-full p-[0.0833em] align-middle leading-none",
           TRACK,
           SIZES[size],
           className,
@@ -116,11 +122,11 @@ export function NepaliThemeToggle({
         <span
           aria-hidden="true"
           className={cn(
-            "absolute left-[0.0833em] size-[0.8333em] rounded-full shadow-sm transition-transform",
+            "absolute left-[0.125em] size-[0.8333em] translate-x-[calc(var(--pick)*0.9167em)] rounded-full shadow-sm transition-transform rtl:right-[0.125em] rtl:left-auto rtl:translate-x-[calc(var(--pick)*-0.9167em)]",
             CRIMSON,
             EASE,
           )}
-          style={{ transform: `translateX(${Math.max(index, 0) * 0.8333}em)` }}
+          style={{ "--pick": Math.max(index, 0) } as React.CSSProperties}
         />
         {options.map(({ value, name, Glyph }) => (
           // biome-ignore lint/a11y/useSemanticElements: a segmented control; buttons with the radio role and roving focus, as in the ARIA radio group pattern
@@ -133,13 +139,22 @@ export function NepaliThemeToggle({
             tabIndex={preference === value ? 0 : -1}
             onClick={(event) => pick(value, event.currentTarget)}
             onKeyDown={(event) => {
-              const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-              if (!step) return;
-              event.preventDefault();
+              const rtl = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
               const buttons = Array.from(
                 event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>('[role="radio"]') ?? [],
               );
-              const next = buttons[(buttons.indexOf(event.currentTarget) + step + 3) % 3];
+              const at = buttons.indexOf(event.currentTarget);
+              const target = {
+                ArrowRight: at + rtl,
+                ArrowLeft: at - rtl,
+                ArrowDown: at + 1,
+                ArrowUp: at - 1,
+                Home: 0,
+                End: buttons.length - 1,
+              }[event.key];
+              if (target === undefined) return;
+              event.preventDefault();
+              const next = buttons[(target + buttons.length) % buttons.length];
               next?.focus();
               next?.click();
             }}
