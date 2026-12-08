@@ -196,7 +196,11 @@ export const TRANSITION_INFO = [
   { id: "fade", name: "Fade", text: "The whole page crossfades. Calm, and the default." },
   { id: "circle", name: "Circle", text: "The new theme opens as a circle from the toggle." },
   { id: "sunrise", name: "Sunrise", text: "Night falls from the top; the sun rises from the bottom." },
-  { id: "flag", name: "Flag", text: "The flag sweeps across from its hoist, its two pennants leading the new theme in." },
+  {
+    id: "flag",
+    name: "Flag",
+    text: "The flag sweeps across from its hoist, its two pennants leading the new theme in.",
+  },
   { id: "none", name: "None", text: "An instant change, also what reduced motion gets." },
 ] as const;
 
