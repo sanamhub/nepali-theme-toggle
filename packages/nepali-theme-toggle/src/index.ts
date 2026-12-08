@@ -22,9 +22,9 @@ export {
   renderToggle,
   SIZES,
   type Size,
+  STYLES,
   shadowHtml,
   shadowMarkup,
-  STYLES,
   VARIANTS,
   type Variant,
 } from "./template.js";
