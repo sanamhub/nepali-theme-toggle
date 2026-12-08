@@ -234,6 +234,6 @@ export const FAQ = [
   },
   {
     q: "Is it free to use?",
-    a: "Yes, under the MIT licence, for personal, government and commercial sites.",
+    a: "Yes, under the MIT license, for personal, government and commercial sites.",
   },
 ] as const;

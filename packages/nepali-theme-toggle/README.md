@@ -102,6 +102,6 @@ Every browser with custom elements and shadow DOM. Page transitions need view tr
 and Edge 111, Safari 18, Firefox 144); elsewhere, and with reduced motion, the theme changes
 instantly.
 
-## Licence
+## License
 
 MIT

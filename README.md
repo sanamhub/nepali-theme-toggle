@@ -60,7 +60,7 @@ bun run --cwd site dev
 bun run --cwd site lighthouse   # after a build: every category at 100, performance at 95 or more
 ```
 
-## Licence
+## License
 
-MIT. Made in Kathmandu by [Sanam Pakuwal](https://github.com/sanamhub), first for
+MIT. Made with love by [Sanam Pakuwal](https://github.com/sanamhub), first for
 [nepdate.com](https://nepdate.com).

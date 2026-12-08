@@ -1055,23 +1055,59 @@ td:first-child {
 
 /* Footer */
 .foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1.5rem 3rem;
   max-width: var(--wide);
   margin: 0 auto;
-  padding: 2.5rem var(--gutter) 3rem;
+  padding: 2.75rem var(--gutter) 3.25rem;
   border-top: 1px solid var(--rule);
   color: var(--ink-2);
-  font-size: var(--step--1);
+  font-size: 0.95rem;
+}
+.foot-main {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.foot-flag {
+  flex: none;
+  width: 1.75rem;
+  height: auto;
 }
 .foot-ne {
-  flex-basis: 100%;
+  margin-bottom: 0.15rem;
   color: var(--ink);
   font-size: var(--step-1);
+  line-height: 1.3;
 }
-.foot p:last-child {
+.foot-credit a {
+  color: var(--ink);
+}
+.heart {
+  display: inline-block;
+  width: 0.95em;
+  height: 0.95em;
+  margin: 0 0.1em;
+  vertical-align: -0.12em;
+  fill: var(--crimson);
+}
+.foot-links {
   display: flex;
-  gap: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.foot-links a {
+  color: var(--ink-2);
+  text-decoration: none;
+}
+.foot-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+@media (max-width: 44rem) {
+  .foot {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
