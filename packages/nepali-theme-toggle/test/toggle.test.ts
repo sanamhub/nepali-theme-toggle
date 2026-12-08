@@ -11,6 +11,7 @@ import {
   shadowHtml,
   ThemeController,
   themeScript,
+  themeScriptTag,
 } from "../src/index.ts";
 
 const root = document.documentElement;
@@ -157,6 +158,11 @@ describe("themeScript", () => {
     expect(root.getAttribute("data-theme")).toBe("dark");
   });
 
+  test("themeScriptTag wraps the script, with an escaped nonce", () => {
+    expect(themeScriptTag()).toBe(`<script>${themeScript()}</script>`);
+    expect(themeScriptTag({}, 'a"b')).toStartWith('<script nonce="a&quot;b">');
+  });
+
   test("quotes option values safely", () => {
     const source = themeScript({ storageKey: '"</script><script>alert(1)//' });
     expect(source).not.toContain("</script>");
@@ -259,6 +265,48 @@ describe("<nepali-theme-toggle>", () => {
     radios[2]?.dispatchEvent(new KeyboardEvent("keydown", { key: "Home", bubbles: true }));
     await tick();
     expect(element?.preference).toBe("light");
+  });
+
+  test("the properties reflect to attributes, and the theme reads before connecting", () => {
+    const element = document.createElement("nepali-theme-toggle") as HTMLElement & {
+      variant: string;
+      transition: string;
+      preference: string;
+      theme: string;
+    };
+    element.variant = "button";
+    element.transition = "circle";
+    expect(element.getAttribute("variant")).toBe("button");
+    expect(element.getAttribute("transition")).toBe("circle");
+    expect(element.preference).toBe("system");
+    expect(element.theme).toBe("light");
+  });
+
+  test("toggle and set change the theme from script", async () => {
+    document.body.innerHTML = '<nepali-theme-toggle storage-key="e5"></nepali-theme-toggle>';
+    const element = document.querySelector("nepali-theme-toggle") as HTMLElement & {
+      toggle(): Promise<void>;
+      set(preference: string): Promise<void>;
+      preference: string;
+      theme: string;
+    };
+    await element.toggle();
+    expect(element.theme).toBe("dark");
+    await element.set("light");
+    expect(element.preference).toBe("light");
+    expect(root.dataset.theme).toBe("light");
+  });
+
+  test("Space picks the focused radio and End moves to the last", async () => {
+    document.body.innerHTML = '<nepali-theme-toggle storage-key="e6" variant="segmented"></nepali-theme-toggle>';
+    const element = document.querySelector("nepali-theme-toggle") as HTMLElement & { preference: string };
+    const radios = Array.from(element.shadowRoot?.querySelectorAll<HTMLElement>('[role="radio"]') ?? []);
+    radios[0]?.dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
+    await tick();
+    expect(element.preference).toBe("light");
+    radios[0]?.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+    await tick();
+    expect(element.preference).toBe("dark");
   });
 
   test("changing the variant redraws", () => {
