@@ -6,3 +6,4 @@ site/lighthouse/
 *.log
 .DS_Store
 site/public/r/
+assets/social-preview.png
