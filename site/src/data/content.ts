@@ -7,7 +7,7 @@ import { themeScript } from "nepali-theme-toggle";
 export const SITE = "https://nepali-theme-toggle.sanam.me";
 export const REPO = "https://github.com/sanamhub/nepali-theme-toggle";
 export const NPM = "https://www.npmjs.com/package/nepali-theme-toggle";
-export const VERSION = "1.1.0";
+export const VERSION = "1.1.1";
 export const CDN = "https://cdn.jsdelivr.net/npm/nepali-theme-toggle@1/dist/nepali-theme-toggle.js";
 export const REGISTRY_ITEM = `${SITE}/r/nepali-theme-toggle.json`;
 export const SKILL = `${SITE}/skill.md`;

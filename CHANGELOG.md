@@ -6,6 +6,8 @@ All notable changes to the `nepali-theme-toggle` package. The format follows
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-09
+
 ### Fixed
 
 - `renderToggle({ easing })`: the server-rendered toggle takes the page transition's easing, like
@@ -63,6 +65,7 @@ All notable changes to the `nepali-theme-toggle` package. The format follows
 - A single-file build for a script tag (`dist/nepali-theme-toggle.js`) and `styles.css`, which
   holds the element's space before it is defined.
 
-[Unreleased]: https://github.com/sanamhub/nepali-theme-toggle/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/sanamhub/nepali-theme-toggle/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/sanamhub/nepali-theme-toggle/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/sanamhub/nepali-theme-toggle/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/sanamhub/nepali-theme-toggle/releases/tag/v1.0.0
