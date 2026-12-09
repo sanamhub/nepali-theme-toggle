@@ -1,4 +1,17 @@
-# nepali-theme-toggle
+<p align="center">
+  <a href="https://nepali-theme-toggle.sanam.me"><img src="https://nepali-theme-toggle.sanam.me/favicon.svg" width="64" alt="Nepal's flag, the nepali-theme-toggle logo"></a>
+</p>
+
+<h1 align="center">nepali-theme-toggle</h1>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/nepali-theme-toggle"><img src="https://img.shields.io/npm/v/nepali-theme-toggle?logo=npm&color=dc143c" alt="nepali-theme-toggle on npm"></a>
+  <a href="https://bundlejs.com/?q=nepali-theme-toggle"><img src="https://img.shields.io/bundlejs/size/nepali-theme-toggle?color=003893" alt="Minified and gzipped size"></a>
+  <a href="https://www.npmjs.com/package/nepali-theme-toggle"><img src="https://img.shields.io/npm/types/nepali-theme-toggle" alt="TypeScript types included"></a>
+  <a href="https://github.com/sanamhub/nepali-theme-toggle/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
+</p>
+
+<a href="https://nepali-theme-toggle.sanam.me"><img src="https://raw.githubusercontent.com/sanamhub/nepali-theme-toggle/main/.github/assets/variants-light.png" alt="The four shapes: a switch, a round button, a three-way segmented control and the flag itself, each with its attribute"></a>
 
 A light and dark theme toggle with the sun and moon of Nepal's flag, drawn to the construction in
 Schedule 1 of the Constitution of Nepal. A web component for any framework, React bindings, a head
