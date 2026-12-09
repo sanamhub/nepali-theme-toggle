@@ -53,7 +53,9 @@ export default defineConfig({
       },
     },
     {
-      // One weight, cut to the site's own Nepali strings (scripts/subset-devanagari.ts).
+      // One weight, cut to the site's own Nepali strings (scripts/subset-devanagari.ts). It is
+      // preloaded and never swapped in after the first paint ("optional"): the Nepali labels sit
+      // above the fold, and a late swap from a wider system font re-wraps them and moves the page.
       provider: fontProviders.local(),
       name: "Anek Devanagari",
       cssVariable: "--font-deva",
@@ -65,7 +67,7 @@ export default defineConfig({
             src: ["./src/fonts/anek-devanagari-600-subset.woff2"],
             weight: "600",
             style: "normal",
-            display: "swap",
+            display: "optional",
             unicodeRange: ["U+0900-097F", "U+200C-200D", "U+25CC"],
           },
         ],
