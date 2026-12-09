@@ -5,7 +5,7 @@ license: MIT
 metadata:
   homepage: "https://nepali-theme-toggle.sanam.me"
   repository: "https://github.com/sanamhub/nepali-theme-toggle"
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Add the Nepali theme toggle
