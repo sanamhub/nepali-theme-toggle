@@ -127,6 +127,8 @@ export interface RenderOptions extends Labels {
   size?: Size;
   transition?: string;
   duration?: number;
+  /** The page transition's easing, any CSS easing function. */
+  easing?: string;
   storageKey?: string;
   attribute?: string;
   defaultPreference?: string;
@@ -146,6 +148,7 @@ export function renderToggle(options: RenderOptions = {}): string {
     size: options.size,
     transition: options.transition,
     duration: options.duration === undefined ? undefined : String(options.duration),
+    easing: options.easing,
     "storage-key": options.storageKey,
     attribute: options.attribute,
     "default-preference": options.defaultPreference,
