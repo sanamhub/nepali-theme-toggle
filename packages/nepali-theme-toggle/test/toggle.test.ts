@@ -191,6 +191,13 @@ describe("template", () => {
     expect(html).toContain(`data-ntt="${markupKey("flag", { label: 'Say "dark"' }).replace(/"/g, "&quot;")}"`);
   });
 
+  test("renderToggle writes the page transition's timing", () => {
+    const html = renderToggle({ transition: "circle", duration: 600, easing: "cubic-bezier(.4, 0, .2, 1)" });
+    expect(
+      html.startsWith('<nepali-theme-toggle transition="circle" duration="600" easing="cubic-bezier(.4, 0, .2, 1)">'),
+    ).toBe(true);
+  });
+
   test("renderToggle puts the nonce on its style", () => {
     expect(renderToggle({ nonce: "abc" })).toContain('<style nonce="abc">');
   });

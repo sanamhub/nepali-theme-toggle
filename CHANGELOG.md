@@ -6,6 +6,11 @@ All notable changes to the `nepali-theme-toggle` package. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- `renderToggle({ easing })`: the server-rendered toggle takes the page transition's easing, like
+  the `easing` attribute and React prop added in 1.1.0.
+
 ## [1.1.0] - 2026-12-08
 
 ### Added
