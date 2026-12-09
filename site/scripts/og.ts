@@ -50,12 +50,16 @@ const card = (w: number, h: number) => {
 };
 
 if (process.argv.includes("--github")) {
-  await sharp(Buffer.from(card(1280, 640))).png({ compressionLevel: 9 }).toFile("../assets/social-preview.png");
+  await sharp(Buffer.from(card(1280, 640)))
+    .png({ compressionLevel: 9 })
+    .toFile("../assets/social-preview.png");
   console.log("../assets/social-preview.png");
   process.exit(0);
 }
 
-await sharp(Buffer.from(card(1200, 630))).png({ compressionLevel: 9 }).toFile("public/og.png");
+await sharp(Buffer.from(card(1200, 630)))
+  .png({ compressionLevel: 9 })
+  .toFile("public/og.png");
 
 const icon = `<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180" viewBox="0 0 180 180">
   <rect width="180" height="180" fill="#f3f5fa"/>
