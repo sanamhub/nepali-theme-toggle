@@ -2,38 +2,16 @@
 // page" buttons, the playground (its preview and its code) and the copy buttons.
 import "nepali-theme-toggle/define";
 import { getThemeController, runTransition, type TransitionName } from "nepali-theme-toggle";
+import "./fun-register";
 import { type Choice, DEFAULT_CHOICE, type Framework, snippet } from "../data/content";
-import { FUN, loadFun } from "./fun-register";
 import "./copy";
+import { type Look, onLook, resetLook, setLook } from "./look";
 import "./package-manager";
 
-const toggles = () => document.querySelectorAll("nepali-theme-toggle");
-const STORE = "ntt-site-transition";
-
-// The hero's picker sets the page turn for every toggle on the page, and is remembered.
+// The hero's picker and the playground set one look for every toggle on the site (./look).
 const picker = document.querySelector<HTMLFieldSetElement>("[data-transition-picker]");
-function applyTransition(name: TransitionName) {
-  for (const toggle of toggles()) {
-    if (!toggle.hasAttribute("data-preview-toggle")) toggle.transition = name;
-  }
-}
-try {
-  const saved = localStorage.getItem(STORE) as TransitionName | null;
-  const input = saved && picker?.querySelector<HTMLInputElement>(`input[value="${saved}"]`);
-  if (input) {
-    input.checked = true;
-    applyTransition(saved);
-  }
-} catch {
-  // Storage blocked: the default stays.
-}
 picker?.addEventListener("change", (event) => {
-  const name = (event.target as HTMLInputElement).value as TransitionName;
-  if ((FUN as readonly string[]).includes(name)) void loadFun();
-  applyTransition(name);
-  try {
-    localStorage.setItem(STORE, name);
-  } catch {}
+  setLook({ transition: (event.target as HTMLInputElement).value });
 });
 
 // "Turn the page with ...": plays that transition once, growing from the button that was pressed.
@@ -88,7 +66,33 @@ function render() {
     installText.textContent = out.install ?? "";
   }
 }
-form?.addEventListener("change", render);
+// The page turn, the night knob and the colour go to the whole site; the shape and the size only
+// to the preview.
+const SITE_WIDE = new Set(["transition", "night", "colour"]);
+form?.addEventListener("change", (event) => {
+  const field = event.target as HTMLInputElement;
+  if (SITE_WIDE.has(field.name)) setLook({ [field.name]: field.value || undefined });
+  else render();
+});
+form?.querySelector("[data-reset]")?.addEventListener("click", () => {
+  form.reset();
+  resetLook();
+});
+
+function check(name: string, value: string) {
+  const input = form?.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
+  if (input) input.checked = true;
+}
+onLook((look: Look) => {
+  const transition = look.transition ?? DEFAULT_CHOICE.transition;
+  const pick = picker?.querySelector<HTMLInputElement>(`input[value="${transition}"]`);
+  if (pick) pick.checked = true;
+  // The playground's code has no playful page turns; its own pick stays when one is chosen.
+  check("transition", transition);
+  check("night", look.night ?? "");
+  check("colour", look.colour ?? "");
+  render();
+});
 
 // Framework tabs: one panel whose content changes, arrow keys move between tabs.
 const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-tabs] [role=tab]"));

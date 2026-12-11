@@ -199,7 +199,13 @@ pre {
     background: transparent;
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
-    animation: top-fill linear both;
+    animation-name: top-fill;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+  }
+  /* A selector of its own: the minifier folds longhands that share a rule into the animation
+     shorthand, which cannot carry a timeline, and browsers then drop the whole declaration. */
+  header.top {
     animation-timeline: scroll();
     animation-range: 0 5rem;
   }
@@ -1220,6 +1226,22 @@ h3 {
 .controls {
   display: grid;
   gap: 1.75rem;
+}
+.controls-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 0;
+  color: var(--ink-2);
+  font-size: var(--step--1);
+}
+.button.button-small {
+  min-height: 2.25rem;
+  padding: 0 0.95rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
 }
 .result {
   min-width: 0;
