@@ -1,30 +1,103 @@
 ---
-// The site footer: the credit, the setup guide for each framework, and the project's links.
-import { FRAMEWORK_PAGES, NPM, REPO } from "../data/content";
+// The site footer: what this is and who made it, the setup guides, the project's links, and under
+// them the hills and the Himalaya with a string of prayer flags, the flag's sun over the peaks by day
+// and its moon by night.
+import { moon, sun } from "nepali-theme-toggle";
+import { FRAMEWORK_PAGES, NPM, RELEASES, REPO } from "../data/content";
 import { NE } from "../data/nepali";
 import Glyph from "./Glyph.astro";
+
+// The prayer flags hang from a rope that sags between three poles, in the five colours in their
+// usual order: blue, white, red, green, yellow.
+const FLAG_COLOURS = ["#1f5fbf", "#f6f4ee", "#d7263d", "#2e9d5b", "#f2c12e"];
+const spans: ReadonlyArray<readonly [number, number, number, number, number, number]> = [
+  // x0, y0, control x, control y, x1, y1
+  [70, 112, 250, 168, 430, 118],
+  [430, 118, 640, 176, 850, 112],
+];
+const flags = spans.flatMap(([x0, y0, cx, cy, x1, y1], span) =>
+  Array.from({ length: 17 }, (_, i) => {
+    const t = (i + 1) / 18;
+    const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x1;
+    const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y1;
+    const slope = (2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy)) / (2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx));
+    return {
+      x: x.toFixed(1),
+      y: y.toFixed(1),
+      angle: ((Math.atan(slope) * 180) / Math.PI).toFixed(1),
+      fill: FLAG_COLOURS[(i + span * 2) % FLAG_COLOURS.length],
+    };
+  }),
+);
+const ropes = spans.map(([x0, y0, cx, cy, x1, y1]) => `M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`).join("");
 ---
 
 <footer class="foot">
-  <div class="foot-main">
-    <Glyph name="flag" class="foot-flag" />
-    <div>
+  <div class="foot-cols">
+    <div class="foot-about">
+      <a class="foot-brand" href="/">
+        <Glyph name="flag" class="foot-flag" />
+        <span>nepali-theme-toggle</span>
+      </a>
       <p class="foot-ne" lang="ne">{NE.fromFlag}</p>
-      <p class="foot-credit">
-        Made with <svg class="heart" viewBox="0 0 24 24" role="img" aria-label="love"><path
+      <p>
+        A light and dark theme toggle with the sun and moon of Nepal's flag. Made with <svg
+          class="heart"
+          viewBox="0 0 24 24"
+          role="img"
+          aria-label="love"
+          ><path
             d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.2 0 3.9 1.3 5.3 3.2 1.4-1.9 3.1-3.2 5.3-3.2 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21Z"
-          ></path></svg> by <a href="https://sanam.me" rel="author">Sanam Pakuwal</a>, first for{" "}
-        <a href="https://nepdate.com">nepdate.com</a>. MIT license.
+          ></path></svg
+        > by <a href="https://sanam.me" rel="author">Sanam Pakuwal</a>, first for <a href="https://nepdate.com"
+          >nepdate.com</a
+        >. MIT license.
       </p>
     </div>
+    <nav class="foot-col" aria-labelledby="foot-guides">
+      <h2 id="foot-guides">Setup guides</h2>
+      <ul>
+        {FRAMEWORK_PAGES.map((page) => <li><a href={`/${page.slug}/`}>{page.short}</a></li>)}
+      </ul>
+    </nav>
+    <nav class="foot-col" aria-labelledby="foot-project">
+      <h2 id="foot-project">Project</h2>
+      <ul>
+        <li><a href={REPO}>GitHub</a></li>
+        <li><a href={NPM}>npm</a></li>
+        <li><a href={RELEASES}>Release notes</a></li>
+        <li><a href="/skill.md">Agent skill</a></li>
+        <li><a href="/llms.txt">llms.txt</a></li>
+        <li><a href="/index.md">This page in Markdown</a></li>
+      </ul>
+    </nav>
   </div>
-  <nav class="foot-links foot-guides" aria-label="Setup guides">
-    {FRAMEWORK_PAGES.map((page) => <a href={`/${page.slug}/`}>{page.short}</a>)}
-  </nav>
-  <nav class="foot-links" aria-label="Project links">
-    <a href={REPO}>GitHub</a>
-    <a href={NPM}>npm</a>
-    <a href="/llms.txt">llms.txt</a>
-    <a href="/index.md">Markdown</a>
-  </nav>
+
+  <svg class="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <g class="scene-sun" transform="translate(1150 38) scale(2)">
+      <circle r={sun.disc.r} />
+      <path d={sun.rays} />
+    </g>
+    <g class="scene-moon" transform="translate(1150 38) scale(2) translate(0 -28.2)">
+      <path d={moon.crescent} />
+      <circle cy={moon.disc.cy} r={moon.disc.r} />
+      <path d={moon.rays} />
+    </g>
+    <path
+      class="scene-peaks"
+      d="M0 240V150L70 124 130 138 210 80 256 110 320 82 372 100 450 26 490 58 524 46 600 104 660 82 718 112 790 50 834 76 874 66 950 116 1020 60 1056 82 1108 70 1150 96 1200 84V240Z"
+    />
+    <path
+      class="scene-snow"
+      d="M210 80 231 94 222 92 214 97 205 92 191 94ZM450 26 472 44 462 41 454 47 446 41 431 44ZM790 50 815 65 805 62 797 68 788 62 773 65ZM1020 60 1043 74 1033 71 1025 77 1016 71 1002 74Z"
+    />
+    <path class="scene-hills" d="M0 240v-56c90-24 170-8 250-22s150-30 240-10 170 26 260 6 180-30 270-8 120 20 180 8v82Z" />
+    <path class="scene-rope" d={ropes} />
+    <path class="scene-pole" d="M70 112v128M430 118v122M850 112v128" />
+    {
+      flags.map((f) => (
+        <rect x={f.x} y={f.y} width="15" height="19" fill={f.fill} transform={`rotate(${f.angle} ${f.x} ${f.y})`} />
+      ))
+    }
+  </svg>
 </footer>

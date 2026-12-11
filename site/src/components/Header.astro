@@ -1,10 +1,10 @@
 ---
 // The site header, fixed to the top while the page scrolls: the name, the sections, the setup
-// guides in a menu, the version and the project's homes, and a toggle. On the home page the section
+// guides in a menu, the project's homes, and a toggle. On the home page the section
 // links are anchors; elsewhere they lead back to the home page. On a phone the links fold into one
 // menu and the icons stay.
 import { renderToggle } from "nepali-theme-toggle";
-import { DEFAULT_CHOICE, FRAMEWORK_PAGES, NPM, RELEASES, REPO, VERSION } from "../data/content";
+import { DEFAULT_CHOICE, FRAMEWORK_PAGES, NPM, REPO } from "../data/content";
 import { NE } from "../data/nepali";
 import Glyph from "./Glyph.astro";
 import Icon from "./Icon.astro";
@@ -56,7 +56,6 @@ const sections = [
     </nav>
 
     <div class="top-tools">
-      <a class="version" href={RELEASES} aria-label={`Version ${VERSION}, release notes`}>v{VERSION}</a>
       <a class="icon-link home-link" href={REPO} aria-label="Source on GitHub" title="GitHub"><Icon name="github" /></a>
       <a class="icon-link home-link" href={NPM} aria-label="Package on npm" title="npm"><Icon name="npm" /></a>
       <details class="drop top-menu" data-drop>

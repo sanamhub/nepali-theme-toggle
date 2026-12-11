@@ -77,6 +77,45 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The sky above the hero, fading before the first section: by day the sun's rays fan down from
+   above the page, by night a faint scatter of stars. */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 110vh;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg at 50% -12vh,
+    rgb(255 190 80 / 0.13) 0deg 3deg,
+    transparent 3deg 15deg
+  );
+  -webkit-mask-image: radial-gradient(120vmax 75vh at 50% -12vh, #000 25%, transparent 75%);
+  mask-image: radial-gradient(120vmax 75vh at 50% -12vh, #000 25%, transparent 75%);
+}
+:root[data-theme="dark"] body::before {
+  background:
+    radial-gradient(1.4px 1.4px at 24px 40px, #fff 60%, transparent),
+    radial-gradient(1px 1px at 130px 92px, #fff 60%, transparent),
+    radial-gradient(1.2px 1.2px at 210px 18px, #fff 60%, transparent),
+    radial-gradient(1px 1px at 76px 170px, #fff 60%, transparent),
+    radial-gradient(1.6px 1.6px at 250px 140px, #fff 60%, transparent),
+    radial-gradient(1px 1px at 180px 230px, #fff 60%, transparent);
+  background-size:
+    280px 260px,
+    280px 260px,
+    280px 260px,
+    280px 260px,
+    280px 260px,
+    280px 260px;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(#000 20%, transparent 85%);
+  mask-image: linear-gradient(#000 20%, transparent 85%);
+}
+
 a {
   color: inherit;
   text-decoration-thickness: 1px;
@@ -234,20 +273,6 @@ pre {
   align-items: center;
   gap: 0.25rem;
 }
-.version {
-  margin-right: 0.35rem;
-  padding: 0.2rem 0.6rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  color: var(--ink-2);
-  font-size: 0.8rem;
-  font-variant-numeric: tabular-nums;
-  text-decoration: none;
-}
-.version:hover {
-  border-color: var(--rule-strong);
-  color: var(--ink);
-}
 .icon {
   width: 1.1em;
   height: 1.1em;
@@ -366,7 +391,6 @@ pre {
   }
 }
 @media (max-width: 40rem) {
-  .version,
   .top-rule {
     display: none;
   }
@@ -1489,37 +1513,47 @@ td:first-child {
   color: var(--ink-2);
 }
 
-/* Footer */
+/* Footer: three columns, then the hills, the Himalaya and the prayer flags, with the flag's sun
+   over the peaks by day and its moon by night. */
 .foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 1.5rem 3rem;
-  max-width: var(--wide);
-  margin: 0 auto;
-  padding: 2.75rem var(--gutter) 3.25rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
   border-top: 1px solid var(--rule);
   color: var(--ink-2);
   font-size: 0.95rem;
 }
-.foot-main {
-  display: flex;
+.foot-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 1rem;
+}
+.foot-about {
+  max-width: 26rem;
+}
+.foot-about p {
+  margin-top: 0.75rem;
+}
+.foot-about a {
+  color: var(--ink);
+}
+.foot-brand {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem;
+  font-weight: 650;
+  text-decoration: none;
 }
 .foot-flag {
   flex: none;
-  width: 1.75rem;
+  width: 1.15rem;
   height: auto;
 }
 .foot-ne {
-  margin-bottom: 0.15rem;
   color: var(--ink);
   font-size: var(--step-1);
   line-height: 1.3;
-}
-.foot-credit a {
-  color: var(--ink);
 }
 .heart {
   display: inline-block;
@@ -1529,30 +1563,84 @@ td:first-child {
   vertical-align: -0.12em;
   fill: var(--crimson);
 }
-.foot-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+.foot-col h2 {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0;
 }
-.foot-links a {
+.foot-col ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot-col a {
   color: var(--ink-2);
   text-decoration: none;
 }
-.foot-links a:hover {
+.foot-col a:hover {
   color: var(--ink);
   text-decoration: underline;
 }
 @media (max-width: 44rem) {
-  .foot {
-    grid-template-columns: minmax(0, 1fr);
+  .foot-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .foot-about {
+    grid-column: 1 / -1;
   }
 }
-.foot-guides {
-  grid-column: 1 / -1;
-  order: 3;
-  padding-top: 1.25rem;
-  border-top: 1px dashed var(--rule);
-  font-size: var(--step--1);
+.scene {
+  display: block;
+  width: 100%;
+  height: clamp(9rem, 18vw, 15rem);
+}
+.scene-peaks {
+  fill: color-mix(in srgb, var(--blue) 16%, var(--sky));
+}
+.scene-snow {
+  fill: var(--raised);
+}
+.scene-hills {
+  fill: color-mix(in srgb, var(--blue) 30%, var(--sky));
+}
+.scene-rope,
+.scene-pole {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 55%, transparent);
+  stroke-width: 1.2;
+}
+.scene-pole {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.scene-sun {
+  fill: var(--crimson);
+}
+.scene-moon {
+  display: none;
+  fill: #e9edf7;
+}
+:root[data-theme="dark"] .scene-sun {
+  display: none;
+}
+:root[data-theme="dark"] .scene-moon {
+  display: inline;
+}
+:root[data-theme="dark"] .scene-peaks {
+  fill: color-mix(in srgb, var(--blue) 22%, var(--sky));
+}
+:root[data-theme="dark"] .scene-snow {
+  fill: color-mix(in srgb, #fff 55%, var(--sky));
+}
+:root[data-theme="dark"] .scene-hills {
+  fill: color-mix(in srgb, var(--blue) 36%, var(--sky));
+}
+:root[data-theme="dark"] .scene rect {
+  opacity: 0.8;
 }
 
 /* The playful page turns (src/scripts/fun.ts): their props move in a layer above the page with its
