@@ -5,6 +5,7 @@ import { renderToggle } from "nepali-theme-toggle";
 import Footer from "../components/Footer.astro";
 import Glyph from "../components/Glyph.astro";
 import Header from "../components/Header.astro";
+import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import {
   AGENT_PROMPT,
@@ -14,6 +15,7 @@ import {
   FRAMEWORKS,
   FUN_INFO,
   NPM,
+  PACKAGE_MANAGERS,
   REGISTRY_ITEM,
   REPO,
   SKILL,
@@ -77,16 +79,23 @@ const first = snippet("html", DEFAULT_CHOICE);
           The sun for light, the moon for dark, drawn to the construction in Nepal's constitution. One web component
           for any framework, with React bindings, a shadcn/ui item, and no flash of the wrong theme on load.
         </p>
-        <div class="get">
-          <div class="cmd">
-            <code>npm i nepali-theme-toggle</code>
-            <button class="copy" type="button" data-copy="npm i nepali-theme-toggle">Copy</button>
-          </div>
-          <a class="button" href="#agents">Set it up with your AI agent</a>
+        <div class="cta">
+          <a class="button" href="#playground">Open the playground</a>
+          <a class="button button-quiet" href={REPO}><Icon name="github" />GitHub</a>
+          <a class="button button-quiet" href={NPM}><Icon name="npm" />npm</a>
         </div>
-        <p class="meta">
-          Version {VERSION}, MIT. 6 KB gzipped, no dependencies. <a href={NPM}>npm</a>, <a href={REPO}>source</a>.
-        </p>
+        <div class="cmd hero-cmd">
+          <label class="pm">
+            <span class="visually-hidden">Package manager</span>
+            <select data-pm-select>
+              {PACKAGE_MANAGERS.map((pm) => <option value={pm.id}>{pm.id}</option>)}
+            </select>
+            <Icon name="chevron" class="pm-chevron" />
+          </label>
+          <code data-pm-cmd>{PACKAGE_MANAGERS[0].add} nepali-theme-toggle</code>
+          <button class="copy" type="button" data-copy-from="[data-pm-cmd]">Copy</button>
+        </div>
+        <p class="meta">Version {VERSION}, MIT, 6 KB gzipped, no dependencies.</p>
       </div>
     </section>
 

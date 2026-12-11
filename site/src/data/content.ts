@@ -8,7 +8,15 @@ export const SITE = "https://nepali-theme-toggle.sanam.me";
 export const REPO = "https://github.com/sanamhub/nepali-theme-toggle";
 export const NPM = "https://www.npmjs.com/package/nepali-theme-toggle";
 export const VERSION = "1.1.1";
+export const RELEASES = `${REPO}/releases/tag/v${VERSION}`;
 export const CDN = "https://cdn.jsdelivr.net/npm/nepali-theme-toggle@1/dist/nepali-theme-toggle.js";
+/** The hero's install command for each package manager, picked on the page and remembered. */
+export const PACKAGE_MANAGERS = [
+  { id: "npm", add: "npm i" },
+  { id: "pnpm", add: "pnpm add" },
+  { id: "yarn", add: "yarn add" },
+  { id: "bun", add: "bun add" },
+] as const;
 export const REGISTRY_ITEM = `${SITE}/r/nepali-theme-toggle.json`;
 export const SKILL = `${SITE}/skill.md`;
 

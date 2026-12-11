@@ -77,6 +77,45 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* The sky above the hero, fading before the first section: by day the sun's rays fan down from
+   above the page, by night a faint scatter of stars. */
+body::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 110vh;
+  z-index: -1;
+  pointer-events: none;
+  background: repeating-conic-gradient(
+    from 0deg at 50% -12vh,
+    rgb(255 190 80 / 0.13) 0deg 3deg,
+    transparent 3deg 15deg
+  );
+  -webkit-mask-image: radial-gradient(120vmax 75vh at 50% -12vh, #000 25%, transparent 75%);
+  mask-image: radial-gradient(120vmax 75vh at 50% -12vh, #000 25%, transparent 75%);
+}
+:root[data-theme="dark"] body::before {
+  background:
+    radial-gradient(1.4px 1.4px at 24px 40px, #fff 60%, transparent),
+    radial-gradient(1px 1px at 130px 92px, #fff 60%, transparent),
+    radial-gradient(1.2px 1.2px at 210px 18px, #fff 60%, transparent),
+    radial-gradient(1px 1px at 76px 170px, #fff 60%, transparent),
+    radial-gradient(1.6px 1.6px at 250px 140px, #fff 60%, transparent),
+    radial-gradient(1px 1px at 180px 230px, #fff 60%, transparent);
+  background-size:
+    280px 260px,
+    280px 260px,
+    280px 260px,
+    280px 260px,
+    280px 260px,
+    280px 260px;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(#000 20%, transparent 85%);
+  mask-image: linear-gradient(#000 20%, transparent 85%);
+}
+
 a {
   color: inherit;
   text-decoration-thickness: 1px;
@@ -119,6 +158,14 @@ pre {
   font-weight: 600;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .skip {
   position: absolute;
   left: 1rem;
@@ -134,19 +181,52 @@ pre {
 }
 
 /* Header */
+/* Header: fixed to the top, the page's sky showing through, with a rule that only appears once
+   the page has scrolled under it. */
 .top {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid transparent;
+  background: color-mix(in srgb, var(--sky) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
+  backdrop-filter: blur(14px) saturate(1.6);
+}
+@supports (animation-timeline: scroll()) {
+  .top {
+    animation: top-rule linear both;
+    animation-timeline: scroll();
+    animation-range: 0 4rem;
+  }
+}
+@supports not (animation-timeline: scroll()) {
+  .top {
+    border-bottom-color: var(--rule);
+  }
+}
+@keyframes top-rule {
+  to {
+    border-bottom-color: var(--rule);
+  }
+}
+.top-in {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 1rem;
   max-width: var(--wide);
+  min-height: 4rem;
   margin: 0 auto;
-  padding: 1.1rem var(--gutter);
+  padding: 0 var(--gutter);
+}
+[id] {
+  scroll-margin-top: 5rem;
 }
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
+  margin-right: auto;
+  white-space: nowrap;
   text-decoration: none;
   font-weight: 650;
   letter-spacing: -0.01em;
@@ -160,22 +240,183 @@ pre {
   color: var(--ink-2);
   font-size: var(--step--1);
 }
-.top nav {
+.top-links {
   display: flex;
   align-items: center;
-  gap: clamp(0.75rem, 2.5vw, 1.75rem);
-  font-size: 0.95rem;
+  gap: 0.15rem;
+  font-size: 0.94rem;
+  white-space: nowrap;
 }
-.top nav a {
-  text-decoration: none;
+.top-links > a,
+.top-links summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  padding: 0 0.7rem;
+  border-radius: 999px;
   color: var(--ink-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
 }
-.top nav a:hover {
+.top-links > a:hover,
+.top-links summary:hover,
+.top-links details[open] summary {
+  background: var(--sunken);
   color: var(--ink);
 }
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+.icon-link {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.icon-link:hover,
+.top-menu[open] .icon-link {
+  background: var(--sunken);
+  color: var(--ink);
+}
+.icon-link .icon {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.top-rule {
+  width: 1px;
+  height: 1.25rem;
+  margin: 0 0.5rem;
+  background: var(--rule-strong);
+}
+
+/* The menus: <details> with a panel under the summary. */
+.drop {
+  position: relative;
+}
+.drop summary {
+  list-style: none;
+}
+.drop summary::-webkit-details-marker {
+  display: none;
+}
+.drop-chevron {
+  width: 0.9rem;
+  height: 0.9rem;
+  transition: transform 0.2s var(--ease);
+}
+.drop[open] .drop-chevron {
+  transform: rotate(180deg);
+}
+.drop-panel {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  display: grid;
+  min-width: 11rem;
+  margin: 0;
+  padding: 0.35rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  list-style: none;
+}
+.drop-panel a {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.drop-panel a:hover,
+.drop-panel a[aria-current="page"] {
+  background: var(--sunken);
+}
+.drop-panel a[aria-current="page"] {
+  font-weight: 600;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .drop[open] .drop-panel {
+    animation: drop-in 0.16s var(--ease);
+  }
+}
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+.top-menu {
+  display: none;
+}
+.menu-panel {
+  right: 0;
+  left: auto;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem 0.5rem;
+  min-width: min(22rem, calc(100vw - 2 * var(--gutter)));
+}
+.menu-panel nav + nav {
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--rule);
+}
+@media (max-width: 72rem) {
+  .brand-ne {
+    display: none;
+  }
+}
+@media (max-width: 56rem) {
+  .top-links {
+    display: none;
+  }
+  .top-menu {
+    display: block;
+  }
+}
 @media (max-width: 40rem) {
-  .brand-ne,
-  .top nav a:not(:last-of-type) {
+  .top-rule {
+    display: none;
+  }
+}
+@media (max-width: 56rem) {
+  .menu-panel {
+    position: fixed;
+    top: 4.25rem;
+    right: var(--gutter);
+    left: var(--gutter);
+    min-width: 0;
+  }
+}
+.menu-home {
+  display: none;
+}
+@media (max-width: 30rem) {
+  .home-link {
+    display: none;
+  }
+  .menu-home {
+    display: block;
+  }
+}
+@media (max-width: 20rem) {
+  .brand-name {
     display: none;
   }
 }
@@ -228,13 +469,6 @@ h1 {
   font-size: var(--step-1);
   line-height: 1.5;
 }
-.get {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
 .cmd {
   display: inline-flex;
   align-items: center;
@@ -254,6 +488,97 @@ h1 {
 .cmd code::before {
   content: "$ ";
   color: var(--ink-2);
+}
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2rem;
+}
+@media (max-width: 34rem) {
+  .cta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .cta .button {
+    justify-content: center;
+  }
+  .cta .button:first-child {
+    grid-column: 1 / -1;
+  }
+}
+.hero-cmd {
+  margin-top: 0.9rem;
+  padding-left: 0.35rem;
+}
+.hero-cmd {
+  max-width: 100%;
+}
+.hero-cmd code {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hero-cmd code::before {
+  content: none;
+}
+@media (max-width: 34rem) {
+  .hero-cmd {
+    display: flex;
+  }
+  .hero-cmd code {
+    flex: 1;
+    font-size: 0.84rem;
+  }
+}
+.pm {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.6rem;
+  border-right: 1px solid var(--rule);
+}
+.pm select {
+  appearance: none;
+  min-height: 2.4rem;
+  padding: 0 1.9rem 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pm select:hover {
+  background: var(--sunken);
+}
+.pm-chevron {
+  position: absolute;
+  right: 0.65rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--ink-2);
+  pointer-events: none;
+}
+.button .icon {
+  margin-right: 0.5rem;
+}
+.button.button-quiet {
+  border: 1px solid var(--rule-strong);
+  background: var(--raised);
+  color: var(--ink);
+}
+.button.button-quiet:hover {
+  border-color: var(--ink);
+  background: var(--raised);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .button.button-quiet:hover {
+  border-color: var(--ink);
+  background: var(--raised);
+  color: var(--ink);
 }
 .meta {
   margin-top: 1.25rem;
@@ -436,7 +761,7 @@ h1 {
     margin-top: 0;
     font-size: var(--step-0);
   }
-  .hero .get {
+  .hero .cta {
     margin-top: 1.25rem;
   }
 }
@@ -1188,37 +1513,47 @@ td:first-child {
   color: var(--ink-2);
 }
 
-/* Footer */
+/* Footer: three columns, then the hills, the Himalaya and the prayer flags, with the flag's sun
+   over the peaks by day and its moon by night. */
 .foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 1.5rem 3rem;
-  max-width: var(--wide);
-  margin: 0 auto;
-  padding: 2.75rem var(--gutter) 3.25rem;
+  margin-top: clamp(2rem, 5vw, 4rem);
   border-top: 1px solid var(--rule);
   color: var(--ink-2);
   font-size: 0.95rem;
 }
-.foot-main {
-  display: flex;
+.foot-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 2rem clamp(2rem, 5vw, 4rem);
+  max-width: var(--wide);
+  margin: 0 auto;
+  padding: 3rem var(--gutter) 1rem;
+}
+.foot-about {
+  max-width: 26rem;
+}
+.foot-about p {
+  margin-top: 0.75rem;
+}
+.foot-about a {
+  color: var(--ink);
+}
+.foot-brand {
+  display: inline-flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.6rem;
+  font-weight: 650;
+  text-decoration: none;
 }
 .foot-flag {
   flex: none;
-  width: 1.75rem;
+  width: 1.15rem;
   height: auto;
 }
 .foot-ne {
-  margin-bottom: 0.15rem;
   color: var(--ink);
   font-size: var(--step-1);
   line-height: 1.3;
-}
-.foot-credit a {
-  color: var(--ink);
 }
 .heart {
   display: inline-block;
@@ -1228,30 +1563,84 @@ td:first-child {
   vertical-align: -0.12em;
   fill: var(--crimson);
 }
-.foot-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+.foot-col h2 {
+  margin: 0 0 0.75rem;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+  letter-spacing: 0;
 }
-.foot-links a {
+.foot-col ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot-col a {
   color: var(--ink-2);
   text-decoration: none;
 }
-.foot-links a:hover {
+.foot-col a:hover {
   color: var(--ink);
   text-decoration: underline;
 }
 @media (max-width: 44rem) {
-  .foot {
-    grid-template-columns: minmax(0, 1fr);
+  .foot-cols {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .foot-about {
+    grid-column: 1 / -1;
   }
 }
-.foot-guides {
-  grid-column: 1 / -1;
-  order: 3;
-  padding-top: 1.25rem;
-  border-top: 1px dashed var(--rule);
-  font-size: var(--step--1);
+.scene {
+  display: block;
+  width: 100%;
+  height: clamp(9rem, 18vw, 15rem);
+}
+.scene-peaks {
+  fill: color-mix(in srgb, var(--blue) 16%, var(--sky));
+}
+.scene-snow {
+  fill: var(--raised);
+}
+.scene-hills {
+  fill: color-mix(in srgb, var(--blue) 30%, var(--sky));
+}
+.scene-rope,
+.scene-pole {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 55%, transparent);
+  stroke-width: 1.2;
+}
+.scene-pole {
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.scene-sun {
+  fill: var(--crimson);
+}
+.scene-moon {
+  display: none;
+  fill: #e9edf7;
+}
+:root[data-theme="dark"] .scene-sun {
+  display: none;
+}
+:root[data-theme="dark"] .scene-moon {
+  display: inline;
+}
+:root[data-theme="dark"] .scene-peaks {
+  fill: color-mix(in srgb, var(--blue) 22%, var(--sky));
+}
+:root[data-theme="dark"] .scene-snow {
+  fill: color-mix(in srgb, #fff 55%, var(--sky));
+}
+:root[data-theme="dark"] .scene-hills {
+  fill: color-mix(in srgb, var(--blue) 36%, var(--sky));
+}
+:root[data-theme="dark"] .scene rect {
+  opacity: 0.8;
 }
 
 /* The playful page turns (src/scripts/fun.ts): their props move in a layer above the page with its

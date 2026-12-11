@@ -5,6 +5,7 @@ import { getThemeController, runTransition, type TransitionName } from "nepali-t
 import { type Choice, DEFAULT_CHOICE, type Framework, snippet } from "../data/content";
 import { FUN, loadFun } from "./fun-register";
 import "./copy";
+import "./package-manager";
 
 const toggles = () => document.querySelectorAll("nepali-theme-toggle");
 const STORE = "ntt-site-transition";
