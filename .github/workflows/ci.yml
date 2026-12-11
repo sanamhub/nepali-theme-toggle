@@ -54,7 +54,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        flutter: ["3.27.4", stable]
+        include:
+          - flutter: floor
+            version: "3.27.4"
+          - flutter: stable
+            version: ""
     defaults:
       run:
         working-directory: packages/nepali_theme_toggle_flutter
@@ -68,10 +72,10 @@ jobs:
       - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
         with:
           channel: stable
-          flutter-version: ${{ matrix.flutter == 'stable' && '' || matrix.flutter }}
+          flutter-version: ${{ matrix.version }}
           cache: true
       - name: Install
-        run: flutter pub get
+        run: flutter pub get --no-example
       - name: The glyphs match the web package
         run: |
           bun tool/glyphs.ts
@@ -82,7 +86,7 @@ jobs:
       - name: Analyze
         run: flutter analyze --no-fatal-infos lib test
       - name: Test
-        run: flutter test ${{ matrix.flutter == 'stable' && ' ' || '--exclude-tags golden' }}
+        run: flutter test ${{ matrix.flutter == 'floor' && '--exclude-tags golden' || '' }}
       - name: Keep the golden failures
         if: failure() && matrix.flutter == 'stable'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -93,7 +97,10 @@ jobs:
       - name: The example builds
         if: matrix.flutter == 'stable'
         working-directory: packages/nepali_theme_toggle_flutter/example
-        run: flutter build web
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter build web
       - name: Publish dry run
         if: matrix.flutter == 'stable'
         run: dart pub publish --dry-run

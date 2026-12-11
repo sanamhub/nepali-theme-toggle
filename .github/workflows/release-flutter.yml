@@ -51,7 +51,7 @@ jobs:
           channel: stable
       - name: Test
         run: |
-          flutter pub get
+          flutter pub get --no-example
           flutter analyze --no-fatal-infos lib test
           flutter test
       - name: Publish to pub.dev
