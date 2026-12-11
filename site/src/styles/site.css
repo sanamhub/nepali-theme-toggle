@@ -446,6 +446,7 @@ pre {
 }
 .hero .stage {
   grid-area: stage;
+  align-self: center;
 }
 .hero-text {
   grid-area: text;
@@ -1603,9 +1604,9 @@ td:first-child {
   }
 }
 .foot {
-  --hill: color-mix(in srgb, var(--blue) 30%, var(--sky));
-  --near: color-mix(in srgb, var(--blue) 20%, var(--sky));
-  --far: color-mix(in srgb, var(--blue) 11%, var(--sky));
+  --hill: color-mix(in srgb, var(--blue) 40%, var(--sky));
+  --near: color-mix(in srgb, var(--blue) 30%, var(--sky));
+  --far: color-mix(in srgb, var(--blue) 21%, var(--sky));
 }
 :root[data-theme="dark"] .foot {
   --hill: color-mix(in srgb, var(--blue) 42%, var(--sky));
@@ -1666,6 +1667,19 @@ td:first-child {
     transform-origin: 0 0;
     animation: flutter 2.4s ease-in-out infinite alternate;
   }
+  /* Delays in the stylesheet, not inline, so the site's CSP holds. */
+  .scene-flags g:nth-child(4n + 2) rect {
+    animation-delay: -0.6s;
+  }
+  .scene-flags g:nth-child(4n + 3) rect {
+    animation-delay: -1.2s;
+  }
+  .scene-flags g:nth-child(4n) rect {
+    animation-delay: -1.8s;
+  }
+  .scene-flags g:nth-child(3n) rect {
+    animation-duration: 2.9s;
+  }
 }
 @keyframes flutter {
   to {
@@ -1684,7 +1698,7 @@ td:first-child {
   font-size: var(--step--1);
 }
 .foot-base a {
-  color: var(--ink);
+  color: inherit;
   font-weight: 600;
 }
 

@@ -59,7 +59,6 @@ const flags = spans.flatMap(([x0, y0, cx, cy, x1, y1], span) =>
       y: y.toFixed(1),
       angle: ((Math.atan(slope) * 180) / Math.PI).toFixed(1),
       fill: FLAG_COLOURS[(i + span * 4) % FLAG_COLOURS.length],
-      delay: `${((i * 0.37 + span * 0.2) % 2.4).toFixed(2)}s`,
     };
   }),
 );
@@ -127,7 +126,7 @@ const poles = POLES.map(([x, y]) => `M${x} ${y - 4}V214`).join("");
       {
         flags.map((f) => (
           <g transform={`translate(${f.x} ${f.y}) rotate(${f.angle})`}>
-            <rect width="15" height="19" fill={f.fill} style={`animation-delay:${f.delay}`} />
+            <rect width="15" height="19" fill={f.fill} />
           </g>
         ))
       }
