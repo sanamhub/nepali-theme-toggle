@@ -3,7 +3,7 @@
 All notable changes to the Flutter package. The web package has its own changelog at the
 repository root.
 
-## 0.1.0 - 2026-12-11
+## 1.0.0 - 2026-12-11
 
 ### Added
 
