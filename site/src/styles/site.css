@@ -27,6 +27,11 @@
   --wide: 76rem;
   --radius: 14px;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --code-comment: #56607a;
+  --code-string: #1b6b3a;
+  --code-keyword: #b8102f;
+  --code-type: #003893;
+  --code-attr: #6b3fa0;
   color-scheme: light;
 }
 
@@ -39,6 +44,11 @@
   --rule: #1b2747;
   --rule-strong: #2c3b63;
   --crimson-ink: #ff6b86;
+  --code-comment: #8d98b5;
+  --code-string: #86d4a4;
+  --code-keyword: #ff7d94;
+  --code-type: #9cbcff;
+  --code-attr: #d3b0ff;
   --glow: rgb(190 210 255 / 0.1);
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 24px 56px -30px rgb(0 0 0 / 0.8);
   color-scheme: dark;
@@ -1267,17 +1277,17 @@ h3 {
   background-size: 16px 16px;
   color: var(--ink);
 }
+/* Every framework in view: the tabs wrap onto a second row rather than scroll. */
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.15rem;
   padding: 0.5rem 0.5rem 0;
-  overflow-x: auto;
-  scrollbar-width: none;
 }
 .tabs button {
   flex: none;
   min-height: 2.5rem;
-  padding: 0 0.85rem;
+  padding: 0 0.7rem;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
@@ -1312,7 +1322,17 @@ h3 {
   min-height: 2.75rem;
   background: var(--sunken);
   border-color: transparent;
-  overflow-x: auto;
+}
+/* Install commands that can run long (the shadcn registry URL) wrap rather than scroll. */
+.install,
+.guide .cmd {
+  max-width: 100%;
+  border-radius: 1.5rem;
+}
+.install code,
+.guide .cmd code {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .codebox {
   position: relative;
@@ -1323,10 +1343,31 @@ h3 {
   max-height: 26rem;
   border-radius: 10px;
   background: var(--sunken);
-  overflow: auto;
+  overflow: hidden auto;
   line-height: 1.6;
   font-size: 0.8rem;
   tab-size: 2;
+  /* Long lines wrap instead of scrolling sideways; the minified head script breaks anywhere. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Snippet colours, each at least 4.5:1 on the code background in both themes. */
+.tok-c {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.tok-s {
+  color: var(--code-string);
+}
+.tok-k {
+  color: var(--code-keyword);
+}
+.tok-t,
+.tok-n {
+  color: var(--code-type);
+}
+.tok-a {
+  color: var(--code-attr);
 }
 .codebox .copy {
   position: absolute;

@@ -2,6 +2,7 @@
 // The one page. Every toggle on it is the real element, drawn on the server (renderToggle) so it
 // is in place before any script, then upgraded by src/scripts/page.ts.
 import { renderToggle } from "nepali-theme-toggle";
+import Code from "../components/Code.astro";
 import Footer from "../components/Footer.astro";
 import Glyph from "../components/Glyph.astro";
 import Header from "../components/Header.astro";
@@ -282,7 +283,7 @@ const downloaded = downloadsLine();
               <button class="copy" type="button" data-copy-from="[data-install-text]">Copy</button>
             </div>
             <div class="codebox">
-              <pre><code data-code>{first.code}</code></pre>
+              <pre><Code code={first.code} data-code /></pre>
               <button class="copy" type="button" data-copy-from="[data-code]">Copy</button>
             </div>
           </div>

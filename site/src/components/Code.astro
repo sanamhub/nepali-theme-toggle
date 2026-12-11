@@ -1,0 +1,12 @@
+---
+// Highlighted code, drawn on the server from the same tokens the playground uses in the browser.
+import { tokenize } from "../scripts/highlight";
+
+interface Props {
+  code: string;
+  [attribute: `data-${string}`]: string | boolean;
+}
+const { code, ...attributes } = Astro.props;
+---
+
+<code {...attributes}>{tokenize(code).map(([kind, text]) => (kind ? <span class={`tok-${kind}`}>{text}</span> : text))}</code>
