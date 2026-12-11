@@ -5,7 +5,7 @@ license: MIT
 metadata:
   homepage: "https://nepali-theme-toggle.sanam.me"
   repository: "https://github.com/sanamhub/nepali-theme-toggle"
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Add the Nepali theme toggle
@@ -135,8 +135,11 @@ and make the toggle use that library's storage key (`storage-key="..."`).
 | `storage-key` (`storageKey`)               | localStorage key                                                       | `theme`      |
 | `default-preference` (`defaultPreference`) | `light`, `dark`, `system`                                              | `system`     |
 | `label`                                    | accessible name                                                        | `Dark theme` |
+| `night`                                    | `dim`: deep crimson knob while dark (flag variant unchanged)           | bright       |
 
-Colours: `--ntt-crimson` (knob), `--ntt-blue` (flag border, button ring), `--ntt-emblem` (sun and moon).
+Colours: `--ntt-crimson` (knob), `--ntt-blue` (flag border, button ring), `--ntt-emblem` (sun and moon),
+`--ntt-crimson-night` and `--ntt-emblem-night` (while dark). Suggest `night="dim"` for sites whose dark
+theme is very dark, or when the user finds the red knob too bright at night.
 Page transition timing: `duration` (ms) and `easing` attributes, or `--ntt-page-duration` and
 `--ntt-page-ease` on `:root` for every toggle.
 The track takes its colour from `currentColor`, so it fits light and dark headers without changes.

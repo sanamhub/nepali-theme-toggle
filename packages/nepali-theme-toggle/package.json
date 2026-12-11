@@ -1,6 +1,6 @@
 {
   "name": "nepali-theme-toggle",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "A light and dark theme toggle drawn from the sun and moon of Nepal's flag. One web component for any framework, with React bindings and a no-flash head script.",
   "keywords": [
     "theme-toggle",

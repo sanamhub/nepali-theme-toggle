@@ -32,7 +32,8 @@ export function isVariant(value: unknown): value is Variant {
   return typeof value === "string" && (VARIANTS as readonly string[]).includes(value);
 }
 
-export const STYLES = `:host{--_size:var(--ntt-size,2rem);--_crimson:var(--ntt-crimson,#dc143c);--_blue:var(--ntt-blue,#003893);--_emblem:var(--ntt-emblem,#fff);--_on:var(--ntt-on,0);--_pick:var(--ntt-pick,0);--_dur:var(--ntt-duration,450ms);--_ease:var(--ntt-ease,cubic-bezier(.22,1,.36,1));--_dir:1;display:inline-block;vertical-align:middle;font-size:var(--_size);line-height:0;-webkit-tap-highlight-color:transparent}
+export const STYLES = `:host{--_size:var(--ntt-size,2rem);--_crimson:var(--ntt-crimson,#dc143c);--_blue:var(--ntt-blue,#003893);--_emblem:var(--ntt-emblem,#fff);--_crimson-night:var(--ntt-crimson-night,var(--_crimson));--_emblem-night:var(--ntt-emblem-night,var(--_emblem));--_knob:color-mix(in oklab,var(--_crimson),var(--_crimson-night) calc(var(--_on)*100%));--_mark:color-mix(in oklab,var(--_emblem),var(--_emblem-night) calc(var(--_on)*100%));--_on:var(--ntt-on,0);--_pick:var(--ntt-pick,0);--_dur:var(--ntt-duration,450ms);--_ease:var(--ntt-ease,cubic-bezier(.22,1,.36,1));--_dir:1;display:inline-block;vertical-align:middle;font-size:var(--_size);line-height:0;-webkit-tap-highlight-color:transparent}
+:host([night=dim]){--_crimson-night:var(--ntt-crimson-night,#7a1129);--_emblem-night:var(--ntt-emblem-night,#f3e4e7)}
 :host([size=sm]){--_size:var(--ntt-size,1.5rem)}:host([size=lg]){--_size:var(--ntt-size,2.5rem)}:host([size=xl]){--_size:var(--ntt-size,3.5rem)}
 :host(:dir(rtl)){--_dir:-1}:host([hidden]){display:none}
 *{box-sizing:border-box}
@@ -44,15 +45,15 @@ svg{display:block;fill:currentColor}
 .moon{opacity:var(--_on);transform:rotate(calc((1 - var(--_on))*-90deg)) scale(calc(.6 + var(--_on)*.4))}
 .track{inline-size:1.8333em;block-size:1em;border-radius:1em;background:var(--ntt-track,color-mix(in srgb,currentColor 8%,transparent));border:max(1px,.0417em) solid var(--ntt-border,color-mix(in srgb,currentColor 22%,transparent));transition:border-color .2s ease}
 .track:hover{border-color:var(--ntt-border-hover,color-mix(in srgb,currentColor 45%,transparent))}
-.knob{position:absolute;inset-block-start:50%;inset-inline-start:.0833em;display:grid;place-items:center;inline-size:.75em;block-size:.75em;border-radius:50%;background:var(--_crimson);color:var(--_emblem);box-shadow:0 .03em .1em rgb(0 0 0/.22);transform:translate(calc(var(--_on)*.8333em*var(--_dir)),-50%);transition:transform var(--_dur) var(--_ease)}
+.knob{position:absolute;inset-block-start:50%;inset-inline-start:.0833em;display:grid;place-items:center;inline-size:.75em;block-size:.75em;border-radius:50%;background:var(--_knob);color:var(--_mark);box-shadow:0 .03em .1em rgb(0 0 0/.22);transform:translate(calc(var(--_on)*.8333em*var(--_dir)),-50%);transition:transform var(--_dur) var(--_ease),background-color var(--_dur) ease,color var(--_dur) ease}
 .knob svg{inline-size:.58em;block-size:.58em}
-.disc{inline-size:1em;block-size:1em;border-radius:50%;background:var(--_crimson);color:var(--_emblem);box-shadow:inset 0 0 0 .07em var(--_blue);transition:transform .2s ease}
+.disc{inline-size:1em;block-size:1em;border-radius:50%;background:var(--_knob);color:var(--_mark);box-shadow:inset 0 0 0 .07em var(--_blue);transition:transform .2s ease,background-color var(--_dur) ease,color var(--_dur) ease}
 .disc:hover{transform:scale(1.06)}.disc:active{transform:scale(.94)}
 .disc svg{inline-size:.62em;block-size:.62em}
 .group{position:relative;display:inline-flex;align-items:center;inline-size:3em;block-size:1em;padding:.0833em;border-radius:1em;background:var(--ntt-track,color-mix(in srgb,currentColor 8%,transparent));border:max(1px,.0417em) solid var(--ntt-border,color-mix(in srgb,currentColor 22%,transparent))}
-.pill{position:absolute;inset-block-start:50%;inset-inline-start:.125em;inline-size:.8333em;block-size:.8333em;margin-block-start:-.4167em;border-radius:50%;background:var(--_crimson);box-shadow:0 .03em .1em rgb(0 0 0/.22);transform:translateX(calc(var(--_pick)*.9167em*var(--_dir)));transition:transform var(--_dur) var(--_ease)}
+.pill{position:absolute;inset-block-start:50%;inset-inline-start:.125em;inline-size:.8333em;block-size:.8333em;margin-block-start:-.4167em;border-radius:50%;background:var(--_knob);box-shadow:0 .03em .1em rgb(0 0 0/.22);transform:translateX(calc(var(--_pick)*.9167em*var(--_dir)));transition:transform var(--_dur) var(--_ease),background-color var(--_dur) ease}
 .opt{position:relative;display:grid;place-items:center;flex:1 1 0;block-size:100%;border-radius:50%;cursor:pointer;color:color-mix(in srgb,currentColor 62%,transparent);transition:color .25s ease}
-.opt:hover{color:currentColor}.opt[aria-checked=true]{color:var(--_emblem)}
+.opt:hover{color:currentColor}.opt[aria-checked=true]{color:var(--_mark)}
 .opt svg{inline-size:.48em;block-size:.48em}
 .flag{inline-size:.99em;block-size:1.3em;transition:transform .2s ease}
 .flag:hover{transform:rotate(-3deg)}.flag:active{transform:scale(.94)}
@@ -129,6 +130,8 @@ export interface RenderOptions extends Labels {
   duration?: number;
   /** The page transition's easing, any CSS easing function. */
   easing?: string;
+  /** "dim" draws the knob in a deep crimson while the theme is dark. */
+  night?: "dim";
   storageKey?: string;
   attribute?: string;
   defaultPreference?: string;
@@ -149,6 +152,7 @@ export function renderToggle(options: RenderOptions = {}): string {
     transition: options.transition,
     duration: options.duration === undefined ? undefined : String(options.duration),
     easing: options.easing,
+    night: options.night,
     "storage-key": options.storageKey,
     attribute: options.attribute,
     "default-preference": options.defaultPreference,
