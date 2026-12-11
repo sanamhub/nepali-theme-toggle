@@ -21,9 +21,11 @@ export const PACKAGE_MANAGERS = [
 export const REGISTRY_ITEM = `${SITE}/r/nepali-theme-toggle.json`;
 export const SKILL = `${SITE}/skill.md`;
 
-export const TITLE = "Nepali Theme Toggle: the light and dark switch from Nepal's flag";
+// Search results show about 60 characters of a title and 155 of a description: the words people
+// search for ("dark mode toggle") come first in both.
+export const TITLE = "Nepali Theme Toggle: a dark mode toggle from Nepal's flag";
 export const DESCRIPTION =
-  "A theme toggle with the sun and moon of Nepal's flag. One web component for any framework, React and shadcn builds, no flash on load, accessible.";
+  "A dark mode toggle with the sun and moon of Nepal's flag: one web component for any framework, React, shadcn/ui and Flutter, no flash on load.";
 
 export const AGENT_PROMPT = `Add Nepali Theme Toggle (${SITE}) to this project. Read ${SKILL} and follow it: install it the way that fits this framework, add the no-flash script to the document head, put the toggle in the site header, and connect it to the dark mode this project already has.`;
 
@@ -492,6 +494,18 @@ export const FAQ = [
   {
     q: "Is there a Flutter version?",
     a: "Yes: nepali_theme_toggle on pub.dev, with the same four shapes, colours and page turns, the four from this site included. It stores the choice with the same values as the web toggle.",
+  },
+  {
+    q: "How do I use it with Tailwind CSS dark mode?",
+    a: 'Tailwind\'s dark: variant reads a dark class on <html> (darkMode: "class" in Tailwind 3, @custom-variant dark in Tailwind 4). Set attribute="class" on the toggle and on the head script, and every dark: style follows the toggle.',
+  },
+  {
+    q: "How do I stop the dark mode flash in Next.js?",
+    a: "Render <ThemeScript /> from nepali-theme-toggle/react inside <head> in the root layout, and add suppressHydrationWarning to <html>. The script sets the theme before the first paint, so the page never shows the wrong theme while React loads.",
+  },
+  {
+    q: "Does it follow the system dark mode setting?",
+    a: "Yes. Until the visitor picks, it follows prefers-color-scheme, and it keeps following when the system setting changes. The segmented shape offers light, system and dark, so a visitor can go back to following the device.",
   },
   {
     q: "Will the page flash white before the dark theme loads?",

@@ -14,6 +14,7 @@ import {
   SITE,
   SKILL,
   snippet,
+  TITLE,
   TRANSITION_INFO,
   VARIANTS,
   VERSION,
@@ -30,7 +31,7 @@ export function markdownPage(options: { allSnippets?: boolean } = {}): string {
       return `### ${name}\n\n${out.install ? `\`\`\`bash\n${out.install}\n\`\`\`\n\n` : ""}\`\`\`${out.lang}\n${out.code}\n\`\`\``;
     })
     .join("\n\n");
-  return `# Nepali Theme Toggle: the light and dark switch from Nepal's flag
+  return `# ${TITLE}
 
 ${DESCRIPTION}
 
