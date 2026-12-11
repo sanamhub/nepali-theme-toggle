@@ -1683,7 +1683,17 @@ td:first-child {
   fill: var(--far);
 }
 .scene-snow {
-  fill: var(--raised);
+  fill: color-mix(in srgb, var(--blue) 7%, #fff);
+}
+/* A fine line along the far range, so the snowy tips keep their edge against a pale sky. */
+.scene-ridge {
+  fill: none;
+  stroke: color-mix(in srgb, var(--blue) 38%, var(--sky));
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+:root[data-theme="dark"] .scene-ridge {
+  stroke: color-mix(in srgb, #fff 22%, var(--far));
 }
 :root[data-theme="dark"] .scene-snow {
   fill: color-mix(in srgb, #fff 45%, var(--sky));

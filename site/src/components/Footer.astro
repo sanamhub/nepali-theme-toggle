@@ -119,6 +119,7 @@ const poles = POLES.map(([x, y]) => `M${x} ${y - 4}V214`).join("");
     </g>
     <path class="scene-far" d={ridge(FAR)} />
     <path class="scene-snow" d={snow} />
+    <path class="scene-ridge" d={`M${FAR.map(([x, y]) => `${x} ${y}`).join("L")}`} />
     <path class="scene-near" d={ridge(NEAR)} />
     <path class="scene-pole" d={poles} />
     <path class="scene-rope" d={ropes} />
