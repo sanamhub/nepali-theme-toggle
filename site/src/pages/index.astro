@@ -80,7 +80,7 @@ const first = snippet("html", DEFAULT_CHOICE);
           for any framework, with React bindings, a shadcn/ui item, and no flash of the wrong theme on load.
         </p>
         <div class="cta">
-          <a class="button" href="#playground">Open the playground</a>
+          <a class="button" href="#playground">Play</a>
           <a class="button button-quiet" href={REPO}><Icon name="github" />GitHub</a>
           <a class="button button-quiet" href={NPM}><Icon name="npm" />npm</a>
         </div>
@@ -257,6 +257,10 @@ const first = snippet("html", DEFAULT_CHOICE);
               </label>
             ))}
           </fieldset>
+          <p class="controls-note">
+            The page turn, the night knob and the colour apply to every toggle on this site.
+            <button class="button button-quiet button-small" type="button" data-reset>Reset</button>
+          </p>
         </form>
         <div class="result">
           <div class="preview" data-preview>
@@ -304,8 +308,7 @@ const first = snippet("html", DEFAULT_CHOICE);
                   {proof.kind === "live" && (
                     <Fragment
                       set:html={
-                        renderToggle({ size: "sm", label: "Dark theme" }) +
-                        renderToggle({ size: "sm", variant: "segmented" })
+                        T({ size: "sm", label: "Dark theme" }) + T({ size: "sm", variant: "segmented" })
                       }
                     />
                   )}
