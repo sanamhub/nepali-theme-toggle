@@ -16,7 +16,7 @@
   "dependencies": {
     "@fontsource-variable/anek-devanagari": "5.3.1",
     "@fontsource-variable/anek-latin": "5.3.1",
-    "astro": "7.4.14",
+    "astro": "7.5.0",
     "nepali-theme-toggle": "workspace:*"
   },
   "devDependencies": {
@@ -25,13 +25,13 @@
     "@types/react": "19.3.3",
     "@types/react-dom": "^19.3.0",
     "chrome-launcher": "1.2.3",
-    "lighthouse": "13.6.0",
+    "lighthouse": "13.8.0",
     "next-themes": "0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "shadcn": "4.24.1",
-    "sharp": "0.35.5",
+    "sharp": "0.35.6",
     "typescript": "6.0.3",
-    "wrangler": "4.171.1"
+    "wrangler": "4.173.1"
   }
 }
