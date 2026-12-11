@@ -119,6 +119,14 @@ pre {
   font-weight: 600;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .skip {
   position: absolute;
   left: 1rem;
@@ -475,6 +483,61 @@ h1 {
     grid-column: 1 / -1;
   }
 }
+.hero-cmd {
+  margin-top: 0.9rem;
+  padding-left: 0.35rem;
+}
+.hero-cmd {
+  max-width: 100%;
+}
+.hero-cmd code {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hero-cmd code::before {
+  content: none;
+}
+@media (max-width: 34rem) {
+  .hero-cmd {
+    display: flex;
+  }
+  .hero-cmd code {
+    flex: 1;
+    font-size: 0.84rem;
+  }
+}
+.pm {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-right: 0.6rem;
+  border-right: 1px solid var(--rule);
+}
+.pm select {
+  appearance: none;
+  min-height: 2.4rem;
+  padding: 0 1.9rem 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pm select:hover {
+  background: var(--sunken);
+}
+.pm-chevron {
+  position: absolute;
+  right: 0.65rem;
+  width: 0.85rem;
+  height: 0.85rem;
+  color: var(--ink-2);
+  pointer-events: none;
+}
 .button .icon {
   margin-right: 0.5rem;
 }
@@ -492,56 +555,6 @@ h1 {
   border-color: var(--ink);
   background: var(--raised);
   color: var(--ink);
-}
-.hero-install {
-  display: grid;
-  justify-items: start;
-  gap: 0.5rem;
-  margin-top: 1.25rem;
-}
-.pm {
-  display: flex;
-  gap: 0.15rem;
-  padding-left: 0.6rem;
-}
-.pm button {
-  padding: 0.15rem 0.55rem;
-  border: 0;
-  border-radius: 999px;
-  background: none;
-  color: var(--ink-2);
-  font: inherit;
-  font-size: 0.82rem;
-  cursor: pointer;
-}
-.pm button:hover {
-  color: var(--ink);
-}
-.pm button[aria-pressed="true"] {
-  background: var(--sunken);
-  color: var(--ink);
-  font-weight: 600;
-}
-.works {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.25rem 0.9rem;
-  margin-top: 1.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-  font-size: var(--step--1);
-}
-.works span {
-  color: var(--ink-2);
-}
-.works a {
-  color: var(--ink);
-  text-decoration: none;
-  font-weight: 550;
-}
-.works a:hover {
-  color: var(--crimson-ink);
 }
 .meta {
   margin-top: 1.25rem;

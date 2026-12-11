@@ -12,7 +12,6 @@ import {
   DEFAULT_CHOICE,
   FAQ,
   FEATURES,
-  FRAMEWORK_PAGES,
   FRAMEWORKS,
   FUN_INFO,
   NPM,
@@ -78,35 +77,25 @@ const first = snippet("html", DEFAULT_CHOICE);
       <div class="hero-text">
         <p class="lede">
           The sun for light, the moon for dark, drawn to the construction in Nepal's constitution. One web component
-          for any framework, with React bindings, a shadcn/ui item, and no flash of the wrong theme on load.
+          for any framework, with no flash of the wrong theme on load.
         </p>
         <div class="cta">
           <a class="button" href="#playground">Open the playground</a>
           <a class="button button-quiet" href={REPO}><Icon name="github" />GitHub</a>
           <a class="button button-quiet" href={NPM}><Icon name="npm" />npm</a>
         </div>
-        <div class="hero-install" data-pm>
-          <div class="pm" role="group" aria-label="Package manager">
-            {
-              PACKAGE_MANAGERS.map((pm, i) => (
-                <button type="button" data-pm-pick={pm.id} aria-pressed={i === 0 ? "true" : "false"}>
-                  {pm.id}
-                </button>
-              ))
-            }
-          </div>
-          <div class="cmd">
-            <code data-pm-cmd>{PACKAGE_MANAGERS[0].add} nepali-theme-toggle</code>
-            <button class="copy" type="button" data-copy-from="[data-pm-cmd]">Copy</button>
-          </div>
+        <div class="cmd hero-cmd">
+          <label class="pm">
+            <span class="visually-hidden">Package manager</span>
+            <select data-pm-select>
+              {PACKAGE_MANAGERS.map((pm) => <option value={pm.id}>{pm.id}</option>)}
+            </select>
+            <Icon name="chevron" class="pm-chevron" />
+          </label>
+          <code data-pm-cmd>{PACKAGE_MANAGERS[0].add} nepali-theme-toggle</code>
+          <button class="copy" type="button" data-copy-from="[data-pm-cmd]">Copy</button>
         </div>
-        <p class="meta">
-          Version {VERSION}, MIT, 6 KB gzipped, no dependencies. Or <a href="#agents">hand it to your AI agent</a>.
-        </p>
-        <nav class="works" aria-label="Setup guides">
-          <span>Setup guides</span>
-          {FRAMEWORK_PAGES.map((page) => <a href={`/${page.slug}/`}>{page.short}</a>)}
-        </nav>
+        <p class="meta">Version {VERSION}, MIT, 6 KB gzipped, no dependencies.</p>
       </div>
     </section>
 

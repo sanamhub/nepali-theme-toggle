@@ -4,22 +4,21 @@ import { PACKAGE_MANAGERS } from "../data/content";
 
 const KEY = "ntt-site-pm";
 const command = document.querySelector<HTMLElement>("[data-pm-cmd]");
-const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-pm-pick]")];
+const select = document.querySelector<HTMLSelectElement>("[data-pm-select]");
 
-function pick(id: string, remember: boolean) {
+function pick(id: string) {
   const pm = PACKAGE_MANAGERS.find((p) => p.id === id);
-  if (!pm || !command) return;
+  if (!pm || !command || !select) return;
   command.textContent = `${pm.add} nepali-theme-toggle`;
-  for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.pmPick === id));
-  if (remember) {
-    try {
-      localStorage.setItem(KEY, id);
-    } catch {}
-  }
+  select.value = pm.id;
 }
 
-for (const button of buttons) button.addEventListener("click", () => pick(button.dataset.pmPick ?? "npm", true));
+select?.addEventListener("change", () => {
+  pick(select.value);
+  try {
+    localStorage.setItem(KEY, select.value);
+  } catch {}
+});
 try {
-  const saved = localStorage.getItem(KEY);
-  if (saved) pick(saved, false);
+  pick(localStorage.getItem(KEY) ?? "npm");
 } catch {}
