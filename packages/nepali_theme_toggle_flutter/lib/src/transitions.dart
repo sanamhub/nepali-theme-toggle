@@ -251,7 +251,7 @@ class NepaliThemeTransitions extends StatefulWidget {
 /// The state of a [NepaliThemeTransitions]. The controller calls [run]; apps do not need to.
 class NepaliThemeTransitionsState extends State<NepaliThemeTransitions> with SingleTickerProviderStateMixin {
   final GlobalKey _boundary = GlobalKey();
-  late final AnimationController _progress = AnimationController(vsync: this);
+  late final AnimationController _progress;
   ui.Image? _old;
   ThemeTransition _kind = ThemeTransition.none;
   Curve? _curve;
@@ -261,6 +261,8 @@ class NepaliThemeTransitionsState extends State<NepaliThemeTransitions> with Sin
   @override
   void initState() {
     super.initState();
+    // Made here, not lazily: a first use in dispose would look up TickerMode in a deactivated tree.
+    _progress = AnimationController(vsync: this);
     widget.controller.attach(this);
   }
 
