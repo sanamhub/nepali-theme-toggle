@@ -2,6 +2,7 @@
 // One setup guide per framework. The answer comes first, then the code (the same snippet the
 // playground writes for the default choices), what is particular to the framework, and the others.
 import { renderToggle } from "nepali-theme-toggle";
+import Code from "../../components/Code.astro";
 import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header.astro";
 import { DEFAULT_CHOICE, FRAMEWORK_PAGES, snippet } from "../../data/content";
@@ -49,7 +50,7 @@ const others = FRAMEWORK_PAGES.filter((other) => other.id !== page.id);
 
     <h2>Code</h2>
     <div class="codebox">
-      <pre><code data-guide-code>{code.code}</code></pre>
+      <pre><Code code={code.code} data-guide-code /></pre>
       <button class="copy" type="button" data-copy-from="[data-guide-code]">Copy</button>
     </div>
 

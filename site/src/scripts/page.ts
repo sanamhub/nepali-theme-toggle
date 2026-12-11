@@ -5,6 +5,7 @@ import { getThemeController, runTransition, type TransitionName } from "nepali-t
 import "./fun-register";
 import { type Choice, DEFAULT_CHOICE, type Framework, snippet } from "../data/content";
 import "./copy";
+import { renderInto } from "./highlight";
 import { type Look, onLook, resetLook, setLook } from "./look";
 import "./package-manager";
 
@@ -60,7 +61,7 @@ function render() {
     else preview.style.removeProperty("--ntt-crimson");
   }
   const out = snippet(framework, picked);
-  if (codeEl) codeEl.textContent = out.code;
+  if (codeEl) renderInto(codeEl, out.code);
   if (install && installText) {
     install.hidden = !out.install;
     installText.textContent = out.install ?? "";
