@@ -2,7 +2,7 @@ name: nepali_theme_toggle
 description: >-
   A light and dark theme toggle drawn from the sun and moon of Nepal's flag. Four shapes, a stored
   choice, and page turns from a circle to a Dashain kite.
-version: 0.1.0
+version: 1.0.0
 homepage: https://nepali-theme-toggle.sanam.me
 repository: https://github.com/sanamhub/nepali-theme-toggle/tree/main/packages/nepali_theme_toggle_flutter
 issue_tracker: https://github.com/sanamhub/nepali-theme-toggle/issues
