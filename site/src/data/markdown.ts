@@ -8,6 +8,7 @@ import {
   FEATURES,
   FRAMEWORKS,
   NPM,
+  PUB,
   REGISTRY_ITEM,
   REPO,
   SITE,
@@ -33,7 +34,7 @@ export function markdownPage(options: { allSnippets?: boolean } = {}): string {
 
 ${DESCRIPTION}
 
-Version ${VERSION}, MIT. [npm](${NPM}), [source](${REPO}), [site](${SITE}).
+Version ${VERSION}, MIT. [npm](${NPM}), [pub.dev](${PUB}), [source](${REPO}), [site](${SITE}).
 
 The sun stands for the light theme and the moon for the dark one, both drawn to the construction in Schedule 1 of the Constitution of Nepal.
 

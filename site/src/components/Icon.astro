@@ -1,7 +1,7 @@
 ---
 // The few interface icons the site needs, inline so they take the text colour and need no request.
 interface Props {
-  name: "github" | "npm" | "menu" | "chevron";
+  name: "github" | "npm" | "dart" | "menu" | "chevron";
   class?: string;
 }
 const { name, class: className } = Astro.props;
@@ -23,6 +23,16 @@ const { name, class: className } = Astro.props;
       <path
         fill="currentColor"
         d="M1.76 0C.79 0 0 .79 0 1.76v20.48C0 23.21.79 24 1.76 24h20.48c.97 0 1.76-.79 1.76-1.76V1.76C24 .79 23.21 0 22.24 0zM5.13 5.32l13.84.02-.01 13.84H15.5l.01-10.39h-3.46l-.01 10.38H5.11z"
+      />
+    </svg>
+  )
+}
+{
+  name === "dart" && (
+    <svg class:list={["icon", className]} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path
+        fill="currentColor"
+        d="M4.105 4.105S9.158 1.58 11.684.316a3.079 3.079 0 0 1 1.481-.315c.766.047 1.677.788 1.677.788L24 9.948v9.789h-4.263V24H9.789l-9-9C.303 14.5 0 13.795 0 13.105c0-.319.18-.818.316-1.105l3.789-7.895zm.679.679v11.787c.002.543.021 1.024.498 1.508L10.204 23h8.533v-4.263L4.784 4.784zm12.055-.678c-.899-.896-1.809-1.78-2.74-2.643-.302-.267-.567-.468-1.07-.462-.37.014-.87.195-.87.195L6.341 4.105l10.498.001z"
       />
     </svg>
   )

@@ -2,14 +2,17 @@
 // and the questions; each setup guide is a page about the library, placed in the site's breadcrumb.
 // The 404 page gets none.
 
-import { DESCRIPTION, FAQ, type FRAMEWORK_PAGES, NPM, REPO, SITE, VERSION } from "./content";
+import pubspec from "../../../packages/nepali_theme_toggle_flutter/pubspec.yaml?raw";
+import { DESCRIPTION, FAQ, type FRAMEWORK_PAGES, NPM, PUB, REPO, SITE, VERSION } from "./content";
+
+const FLUTTER_VERSION = /^version: (\S+)$/m.exec(pubspec)?.[1];
 
 const author = {
   "@type": "Person",
   "@id": `${SITE}/#author`,
   name: "Sanam Pakuwal",
   url: "https://sanam.me",
-  sameAs: ["https://github.com/sanamhub", "https://www.npmjs.com/~sanampakuwal"],
+  sameAs: ["https://github.com/sanamhub", "https://www.npmjs.com/~sanampakuwal", "https://pub.dev/publishers/sanam.me"],
   address: { "@type": "PostalAddress", addressLocality: "Kathmandu", addressCountry: "NP" },
 };
 
@@ -52,6 +55,20 @@ const code = {
   sameAs: [NPM],
 };
 
+const flutterCode = {
+  "@type": "SoftwareSourceCode",
+  "@id": `${SITE}/#flutter`,
+  name: "nepali_theme_toggle",
+  description: "The Flutter package: the same toggle, shapes and page turns for Flutter apps.",
+  codeRepository: `${REPO}/tree/main/packages/nepali_theme_toggle_flutter`,
+  programmingLanguage: "Dart",
+  runtimePlatform: "Flutter",
+  license: "https://opensource.org/licenses/MIT",
+  version: FLUTTER_VERSION,
+  author: { "@id": `${SITE}/#author` },
+  sameAs: [PUB],
+};
+
 export function homeGraph() {
   return {
     "@context": "https://schema.org",
@@ -59,6 +76,7 @@ export function homeGraph() {
       website,
       author,
       code,
+      flutterCode,
       app,
       {
         "@type": "FAQPage",
@@ -86,7 +104,7 @@ export function guideGraph(page: (typeof FRAMEWORK_PAGES)[number]) {
         description: page.description,
         inLanguage: "en",
         author: { "@id": `${SITE}/#author` },
-        about: { "@id": `${SITE}/#code` },
+        about: { "@id": page.id === "flutter" ? `${SITE}/#flutter` : `${SITE}/#code` },
         isPartOf: { "@id": `${SITE}/#website` },
       },
       {
@@ -98,7 +116,7 @@ export function guideGraph(page: (typeof FRAMEWORK_PAGES)[number]) {
       },
       website,
       author,
-      code,
+      page.id === "flutter" ? flutterCode : code,
     ],
   };
 }

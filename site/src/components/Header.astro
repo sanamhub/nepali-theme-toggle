@@ -4,7 +4,7 @@
 // links are anchors; elsewhere they lead back to the home page. On a phone the links fold into one
 // menu and the icons stay.
 import { renderToggle } from "nepali-theme-toggle";
-import { DEFAULT_CHOICE, FRAMEWORK_PAGES, NPM, REPO } from "../data/content";
+import { DEFAULT_CHOICE, FRAMEWORK_PAGES, NPM, PUB, REPO } from "../data/content";
 import { NE } from "../data/nepali";
 import Glyph from "./Glyph.astro";
 import Icon from "./Icon.astro";
@@ -58,6 +58,7 @@ const sections = [
     <div class="top-tools">
       <a class="icon-link home-link" href={REPO} aria-label="Source on GitHub" title="GitHub"><Icon name="github" /></a>
       <a class="icon-link home-link" href={NPM} aria-label="Package on npm" title="npm"><Icon name="npm" /></a>
+      <a class="icon-link home-link" href={PUB} aria-label="Flutter package on pub.dev" title="pub.dev"><Icon name="dart" /></a>
       <details class="drop top-menu" data-drop>
         <summary class="icon-link" aria-label="Menu"><Icon name="menu" /></summary>
         <div class="drop-panel menu-panel">
@@ -65,6 +66,7 @@ const sections = [
             {sections.map(([id, name]) => <a href={`${base}#${id}`}>{name}</a>)}
             <a class="menu-home" href={REPO}>GitHub</a>
             <a class="menu-home" href={NPM}>npm</a>
+            <a class="menu-home" href={PUB}>pub.dev</a>
           </nav>
           <nav aria-label="Setup guides">
             {
