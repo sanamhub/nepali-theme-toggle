@@ -3,7 +3,7 @@
 // The 404 page gets none.
 
 import pubspec from "../../../packages/nepali_theme_toggle_flutter/pubspec.yaml?raw";
-import { DESCRIPTION, FAQ, type FRAMEWORK_PAGES, NPM, PUB, REPO, SITE, VERSION } from "./content";
+import { DESCRIPTION, FAQ, FEATURES, type FRAMEWORK_PAGES, FRAMEWORKS, NPM, PUB, REPO, SITE, VERSION } from "./content";
 
 const FLUTTER_VERSION = /^version: (\S+)$/m.exec(pubspec)?.[1];
 
@@ -31,11 +31,25 @@ const app = {
   "@id": `${SITE}/#app`,
   name: "Nepali Theme Toggle",
   applicationCategory: "DeveloperApplication",
-  operatingSystem: "Any (web browser)",
+  applicationSubCategory: "Dark mode toggle",
+  operatingSystem: "Any web browser; Android, iOS, Windows, macOS, Linux and web through Flutter",
   softwareVersion: VERSION,
   description: DESCRIPTION,
   url: `${SITE}/`,
   image: `${SITE}/og.png`,
+  screenshot: `${SITE}/og.png`,
+  downloadUrl: NPM,
+  installUrl: NPM,
+  featureList: FEATURES.map(({ term, short }) => `${term}: ${short}`),
+  keywords: [
+    "dark mode toggle",
+    "theme toggle",
+    "theme switcher",
+    "light and dark mode",
+    "web component",
+    ...FRAMEWORKS.map((f) => f.name),
+    "Nepal",
+  ].join(", "),
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   author: { "@id": `${SITE}/#author` },
 };
@@ -44,7 +58,7 @@ const code = {
   "@type": "SoftwareSourceCode",
   "@id": `${SITE}/#code`,
   name: "nepali-theme-toggle",
-  description: DESCRIPTION,
+  description: "The web component, its React bindings and the no-flash head script, on npm.",
   codeRepository: REPO,
   programmingLanguage: ["TypeScript", "JavaScript", "CSS"],
   runtimePlatform: "Web browser",
