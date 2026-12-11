@@ -7,6 +7,15 @@ updates:
     groups:
       dependencies:
         patterns: ["*"]
+    ignore:
+      # astro check does not support TypeScript 7, so the site stays on 6 until Astro's checker
+      # does. The package is already on 7; its minor and patch releases still come through.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+  - package-ecosystem: pub
+    directory: /packages/nepali_theme_toggle_flutter
+    schedule:
+      interval: weekly
   - package-ecosystem: github-actions
     directory: /
     schedule:
