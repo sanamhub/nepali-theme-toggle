@@ -1,0 +1,59 @@
+---
+// The API reference from src/data/api.ts: the attributes table, then lists. The home page shows the
+// web parts under its API heading; the /api/ page adds React and Flutter with headings of its own.
+import { ATTRIBUTES, type ApiEntry, CSS_PROPERTIES, FLUTTER, REACT, SCRIPTING } from "../data/api";
+
+interface Props {
+  /** The heading level of each list's title. */
+  level?: 2 | 3;
+  /** Also list the React and Flutter APIs. */
+  all?: boolean;
+}
+const { level = 3, all = false } = Astro.props;
+const Heading = `h${level}` as "h2" | "h3";
+const groups: Array<[string, readonly ApiEntry[]]> = [
+  ["CSS custom properties", CSS_PROPERTIES],
+  ["Parts, events and JavaScript", SCRIPTING],
+  ...(all
+    ? ([
+        ["React: nepali-theme-toggle/react", REACT],
+        ["Flutter: nepali_theme_toggle", FLUTTER],
+      ] as Array<[string, readonly ApiEntry[]]>)
+    : []),
+];
+const names = (entry: ApiEntry) => entry.names.map((name, i) => [i > 0 ? ", " : "", name] as const);
+---
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th><th scope="col">Default</th></tr></thead>
+    <tbody>
+      {
+        ATTRIBUTES.map((entry) => (
+          <tr>
+            <td>{names(entry).map(([sep, name]) => (<>{sep}<code>{name}</code></>))}</td>
+            <td>{entry.text}</td>
+            <td>{entry.default}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<div class="api-grid">
+  {
+    groups.map(([title, entries]) => (
+      <div>
+        <Heading>{title}</Heading>
+        <dl class="pairs">
+          {entries.map((entry) => (
+            <>
+              <dt>{names(entry).map(([sep, name]) => (<>{sep}<code>{name}</code></>))}</dt>
+              <dd>{entry.text}</dd>
+            </>
+          ))}
+        </dl>
+      </div>
+    ))
+  }
+</div>

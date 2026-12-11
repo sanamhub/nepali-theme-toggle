@@ -3,7 +3,19 @@
 // The 404 page gets none.
 
 import pubspec from "../../../packages/nepali_theme_toggle_flutter/pubspec.yaml?raw";
-import { DESCRIPTION, FAQ, FEATURES, type FRAMEWORK_PAGES, FRAMEWORKS, NPM, PUB, REPO, SITE, VERSION } from "./content";
+import {
+  API_PAGE,
+  DESCRIPTION,
+  FAQ,
+  FEATURES,
+  type FRAMEWORK_PAGES,
+  FRAMEWORKS,
+  NPM,
+  PUB,
+  REPO,
+  SITE,
+  VERSION,
+} from "./content";
 
 const FLUTTER_VERSION = /^version: (\S+)$/m.exec(pubspec)?.[1];
 
@@ -101,6 +113,37 @@ export function homeGraph() {
           acceptedAnswer: { "@type": "Answer", text: a },
         })),
       },
+    ],
+  };
+}
+
+export function apiGraph() {
+  const url = `${SITE}/api/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "@id": `${url}#article`,
+        url,
+        headline: API_PAGE.heading,
+        description: API_PAGE.description,
+        inLanguage: "en",
+        author: { "@id": `${SITE}/#author` },
+        about: [{ "@id": `${SITE}/#code` }, { "@id": `${SITE}/#flutter` }],
+        isPartOf: { "@id": `${SITE}/#website` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Nepali Theme Toggle", item: `${SITE}/` },
+          { "@type": "ListItem", position: 2, name: "API", item: url },
+        ],
+      },
+      website,
+      author,
+      code,
+      flutterCode,
     ],
   };
 }

@@ -9,7 +9,8 @@ agree on the shape before you write it.
 3. The emblems follow Schedule 1 of the Constitution of Nepal. Changes to their geometry need a
    reference to the construction.
 4. Changes to the site: `bun run build`, then `bun run --cwd site lighthouse` must keep every
-   category at 100.
+   category at 100. A new page needs a Markdown copy at `/<slug>.md`, which the Worker in
+   `site/worker` serves to agents that ask for `text/markdown` (ADR-0004); `bun run test` covers it.
 5. Use [Conventional Commits](https://www.conventionalcommits.org/) and add a line to
    `CHANGELOG.md` under Unreleased for anything a user of the package would notice.
 
