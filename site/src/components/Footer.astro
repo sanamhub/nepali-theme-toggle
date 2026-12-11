@@ -3,7 +3,7 @@
 // them the hills and the Himalaya with a string of prayer flags, the flag's sun over the peaks by day
 // and its moon by night.
 import { moon, sun } from "nepali-theme-toggle";
-import { FRAMEWORK_PAGES, NPM, RELEASES, REPO } from "../data/content";
+import { FRAMEWORK_PAGES, NPM, PUB, RELEASES, REPO } from "../data/content";
 import { NE } from "../data/nepali";
 import Glyph from "./Glyph.astro";
 
@@ -99,6 +99,7 @@ const poles = POLES.map(([x, y]) => `M${x} ${y - 4}V214`).join("");
       <ul>
         <li><a href={REPO}>GitHub</a></li>
         <li><a href={NPM}>npm</a></li>
+        <li><a href={PUB}>pub.dev</a></li>
         <li><a href={RELEASES}>Release notes</a></li>
         <li><a href="/skill.md">Agent skill</a></li>
         <li><a href="/llms.txt">llms.txt</a></li>

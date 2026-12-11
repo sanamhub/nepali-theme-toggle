@@ -4,6 +4,7 @@ import {
   DESCRIPTION,
   FRAMEWORK_PAGES,
   NPM,
+  PUB,
   REGISTRY_ITEM,
   REPO,
   SITE,
@@ -17,7 +18,7 @@ export const GET = () =>
 
 > ${DESCRIPTION}
 
-Version ${VERSION}, MIT. Package \`nepali-theme-toggle\` on npm. The element is \`<nepali-theme-toggle>\`; React bindings are in \`nepali-theme-toggle/react\`; a React, Tailwind and next-themes version is a shadcn/ui registry item.
+Version ${VERSION}, MIT. Package \`nepali-theme-toggle\` on npm. The element is \`<nepali-theme-toggle>\`; React bindings are in \`nepali-theme-toggle/react\`; a React, Tailwind and next-themes version is a shadcn/ui registry item. For Flutter apps, the package \`nepali_theme_toggle\` on pub.dev has the same shapes and page turns.
 
 To add it to a project, follow the skill: ${SKILL}
 
@@ -38,6 +39,7 @@ ${FRAMEWORK_PAGES.map((page) => `- [${page.heading}](${SITE}/${page.slug}.md): $
 ## Code
 
 - [npm package](${NPM})
+- [Flutter package on pub.dev](${PUB})
 - [Source on GitHub](${REPO})
 - [shadcn/ui registry item](${REGISTRY_ITEM})
 `,

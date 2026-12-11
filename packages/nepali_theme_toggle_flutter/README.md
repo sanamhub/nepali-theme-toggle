@@ -6,6 +6,8 @@
 
 <p align="center">
   <a href="https://pub.dev/packages/nepali_theme_toggle"><img src="https://img.shields.io/pub/v/nepali_theme_toggle?logo=dart&color=dc143c" alt="nepali_theme_toggle on pub.dev"></a>
+  <a href="https://pub.dev/packages/nepali_theme_toggle/score"><img src="https://img.shields.io/pub/dm/nepali_theme_toggle?color=dc143c" alt="pub.dev downloads a month"></a>
+  <a href="https://pub.dev/packages/nepali_theme_toggle/score"><img src="https://img.shields.io/pub/points/nepali_theme_toggle?color=003893" alt="pub points"></a>
   <a href="https://github.com/sanamhub/nepali-theme-toggle/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
 </p>
 

@@ -1,6 +1,6 @@
 ---
 name: nepali-theme-toggle
-description: Add the Nepali theme toggle (a light and dark switch drawn from the sun and moon of Nepal's flag) to a website or web app, in any framework, wired to the project's existing dark mode with no flash on load. Use when asked to add a theme toggle, dark mode switch, or the Nepali or Nepal flag theme switcher.
+description: Add the Nepali theme toggle (a light and dark switch drawn from the sun and moon of Nepal's flag) to a website or web app, in any framework, or to a Flutter app, wired to the project's existing dark mode with no flash on load. Use when asked to add a theme toggle, dark mode switch, or the Nepali or Nepal flag theme switcher.
 license: MIT
 metadata:
   homepage: "https://nepali-theme-toggle.sanam.me"
@@ -11,7 +11,7 @@ metadata:
 # Add the Nepali theme toggle
 
 `nepali-theme-toggle` is a web component (`<nepali-theme-toggle>`) with React bindings and a shadcn/ui
-registry item. It stores the visitor's choice (light, dark or system), applies it to `<html>`, follows
+registry item; `nepali_theme_toggle` on pub.dev is the same toggle for Flutter apps. It stores the visitor's choice (light, dark or system), applies it to `<html>`, follows
 the device setting, keeps every toggle and tab in step, and animates the page change with a view
 transition. Full reference: https://nepali-theme-toggle.sanam.me/llms-full.txt
 
@@ -20,7 +20,8 @@ transition. Full reference: https://nepali-theme-toggle.sanam.me/llms-full.txt
 Before installing anything, find out:
 
 1. **The framework** (package.json, config files): plain HTML, React, Next.js, Vue or Nuxt, Svelte or
-   SvelteKit, Angular, Astro, or another.
+   SvelteKit, Angular, Astro, or another. A `pubspec.yaml` with a Flutter dependency means Flutter:
+   follow the Flutter section in step 2 and skip steps 3 and 4.
 2. **How dark mode is styled now.** Search the CSS and Tailwind config for `.dark`, `[data-theme`,
    `data-mode`, `prefers-color-scheme` and `darkMode`. This decides the `attribute` option:
    - `.dark` class, Tailwind `darkMode: "class"` or Tailwind v4 `@custom-variant dark (&:where(.dark, .dark *))`: use `attribute="class"`.
@@ -113,6 +114,34 @@ import { renderToggle, themeScript } from "nepali-theme-toggle";
 ```
 
 `renderToggle` draws the toggle on the server with a declarative shadow root, so it never shifts.
+
+### Flutter
+
+Run `flutter pub add nepali_theme_toggle`, then:
+
+```dart
+import 'package:nepali_theme_toggle/nepali_theme_toggle.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final theme = NepaliThemeController(transition: ThemeTransition.circle);
+  await theme.load(); // the stored choice, before the first frame
+  runApp(ListenableBuilder(
+    listenable: theme,
+    builder: (context, _) => MaterialApp(
+      themeMode: ThemeMode.values.byName(theme.value.name),
+      builder: (context, child) => NepaliThemeTransitions(controller: theme, child: child!),
+      home: Scaffold(appBar: AppBar(actions: [NepaliThemeToggle(controller: theme)])),
+    ),
+  ));
+}
+```
+
+Keep the app's existing `theme` and `darkTheme`. If the app already stores a theme mode, give the
+controller a `ThemePreferenceStore` that reads and writes it instead of keeping two. Shapes are
+`NepaliThemeToggle(...)`, `.button`, `.segmented` and `.flag`; `size` is in logical pixels (32 by
+default) and `night: ToggleNight.dim` dims the knob. Reference:
+https://pub.dev/packages/nepali_theme_toggle
 
 ## 3. Add the head script (every setup except shadcn/next-themes)
 

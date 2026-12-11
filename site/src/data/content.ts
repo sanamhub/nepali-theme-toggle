@@ -7,6 +7,7 @@ import { themeScript } from "nepali-theme-toggle";
 export const SITE = "https://nepali-theme-toggle.sanam.me";
 export const REPO = "https://github.com/sanamhub/nepali-theme-toggle";
 export const NPM = "https://www.npmjs.com/package/nepali-theme-toggle";
+export const PUB = "https://pub.dev/packages/nepali_theme_toggle";
 export const VERSION = "1.2.0";
 export const RELEASES = `${REPO}/releases/tag/v${VERSION}`;
 export const CDN = "https://cdn.jsdelivr.net/npm/nepali-theme-toggle@1/dist/nepali-theme-toggle.js";
@@ -26,7 +27,7 @@ export const DESCRIPTION =
 
 export const AGENT_PROMPT = `Add Nepali Theme Toggle (${SITE}) to this project. Read ${SKILL} and follow it: install it the way that fits this framework, add the no-flash script to the document head, put the toggle in the site header, and connect it to the dark mode this project already has.`;
 
-export type Framework = "html" | "react" | "shadcn" | "vue" | "svelte" | "angular" | "astro";
+export type Framework = "html" | "react" | "shadcn" | "vue" | "svelte" | "angular" | "astro" | "flutter";
 
 export const FRAMEWORKS: ReadonlyArray<{ id: Framework; name: string }> = [
   { id: "html", name: "HTML" },
@@ -36,6 +37,7 @@ export const FRAMEWORKS: ReadonlyArray<{ id: Framework; name: string }> = [
   { id: "svelte", name: "Svelte" },
   { id: "angular", name: "Angular" },
   { id: "astro", name: "Astro" },
+  { id: "flutter", name: "Flutter" },
 ];
 
 /**
@@ -165,6 +167,23 @@ export const FRAMEWORK_PAGES: ReadonlyArray<{
       "renderToggle writes a declarative shadow root; the element keeps it when it upgrades, so nothing redraws.",
       "This site is built that way. nepdate.com, where the toggle started, is an Astro site too.",
       "With Astro's CSP support, add the hashes of the head script and of the toggle's style, or pass a nonce to renderToggle.",
+    ],
+  },
+  {
+    id: "flutter",
+    slug: "flutter",
+    short: "Flutter",
+    heading: "A dark mode toggle for Flutter",
+    title: "Dark mode toggle for Flutter, with page turns: Nepali Theme Toggle",
+    description:
+      "Add a light and dark theme toggle to a Flutter app: the same four shapes and page turns as the web toggle, the choice stored and read before the first frame.",
+    answer:
+      "Run flutter pub add nepali_theme_toggle. In main(), create a NepaliThemeController and await its load() before runApp, so the app opens in the stored theme. Set MaterialApp's themeMode from the controller, wrap the app in NepaliThemeTransitions in MaterialApp.builder for the page turn, and put NepaliThemeToggle where the toggle goes.",
+    notes: [
+      "It depends on flutter/widgets only, so it works in a MaterialApp, a CupertinoApp or neither. In a CupertinoApp, use CupertinoThemeData(brightness: theme.value.brightness).",
+      "Every toggle that shares one controller moves with it.",
+      "The choice is stored with shared_preferences as light, system or dark, the same values the web toggle writes. Pass your own ThemePreferenceStore to keep it elsewhere.",
+      "All nine page turns are in the package, including Dhunga, Ghanti, Batti gayo and Changa. With the platform's reduce-motion setting on, the theme changes at once.",
     ],
   },
 ];
@@ -309,7 +328,38 @@ import { renderToggle, themeScript } from "nepali-theme-toggle";
   import "nepali-theme-toggle/define";
 </script>`,
       };
+    case "flutter":
+      return { install: "flutter pub add nepali_theme_toggle", lang: "dart", code: flutter(choice) };
   }
+}
+
+// Web sizes in rem, as Flutter's logical pixels (the toggle's height).
+const FLUTTER_SIZE: Record<Choice["size"], number> = { sm: 24, md: 32, lg: 40, xl: 56 };
+
+function flutter(choice: Choice): string {
+  const shape = choice.variant === "switch" ? "" : `.${choice.variant}`;
+  const args = ["controller: theme"];
+  if (choice.size !== "md") args.push(`size: ${FLUTTER_SIZE[choice.size]}`);
+  if (choice.night && choice.variant !== "flag") args.push("night: ToggleNight.dim");
+  if (choice.colour) {
+    args.push(`colors: const NepaliThemeToggleColors(crimson: Color(0xFF${choice.colour.slice(1).toUpperCase()}))`);
+  }
+  const controller =
+    choice.transition === "fade"
+      ? "NepaliThemeController()"
+      : `NepaliThemeController(transition: ThemeTransition.${choice.transition})`;
+  return `import 'package:nepali_theme_toggle/nepali_theme_toggle.dart';
+
+// In main(), before runApp: the app opens in the stored theme
+final theme = ${controller};
+await theme.load();
+
+// In MaterialApp, rebuilt by ListenableBuilder(listenable: theme)
+themeMode: ThemeMode.values.byName(theme.value.name),
+builder: (context, child) => NepaliThemeTransitions(controller: theme, child: child!),
+
+// Where the toggle goes
+NepaliThemeToggle${shape}(${args.join(", ")})`;
 }
 
 export const VARIANTS = [
@@ -438,6 +488,10 @@ export const FAQ = [
   {
     q: "Does it work with React, Next.js, Vue, Svelte, Angular and Astro?",
     a: "Yes. It is a standard web component, so it works in all of them. React has its own bindings (nepali-theme-toggle/react), and shadcn/ui projects can add a React and Tailwind version with one shadcn command.",
+  },
+  {
+    q: "Is there a Flutter version?",
+    a: "Yes: nepali_theme_toggle on pub.dev, with the same four shapes, colours and page turns, the four from this site included. It stores the choice with the same values as the web toggle.",
   },
   {
     q: "Will the page flash white before the dark theme loads?",

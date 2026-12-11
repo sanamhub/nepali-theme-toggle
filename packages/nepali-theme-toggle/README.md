@@ -6,6 +6,7 @@
 
 <p align="center">
   <a href="https://www.npmjs.com/package/nepali-theme-toggle"><img src="https://img.shields.io/npm/v/nepali-theme-toggle?logo=npm&color=dc143c" alt="nepali-theme-toggle on npm"></a>
+  <a href="https://www.npmjs.com/package/nepali-theme-toggle"><img src="https://img.shields.io/npm/dm/nepali-theme-toggle?color=dc143c" alt="npm downloads a month"></a>
   <a href="https://bundlejs.com/?q=nepali-theme-toggle"><img src="https://img.shields.io/bundlejs/size/nepali-theme-toggle?color=003893" alt="Minified and gzipped size"></a>
   <a href="https://www.npmjs.com/package/nepali-theme-toggle"><img src="https://img.shields.io/npm/types/nepali-theme-toggle" alt="TypeScript types included"></a>
   <a href="https://github.com/sanamhub/nepali-theme-toggle/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="License: MIT"></a>
