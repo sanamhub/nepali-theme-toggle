@@ -564,6 +564,66 @@ h1 {
 .pm select:hover {
   background: var(--sunken);
 }
+.pm option {
+  background: var(--raised);
+  color: var(--ink);
+}
+/* Where the select's list can be styled, it opens like the Guides menu. */
+@supports (appearance: base-select) {
+  .pm select,
+  .pm select::picker(select) {
+    appearance: base-select;
+  }
+  .pm select::picker-icon {
+    display: none;
+  }
+  .pm select {
+    display: inline-flex;
+    align-items: center;
+    line-height: 1;
+  }
+  .pm select:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+  }
+  .pm select::picker(select) {
+    min-width: 7.5rem;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block;
+    margin-top: 0.4rem;
+    padding: 0.35rem;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--raised);
+    box-shadow: var(--shadow);
+  }
+  .pm option {
+    padding: 0.45rem 0.7rem;
+    line-height: 1.3;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .pm option::checkmark {
+    display: none;
+  }
+  .pm option:hover,
+  .pm option:focus-visible {
+    background: var(--sunken);
+    outline: none;
+  }
+  .pm option:checked {
+    font-weight: 600;
+  }
+  .pm select:open + .pm-chevron {
+    transform: rotate(180deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pm-chevron {
+    transition: transform 0.2s var(--ease);
+  }
+}
 .pm-chevron {
   position: absolute;
   right: 0.65rem;
