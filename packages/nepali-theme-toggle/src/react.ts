@@ -18,6 +18,8 @@ export interface NepaliThemeToggleProps extends Omit<ThemeOptions, "colorScheme"
   duration?: number;
   /** Transition easing, any CSS easing function. */
   easing?: string;
+  /** "dim" draws the knob in a deep crimson while the theme is dark. */
+  night?: "dim";
   /** The switch's accessible name. Default "Dark theme" ("Theme" for the segmented variant). */
   label?: string;
   /** The segmented variant's three choices. */
@@ -74,6 +76,7 @@ export function NepaliThemeToggle(props: NepaliThemeToggleProps) {
     transition: props.transition,
     duration: props.duration,
     easing: props.easing,
+    night: props.night,
     "storage-key": props.storageKey,
     attribute: props.attribute,
     "default-preference": props.defaultPreference,

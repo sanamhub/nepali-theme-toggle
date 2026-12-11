@@ -8,6 +8,7 @@ import {
   markupKey,
   renderToggle,
   runTransition,
+  STYLES,
   shadowHtml,
   ThemeController,
   themeScript,
@@ -189,6 +190,20 @@ describe("template", () => {
     expect(html).toContain('<template shadowrootmode="open">');
     expect(html).toContain('aria-label="Say &quot;dark&quot;"');
     expect(html).toContain(`data-ntt="${markupKey("flag", { label: 'Say "dark"' }).replace(/"/g, "&quot;")}"`);
+  });
+
+  test("renderToggle writes night", () => {
+    expect(renderToggle({ night: "dim" }).startsWith('<nepali-theme-toggle night="dim">')).toBe(true);
+    expect(renderToggle({}).startsWith("<nepali-theme-toggle>")).toBe(true);
+  });
+
+  test("night=dim mixes the knob and emblem toward their night colours by --ntt-on", () => {
+    expect(STYLES).toContain(":host([night=dim]){--_crimson-night:var(--ntt-crimson-night,#7a1129)");
+    expect(STYLES).toContain("--_knob:color-mix(in oklab,var(--_crimson),var(--_crimson-night) calc(var(--_on)*100%))");
+    // Without night=dim the night colours default to the day ones, so nothing changes.
+    expect(STYLES).toContain("--_crimson-night:var(--ntt-crimson-night,var(--_crimson))");
+    // The flag variant stays the flag.
+    expect(STYLES).toContain(".flag .cloth{fill:var(--_crimson)");
   });
 
   test("renderToggle writes the page transition's timing", () => {

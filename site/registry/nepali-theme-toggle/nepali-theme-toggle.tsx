@@ -48,6 +48,8 @@ function SystemGlyph(props: React.SVGProps<SVGSVGElement>) {
 const SIZES = { sm: "text-[1.5rem]", md: "text-[2rem]", lg: "text-[2.5rem]", xl: "text-[3.5rem]" } as const;
 const EASE = "duration-[450ms] ease-[cubic-bezier(.22,1,.36,1)] motion-reduce:transition-none";
 const CRIMSON = "bg-[var(--ntt-crimson,#dc143c)] text-[var(--ntt-emblem,#fff)]";
+// night="dim": a deep crimson knob and a softer emblem while the theme is dark.
+const CRIMSON_NIGHT = "bg-[var(--ntt-crimson-night,#7a1129)] text-[var(--ntt-emblem-night,#f3e4e7)]";
 const FOCUS = "outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
 const TRACK = "border border-current/20 bg-current/8 hover:border-current/45";
 
@@ -59,6 +61,8 @@ export interface NepaliThemeToggleProps {
   duration?: number;
   /** The page transition's easing, any CSS easing function. Default per transition, or --ntt-page-ease. */
   easing?: string;
+  /** "dim" draws the knob in a deep crimson while the theme is dark. */
+  night?: "dim";
   /** The accessible name. Default "Dark theme" ("Theme" for the segmented variant). */
   label?: string;
   className?: string;
@@ -70,6 +74,7 @@ export function NepaliThemeToggle({
   transition = "fade",
   duration,
   easing,
+  night,
   label,
   className,
 }: NepaliThemeToggleProps) {
@@ -78,6 +83,7 @@ export function NepaliThemeToggle({
   React.useEffect(() => setMounted(true), []);
   // Before hydration the theme is unknown on the server: draw light, then settle.
   const dark = mounted && resolvedTheme === "dark";
+  const knob = night === "dim" && dark ? CRIMSON_NIGHT : CRIMSON;
   const preference = mounted ? (theme ?? "system") : "system";
 
   const pick = (next: "light" | "dark" | "system", from: HTMLElement) => {
@@ -123,7 +129,7 @@ export function NepaliThemeToggle({
           aria-hidden="true"
           className={cn(
             "absolute left-[0.125em] size-[0.8333em] translate-x-[calc(var(--pick)*0.9167em)] rounded-full shadow-sm transition-transform rtl:right-[0.125em] rtl:left-auto rtl:translate-x-[calc(var(--pick)*-0.9167em)]",
-            CRIMSON,
+            knob,
             EASE,
           )}
           style={{ "--pick": Math.max(index, 0) } as React.CSSProperties}
@@ -234,7 +240,7 @@ export function NepaliThemeToggle({
         onClick={flip}
         className={cn(
           "inline-grid size-[1em] cursor-pointer place-items-center rounded-full align-middle leading-none shadow-[inset_0_0_0_0.07em_var(--ntt-blue,#003893)] transition-transform hover:scale-105 active:scale-95",
-          CRIMSON,
+          knob,
           FOCUS,
           SIZES[size],
           className,
@@ -264,7 +270,7 @@ export function NepaliThemeToggle({
       <span
         className={cn(
           "absolute top-1/2 left-[0.0833em] grid size-[0.75em] -translate-y-1/2 place-items-center rounded-full shadow-sm transition-transform rtl:right-[0.0833em] rtl:left-auto",
-          CRIMSON,
+          knob,
           EASE,
           dark && "translate-x-[0.8333em] rtl:-translate-x-[0.8333em]",
         )}

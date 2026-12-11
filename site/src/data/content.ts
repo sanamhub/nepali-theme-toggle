@@ -7,7 +7,7 @@ import { themeScript } from "nepali-theme-toggle";
 export const SITE = "https://nepali-theme-toggle.sanam.me";
 export const REPO = "https://github.com/sanamhub/nepali-theme-toggle";
 export const NPM = "https://www.npmjs.com/package/nepali-theme-toggle";
-export const VERSION = "1.1.1";
+export const VERSION = "1.2.0";
 export const RELEASES = `${REPO}/releases/tag/v${VERSION}`;
 export const CDN = "https://cdn.jsdelivr.net/npm/nepali-theme-toggle@1/dist/nepali-theme-toggle.js";
 /** The hero's install command for each package manager, picked on the page and remembered. */
@@ -175,6 +175,8 @@ export interface Choice {
   transition: "none" | "fade" | "circle" | "sunrise" | "flag";
   /** The knob colour, when it is not the flag's crimson. */
   colour?: string;
+  /** "dim" for a deep crimson knob while the theme is dark. */
+  night?: "dim";
 }
 
 export const DEFAULT_CHOICE: Choice = { variant: "switch", size: "md", transition: "circle" };
@@ -185,6 +187,7 @@ function attributes(choice: Choice, jsx: boolean): string {
   if (choice.variant !== "switch") parts.push(`variant="${choice.variant}"`);
   if (choice.size !== "md") parts.push(`size="${choice.size}"`);
   if (choice.transition !== "fade") parts.push(`transition="${choice.transition}"`);
+  if (choice.night) parts.push(`night="${choice.night}"`);
   if (choice.colour) {
     parts.push(
       jsx
@@ -297,6 +300,7 @@ import { renderToggle, themeScript } from "nepali-theme-toggle";
               variant: choice.variant !== "switch" ? choice.variant : undefined,
               size: choice.size !== "md" ? choice.size : undefined,
               transition: choice.transition !== "fade" ? choice.transition : undefined,
+              night: choice.night,
             }).filter(([, value]) => value),
           ),
         ).replace(/"(\w+)":/g, "$1: ")})} />
@@ -445,7 +449,7 @@ export const FAQ = [
   },
   {
     q: "Can I change the colours and the size?",
-    a: "Yes. Set --ntt-crimson, --ntt-blue and --ntt-emblem for the colours, size for sm, md, lg or xl, or --ntt-size for any size. Every measure scales with it.",
+    a: 'Yes. Set --ntt-crimson, --ntt-blue and --ntt-emblem for the colours, size for sm, md, lg or xl, or --ntt-size for any size. Every measure scales with it. If the crimson knob is too bright on a dark page, night="dim" turns it a deep crimson while the theme is dark, with the moon still white on red.',
   },
   {
     q: "Is it free to use?",

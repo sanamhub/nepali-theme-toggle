@@ -60,11 +60,13 @@ let framework: Framework = "html";
 function choice(): Choice {
   const data = new FormData(form ?? undefined);
   const colour = String(data.get("colour") ?? "");
+  const night = data.get("night") === "dim" ? "dim" : undefined;
   return {
     variant: (data.get("variant") as Choice["variant"]) ?? DEFAULT_CHOICE.variant,
     size: (data.get("size") as Choice["size"]) ?? DEFAULT_CHOICE.size,
     transition: (data.get("transition") as Choice["transition"]) ?? DEFAULT_CHOICE.transition,
     ...(colour ? { colour } : {}),
+    ...(night ? { night } : {}),
   };
 }
 
@@ -74,6 +76,8 @@ function render() {
     preview.setAttribute("variant", picked.variant);
     preview.setAttribute("size", picked.size);
     preview.setAttribute("transition", picked.transition);
+    if (picked.night) preview.setAttribute("night", picked.night);
+    else preview.removeAttribute("night");
     if (picked.colour) preview.style.setProperty("--ntt-crimson", picked.colour);
     else preview.style.removeProperty("--ntt-crimson");
   }

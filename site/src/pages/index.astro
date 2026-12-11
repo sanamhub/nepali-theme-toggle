@@ -237,6 +237,11 @@ const first = snippet("html", DEFAULT_CHOICE);
             ))}
           </fieldset>
           <fieldset>
+            <legend>At night</legend>
+            <label><input type="radio" name="night" value="" checked /><span>Bright</span></label>
+            <label><input type="radio" name="night" value="dim" /><span>Dim</span></label>
+          </fieldset>
+          <fieldset>
             <legend>Colour</legend>
             {(
               [
@@ -347,6 +352,7 @@ const first = snippet("html", DEFAULT_CHOICE);
             <tr><td><code>transition</code></td><td>none, fade, circle, sunrise, flag</td><td>fade</td></tr>
             <tr><td><code>duration</code></td><td>the page transition's length in milliseconds</td><td>per transition</td></tr>
             <tr><td><code>easing</code></td><td>the page transition's easing</td><td>per transition</td></tr>
+            <tr><td><code>night</code></td><td>dim: a deep crimson knob while the theme is dark</td><td>bright</td></tr>
             <tr><td><code>attribute</code></td><td>data-theme, any data-* name, or class</td><td>data-theme</td></tr>
             <tr><td><code>storage-key</code></td><td>the localStorage key</td><td>theme</td></tr>
             <tr><td><code>default-preference</code></td><td>light, dark, system</td><td>system</td></tr>
@@ -363,6 +369,7 @@ const first = snippet("html", DEFAULT_CHOICE);
             <dt><code>--ntt-crimson</code></dt><dd>The knob, default #dc143c</dd>
             <dt><code>--ntt-blue</code></dt><dd>The flag's border and the button's ring, #003893</dd>
             <dt><code>--ntt-emblem</code></dt><dd>The sun and moon, #fff</dd>
+            <dt><code>--ntt-crimson-night</code>, <code>--ntt-emblem-night</code></dt><dd>The knob and emblem while dark; with <code>night="dim"</code> #7a1129 and #f3e4e7</dd>
             <dt><code>--ntt-track</code>, <code>--ntt-border</code></dt><dd>The track; default from currentColor</dd>
             <dt><code>--ntt-ring</code></dt><dd>The focus ring</dd>
             <dt><code>--ntt-duration</code>, <code>--ntt-ease</code></dt><dd>The knob's movement</dd>

@@ -73,6 +73,7 @@ Two things are inline and take a nonce: the head script (`themeScriptTag(options
 | `transition`                                | `none`, `fade`, `circle`, `sunrise`, `flag`, or yours  | `fade`                               |
 | `duration`                                  | the page transition's length in milliseconds           | per transition                       |
 | `easing`                                    | the page transition's easing, any CSS easing function  | per transition                       |
+| `night`                                     | `dim`: a deep crimson knob while the theme is dark     | bright                               |
 | `attribute`                                 | `data-theme`, any `data-*` name, or `class`            | `data-theme`                         |
 | `storage-key`                               | the localStorage key                                   | `theme`                              |
 | `default-preference`                        | `light`, `dark`, `system`                              | `system`                             |
@@ -83,17 +84,30 @@ Use the same `storage-key` and `attribute` on the head script and on every toggl
 
 ## Styling
 
-| Custom property                | What it sets                         | Default             |
-| ------------------------------ | ------------------------------------ | ------------------- |
-| `--ntt-size`                   | any size; overrides `size`           | from `size`         |
-| `--ntt-crimson`                | the knob, the flag's cloth           | `#dc143c`           |
-| `--ntt-blue`                   | the flag's border, the button's ring | `#003893`           |
-| `--ntt-emblem`                 | the sun and the moon                 | `#fff`              |
-| `--ntt-track`, `--ntt-border`  | the track                            | from `currentColor` |
-| `--ntt-ring`                   | the focus ring                       | `currentColor`      |
-| `--ntt-duration`, `--ntt-ease` | the knob's movement                  | `450ms`, ease out   |
-| `--ntt-page-duration`          | the page transition's length         | per transition      |
-| `--ntt-page-ease`              | the page transition's easing         | per transition      |
+| Custom property                | What it sets                         | Default                                            |
+| ------------------------------ | ------------------------------------ | -------------------------------------------------- |
+| `--ntt-size`                   | any size; overrides `size`           | from `size`                                        |
+| `--ntt-crimson`                | the knob, the flag's cloth           | `#dc143c`                                          |
+| `--ntt-blue`                   | the flag's border, the button's ring | `#003893`                                          |
+| `--ntt-emblem`                 | the sun and the moon                 | `#fff`                                             |
+| `--ntt-crimson-night`          | the knob while the theme is dark     | `#7a1129` with `night="dim"`, else `--ntt-crimson` |
+| `--ntt-emblem-night`           | the emblem while the theme is dark   | `#f3e4e7` with `night="dim"`, else `--ntt-emblem`  |
+| `--ntt-track`, `--ntt-border`  | the track                            | from `currentColor`                                |
+| `--ntt-ring`                   | the focus ring                       | `currentColor`                                     |
+| `--ntt-duration`, `--ntt-ease` | the knob's movement                  | `450ms`, ease out                                  |
+| `--ntt-page-duration`          | the page transition's length         | per transition                                     |
+| `--ntt-page-ease`              | the page transition's easing         | per transition                                     |
+
+### Dimmer at night
+
+The crimson knob can stand out on a dark page. `night="dim"` turns it a deep crimson while the theme
+is dark, with the moon still pale on red, so it stays the flag's colours. It follows the head script,
+so a page that opens dark draws the deep crimson from the first paint. The `flag` variant stays the
+flag. Pick your own night colours with `--ntt-crimson-night` and `--ntt-emblem-night`.
+
+```html
+<nepali-theme-toggle night="dim"></nepali-theme-toggle>
+```
 
 The custom properties inherit, so one rule sets every toggle on the site. The page transition's
 attributes win over its custom properties:
