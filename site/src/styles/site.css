@@ -1538,8 +1538,12 @@ td:first-child {
   gap: 2.5rem 3rem;
   margin-top: 3rem;
 }
-.api-grid h3 {
+.api-grid :is(h2, h3) {
   margin-bottom: 1rem;
+}
+.api-more {
+  margin-top: 2.5rem;
+  color: var(--ink-2);
 }
 .pairs {
   display: grid;

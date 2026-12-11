@@ -2,6 +2,7 @@
 // The one page. Every toggle on it is the real element, drawn on the server (renderToggle) so it
 // is in place before any script, then upgraded by src/scripts/page.ts.
 import { renderToggle } from "nepali-theme-toggle";
+import ApiReference from "../components/ApiReference.astro";
 import Code from "../components/Code.astro";
 import Footer from "../components/Footer.astro";
 import Glyph from "../components/Glyph.astro";
@@ -352,51 +353,10 @@ const downloaded = downloadsLine();
         <h2 id="api-title">API</h2>
         <p>Attributes on <code>&lt;nepali-theme-toggle&gt;</code>. The React component takes the same, in camelCase.</p>
       </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th scope="col">Attribute</th><th scope="col">Values</th><th scope="col">Default</th></tr></thead>
-          <tbody>
-            <tr><td><code>variant</code></td><td>switch, button, segmented, flag</td><td>switch</td></tr>
-            <tr><td><code>size</code></td><td>sm, md, lg, xl</td><td>md</td></tr>
-            <tr><td><code>transition</code></td><td>none, fade, circle, sunrise, flag</td><td>fade</td></tr>
-            <tr><td><code>duration</code></td><td>the page transition's length in milliseconds</td><td>per transition</td></tr>
-            <tr><td><code>easing</code></td><td>the page transition's easing</td><td>per transition</td></tr>
-            <tr><td><code>night</code></td><td>dim: a deep crimson knob while the theme is dark</td><td>bright</td></tr>
-            <tr><td><code>attribute</code></td><td>data-theme, any data-* name, or class</td><td>data-theme</td></tr>
-            <tr><td><code>storage-key</code></td><td>the localStorage key</td><td>theme</td></tr>
-            <tr><td><code>default-preference</code></td><td>light, dark, system</td><td>system</td></tr>
-            <tr><td><code>label</code></td><td>the accessible name</td><td>Dark theme</td></tr>
-            <tr><td><code>label-light</code>, <code>label-system</code>, <code>label-dark</code></td><td>the segmented choices</td><td>Light, System, Dark</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="api-grid">
-        <div>
-          <h3>CSS custom properties</h3>
-          <dl class="pairs">
-            <dt><code>--ntt-size</code></dt><dd>Any size; overrides <code>size</code></dd>
-            <dt><code>--ntt-crimson</code></dt><dd>The knob, default #dc143c</dd>
-            <dt><code>--ntt-blue</code></dt><dd>The flag's border and the button's ring, #003893</dd>
-            <dt><code>--ntt-emblem</code></dt><dd>The sun and moon, #fff</dd>
-            <dt><code>--ntt-crimson-night</code>, <code>--ntt-emblem-night</code></dt><dd>The knob and emblem while dark; with <code>night="dim"</code> #7a1129 and #f3e4e7</dd>
-            <dt><code>--ntt-track</code>, <code>--ntt-border</code></dt><dd>The track; default from currentColor</dd>
-            <dt><code>--ntt-ring</code></dt><dd>The focus ring</dd>
-            <dt><code>--ntt-duration</code>, <code>--ntt-ease</code></dt><dd>The knob's movement</dd>
-            <dt><code>--ntt-page-duration</code>, <code>--ntt-page-ease</code></dt><dd>The page transition, for every toggle when set on <code>:root</code></dd>
-          </dl>
-        </div>
-        <div>
-          <h3>Parts, events and JavaScript</h3>
-          <dl class="pairs">
-            <dt><code>::part()</code></dt><dd>control, track, knob, sun, moon, option, flag</dd>
-            <dt><code>themechange</code></dt><dd>Event with <code>detail.preference</code> and <code>detail.resolved</code></dd>
-            <dt><code>toggle()</code>, <code>set()</code></dt><dd>Change the theme with the element's page turn</dd>
-            <dt><code>getThemeController()</code></dt><dd>The theme without any UI: state, set, subscribe</dd>
-            <dt><code>themeScript()</code></dt><dd>The head script's source, for any template</dd>
-            <dt><code>renderToggle()</code></dt><dd>Server HTML with a declarative shadow root</dd>
-          </dl>
-        </div>
-      </div>
+      <ApiReference />
+      <p class="api-more">
+        React, Flutter and every entry in one place: the <a href="/api/">API reference</a>.
+      </p>
     </section>
 
     <section id="drawing" class="section drawing" aria-labelledby="drawing-title">

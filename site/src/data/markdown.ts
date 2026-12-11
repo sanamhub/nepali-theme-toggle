@@ -1,5 +1,6 @@
 // The page in Markdown, built from the same content as the HTML page.
 import { themeScript } from "nepali-theme-toggle";
+import { apiMarkdown } from "./api";
 import {
   AGENT_PROMPT,
   DEFAULT_CHOICE,
@@ -59,27 +60,7 @@ ${FEATURES.map(({ term, text }) => `- **${term}.** ${text.replace("{head}", Stri
 
 ## API
 
-Attributes on \`<nepali-theme-toggle>\` (React props in camelCase):
-
-| Attribute | Values | Default |
-|---|---|---|
-| variant | switch, button, segmented, flag | switch |
-| size | sm, md, lg, xl | md |
-| transition | none, fade, circle, sunrise, flag | fade |
-| duration | the page transition's length in milliseconds | per transition |
-| easing | the page transition's easing, any CSS easing function | per transition |
-| night | dim: a deep crimson knob while the theme is dark | bright |
-| attribute | data-theme, any data-* name, or class | data-theme |
-| storage-key | the localStorage key | theme |
-| default-preference | light, dark, system | system |
-| label | the accessible name | Dark theme |
-| label-light, label-system, label-dark | the segmented choices | Light, System, Dark |
-
-CSS custom properties: \`--ntt-size\`, \`--ntt-crimson\` (#dc143c), \`--ntt-blue\` (#003893), \`--ntt-emblem\` (#fff), \`--ntt-crimson-night\` and \`--ntt-emblem-night\` (the knob and emblem while dark; #7a1129 and #f3e4e7 with night="dim"), \`--ntt-track\`, \`--ntt-border\`, \`--ntt-ring\`, \`--ntt-duration\`, \`--ntt-ease\` (the knob), \`--ntt-page-duration\`, \`--ntt-page-ease\` (the page transition; they inherit, so \`:root\` sets every toggle, and the attributes win).
-
-Parts: control, track, knob, sun, moon, option, flag. Event: \`themechange\` with \`detail.preference\` and \`detail.resolved\`. Methods: \`toggle()\`, \`set(preference)\`.
-
-JavaScript (from \`nepali-theme-toggle\`): \`getThemeController(options)\` (state, set, toggle, subscribe), \`themeScript(options)\` (the head script's source), \`renderToggle(options)\` (server HTML with a declarative shadow root), \`runTransition(name, update, options)\`.
+${apiMarkdown(3)}
 
 The default head script:
 

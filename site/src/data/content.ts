@@ -190,6 +190,16 @@ export const FRAMEWORK_PAGES: ReadonlyArray<{
   },
 ];
 
+/** The API reference page, /api/. */
+export const API_PAGE = {
+  heading: "Nepali Theme Toggle API reference",
+  title: "Nepali Theme Toggle API reference: attributes, events, React and Flutter",
+  description:
+    "Every attribute, CSS custom property, event and function of the Nepali Theme Toggle web component, with its React and Flutter APIs.",
+  answer:
+    "The toggle is the <nepali-theme-toggle> custom element. Configure it with the attributes below (camelCase props in React), style it with CSS custom properties and parts, listen for themechange, and call getThemeController() for the theme without any UI. The Flutter package has the same shapes and options as widgets.",
+} as const;
+
 export interface Choice {
   variant: "switch" | "button" | "segmented" | "flag";
   size: "sm" | "md" | "lg" | "xl";
