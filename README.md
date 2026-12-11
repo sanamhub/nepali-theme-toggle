@@ -53,20 +53,23 @@ Tailwind and shadcn/ui use.
 
 ## What is in this repository
 
-| Path                                                                | What it is                                                                          |
-| ------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [`packages/nepali-theme-toggle`](packages/nepali-theme-toggle)      | The npm package: the element, the theme controller, the head script, React bindings |
-| [`site`](site)                                                      | nepali-theme-toggle.sanam.me (Astro, served by a Cloudflare Worker)                 |
-| [`site/registry`](site/registry)                                    | The shadcn/ui registry item (React, Tailwind CSS, next-themes)                      |
-| [`skills/nepali-theme-toggle`](skills/nepali-theme-toggle/SKILL.md) | The agent skill: how a coding agent adds the toggle to any project                  |
-| [`docs/adr`](docs/adr)                                              | Architecture decisions                                                              |
+| Path                                                                           | What it is                                                                          |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| [`packages/nepali-theme-toggle`](packages/nepali-theme-toggle)                 | The npm package: the element, the theme controller, the head script, React bindings |
+| [`packages/nepali_theme_toggle_flutter`](packages/nepali_theme_toggle_flutter) | The Flutter package on pub.dev: the four shapes, the controller, nine page turns    |
+| [`site`](site)                                                                 | nepali-theme-toggle.sanam.me (Astro, served by a Cloudflare Worker)                 |
+| [`site/registry`](site/registry)                                               | The shadcn/ui registry item (React, Tailwind CSS, next-themes)                      |
+| [`skills/nepali-theme-toggle`](skills/nepali-theme-toggle/SKILL.md)            | The agent skill: how a coding agent adds the toggle to any project                  |
+| [`docs/adr`](docs/adr)                                                         | Architecture decisions                                                              |
 
-## Four ways to use it
+## Five ways to use it
 
 - **Any framework, or none:** `import "nepali-theme-toggle/define"` and use `<nepali-theme-toggle>`.
 - **React:** `NepaliThemeToggle`, `ThemeScript` and `useTheme` from `nepali-theme-toggle/react`.
 - **shadcn/ui:** `npx shadcn@latest add https://nepali-theme-toggle.sanam.me/r/nepali-theme-toggle.json`
   copies a React and Tailwind version into your project, on next-themes.
+- **Flutter:** `flutter pub add nepali_theme_toggle`, then `NepaliThemeToggle(controller: theme)`. See
+  [its README](packages/nepali_theme_toggle_flutter/README.md).
 - **Your AI agent:** give it this prompt, or install the skill with `npx skills add sanamhub/nepali-theme-toggle`:
 
   > Add Nepali Theme Toggle (https://nepali-theme-toggle.sanam.me) to this project. Read
@@ -88,6 +91,16 @@ bun run typecheck   # tsc for the package, astro check for the site
 bun run build       # the package, the registry and the site
 bun run --cwd site dev
 bun run --cwd site lighthouse   # after a build: every category at 100, performance at 95 or more
+```
+
+The Flutter package needs Flutter 3.27 or newer:
+
+```bash
+cd packages/nepali_theme_toggle_flutter
+flutter test                     # unit, widget and golden tests
+flutter analyze
+bun tool/glyphs.ts               # after a change to the web package's glyphs
+cd example && flutter run -d chrome
 ```
 
 ## License

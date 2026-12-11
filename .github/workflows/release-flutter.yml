@@ -1,0 +1,68 @@
+name: release-flutter
+
+# A flutter-vX.Y.Z tag on main publishes the Flutter package to pub.dev through automated
+# publishing (GitHub's OIDC token, no secret) and opens a GitHub release with its changelog section.
+
+on:
+  push:
+    tags: ["flutter-v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-flutter-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    permissions:
+      contents: write
+      id-token: write
+    defaults:
+      run:
+        working-directory: packages/nepali_theme_toggle_flutter
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the tag is on main and matches the package version
+        env:
+          REF_NAME: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin main
+          git merge-base --is-ancestor "$COMMIT_SHA" origin/main
+          version=$(sed -n 's/^version: //p' pubspec.yaml)
+          if [ "flutter-v$version" != "$REF_NAME" ]; then
+            echo "release-flutter: tag $REF_NAME does not match pubspec version $version" >&2
+            exit 1
+          fi
+          grep -q "^## $version " CHANGELOG.md
+      # setup-dart writes the pub.dev credentials from the job's OIDC token.
+      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+      - name: Test
+        run: |
+          flutter pub get --no-example
+          flutter analyze --no-fatal-infos lib test
+          flutter test
+      - name: Publish to pub.dev
+        run: flutter pub publish --force
+      - name: GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${REF_NAME#flutter-v}"
+          awk -v v="$version" '$0 ~ "^## "v" " {on=1; next} /^## / {on=0} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          printf '\nhttps://pub.dev/packages/nepali_theme_toggle/versions/%s\n' "$version" >> "$RUNNER_TEMP/notes.md"
+          gh release create "$REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" --verify-tag

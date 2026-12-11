@@ -24,3 +24,13 @@ agree on the shape before you write it.
    jsDelivr, so a new 1.x reaches them without a site change.
 
 If a publish fails, fix forward with a new patch version: npm never takes back a version number.
+
+### The Flutter package
+
+1. Set `version` in `packages/nepali_theme_toggle_flutter/pubspec.yaml` and add a `## X.Y.Z -
+   YYYY-MM-DD` section to its `CHANGELOG.md`. Merge that to main.
+2. Tag the merge commit `flutter-vX.Y.Z` on main and push the tag. The `release-flutter` workflow
+   checks the tag, tests, publishes to pub.dev through automated publishing (GitHub's OIDC token,
+   no secret), and opens the GitHub release.
+3. When the web package's glyphs change, run `bun packages/nepali_theme_toggle_flutter/tool/glyphs.ts`
+   and release the Flutter package too; CI fails until the generated file matches.
