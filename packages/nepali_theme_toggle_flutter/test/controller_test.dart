@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nepali_theme_toggle/nepali_theme_toggle.dart';
@@ -15,7 +17,7 @@ void main() {
 
   tearDown(() => TestWidgetsFlutterBinding.instance.platformDispatcher.clearPlatformBrightnessTestValue());
 
-  void deviceIs(Brightness brightness) =>
+  void deviceIs(ui.Brightness brightness) =>
       TestWidgetsFlutterBinding.instance.platformDispatcher.platformBrightnessTestValue = brightness;
 
   test('starts at the default and loads the stored choice', () async {
@@ -47,8 +49,8 @@ void main() {
 
   test('toggle flips what shows, following the device for system', () async {
     final theme = NepaliThemeController(store: MemoryThemeStore());
-    deviceIs(Brightness.dark);
-    expect(theme.resolved, Brightness.dark);
+    deviceIs(ui.Brightness.dark);
+    expect(theme.resolved, ui.Brightness.dark);
     await theme.toggle();
     expect(theme.value, ThemePreference.light);
     await theme.toggle();
@@ -83,8 +85,8 @@ void main() {
     expect(ThemePreference.parse('dark'), ThemePreference.dark);
     expect(ThemePreference.parse(null), isNull);
     expect(ThemePreference.system.brightness, isNull);
-    expect(ThemePreference.light.brightness, Brightness.light);
-    expect(ThemePreference.system.resolve(Brightness.dark), Brightness.dark);
-    expect(ThemePreference.light.resolve(Brightness.dark), Brightness.light);
+    expect(ThemePreference.light.brightness, ui.Brightness.light);
+    expect(ThemePreference.system.resolve(ui.Brightness.dark), ui.Brightness.dark);
+    expect(ThemePreference.light.resolve(ui.Brightness.dark), ui.Brightness.light);
   });
 }

@@ -2,7 +2,8 @@
 // resolves to, and where it is stored. Every toggle that shares a controller moves together, and an
 // app's MaterialApp (or CupertinoApp) rebuilds from it.
 
-import 'package:flutter/foundation.dart';
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -15,16 +16,16 @@ enum ThemePreference {
   dark;
 
   /// The brightness to force, or null to follow the device: for `CupertinoThemeData.brightness`.
-  Brightness? get brightness => switch (this) {
-        ThemePreference.light => Brightness.light,
-        ThemePreference.dark => Brightness.dark,
+  ui.Brightness? get brightness => switch (this) {
+        ThemePreference.light => ui.Brightness.light,
+        ThemePreference.dark => ui.Brightness.dark,
         ThemePreference.system => null,
       };
 
   /// The theme that shows for this preference when the device is set to [platform].
-  Brightness resolve(Brightness platform) => switch (this) {
-        ThemePreference.light => Brightness.light,
-        ThemePreference.dark => Brightness.dark,
+  ui.Brightness resolve(ui.Brightness platform) => switch (this) {
+        ThemePreference.light => ui.Brightness.light,
+        ThemePreference.dark => ui.Brightness.dark,
         ThemePreference.system => platform,
       };
 
@@ -128,9 +129,9 @@ class NepaliThemeController extends ValueNotifier<ThemePreference> {
   ThemePreference get preference => value;
 
   /// The theme that shows now, given the device's own setting.
-  Brightness get resolved => value.resolve(_platformBrightness);
+  ui.Brightness get resolved => value.resolve(_platformBrightness);
 
-  Brightness get _platformBrightness => WidgetsBinding.instance.platformDispatcher.platformBrightness;
+  ui.Brightness get _platformBrightness => WidgetsBinding.instance.platformDispatcher.platformBrightness;
 
   /// Reads the stored preference. Call it before `runApp`, after
   /// `WidgetsFlutterBinding.ensureInitialized()`. A missing or unknown value keeps the default; a
@@ -179,14 +180,13 @@ class NepaliThemeController extends ValueNotifier<ThemePreference> {
 
   /// Switches to the opposite of what shows now, as an explicit light or dark.
   Future<void> toggle({Offset? origin}) =>
-      set(resolved == Brightness.dark ? ThemePreference.light : ThemePreference.dark, origin: origin);
+      set(resolved == ui.Brightness.dark ? ThemePreference.light : ThemePreference.dark, origin: origin);
 
-  /// Called by [NepaliThemeTransitions] when it attaches to or leaves this controller.
-  @internal
+  /// Called by [NepaliThemeTransitions] when it attaches to or leaves this controller; apps do not
+  /// need it.
   // ignore: use_setters_to_change_properties
   void attach(NepaliThemeTransitionsState? host) => _host = host;
 
-  /// The host currently attached, if any.
-  @internal
+  /// The [NepaliThemeTransitions] attached, if any.
   NepaliThemeTransitionsState? get host => _host;
 }

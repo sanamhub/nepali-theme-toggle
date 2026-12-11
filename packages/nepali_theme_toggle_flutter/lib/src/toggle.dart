@@ -1,3 +1,5 @@
+import 'dart:ui' as ui;
+
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 
@@ -169,7 +171,7 @@ class _NepaliThemeToggleState extends State<NepaliThemeToggle> {
         .merge(NepaliThemeToggleTheme.maybeOf(context))
         .resolve(night: widget.night, foreground: foreground);
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
-    final platform = MediaQuery.maybePlatformBrightnessOf(context) ?? Brightness.light;
+    final platform = MediaQuery.maybePlatformBrightnessOf(context) ?? ui.Brightness.light;
     final em = widget.size;
     final size = Size(em * widget._aspect, em);
 
@@ -177,7 +179,7 @@ class _NepaliThemeToggleState extends State<NepaliThemeToggle> {
       listenable: widget.controller,
       builder: (context, _) {
         final preference = widget.controller.value;
-        final dark = preference.resolve(platform) == Brightness.dark;
+        final dark = preference.resolve(platform) == ui.Brightness.dark;
         final segmented = widget._variant == _Variant.segmented;
 
         Widget drawing = TweenAnimationBuilder<double>(

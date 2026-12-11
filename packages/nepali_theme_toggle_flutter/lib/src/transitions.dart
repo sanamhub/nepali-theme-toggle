@@ -40,7 +40,7 @@ class ThemeTransitionFrame {
   final Offset origin;
 
   /// The theme being switched to.
-  final Brightness to;
+  final ui.Brightness to;
 
   /// An easing chosen on the controller, to use instead of the transition's own.
   final Curve? curve;
@@ -160,7 +160,7 @@ class _Fade extends ThemeTransition {
       frame.drawOld(canvas, opacity: 1 - (frame.curve ?? Curves.ease).transform(frame.t));
 }
 
-typedef _Area = Path Function(Size size, double t, Offset origin, Brightness to);
+typedef _Area = Path Function(Size size, double t, Offset origin, ui.Brightness to);
 
 class _Reveal extends ThemeTransition {
   const _Reveal(super.name, this.duration, this.curve, this.area);
@@ -177,12 +177,12 @@ class _Reveal extends ThemeTransition {
       );
 }
 
-Path _circleArea(Size size, double t, Offset origin, Brightness to) =>
+Path _circleArea(Size size, double t, Offset origin, ui.Brightness to) =>
     Path()..addOval(Rect.fromCircle(center: origin, radius: farthestCorner(size, origin) * t));
 
-Path _sunriseArea(Size size, double t, Offset origin, Brightness to) => Path()
+Path _sunriseArea(Size size, double t, Offset origin, ui.Brightness to) => Path()
   ..addRect(
-    to == Brightness.dark
+    to == ui.Brightness.dark
         ? Rect.fromLTRB(0, 0, size.width, size.height * t)
         : Rect.fromLTRB(0, size.height * (1 - t), size.width, size.height),
   );
@@ -190,7 +190,7 @@ Path _sunriseArea(Size size, double t, Offset origin, Brightness to) => Path()
 // The flag's fly side leads, from the top of the hoist to the upper pennant's point G, back to E and
 // down to the lower pennant's point B. The flag is as tall as the area and slides at one size, from
 // fully off the left edge to fully off the right.
-Path _flagArea(Size size, double t, Offset origin, Brightness to) {
+Path _flagArea(Size size, double t, Offset origin, ui.Brightness to) {
   final a = flagOutline[0], b = flagOutline[1], e = flagOutline[2], g = flagOutline[3];
   final scale = size.height / a.dy;
   const pad = 2.0;
@@ -216,7 +216,7 @@ double farthestCorner(Size size, Offset origin) => math.sqrt(
 /// The part of a [size] area the new theme covers at eased progress [t] of a circle, sunrise or
 /// flag transition. Exposed for tests.
 @visibleForTesting
-Path revealedArea(ThemeTransition kind, Size size, double t, {Offset? origin, Brightness to = Brightness.dark}) {
+Path revealedArea(ThemeTransition kind, Size size, double t, {Offset? origin, ui.Brightness to = ui.Brightness.dark}) {
   final from = origin ?? size.center(Offset.zero);
   return switch (kind.name) {
     'circle' => _circleArea(size, t, from, to),
@@ -256,7 +256,7 @@ class NepaliThemeTransitionsState extends State<NepaliThemeTransitions> with Sin
   ThemeTransition _kind = ThemeTransition.none;
   Curve? _curve;
   Offset? _origin;
-  Brightness _to = Brightness.dark;
+  ui.Brightness _to = ui.Brightness.dark;
 
   @override
   void initState() {
@@ -283,7 +283,7 @@ class NepaliThemeTransitionsState extends State<NepaliThemeTransitions> with Sin
 
   /// Runs [update] (the theme change) with the controller's transition. Completes when the
   /// animation ends, or at once when it cannot run.
-  Future<void> run(VoidCallback update, {Offset? origin, required Brightness to}) async {
+  Future<void> run(VoidCallback update, {Offset? origin, required ui.Brightness to}) async {
     final controller = widget.controller;
     final kind = controller.transition;
     final duration = controller.duration ?? kind.duration;
@@ -380,7 +380,7 @@ class _TransitionPainter extends CustomPainter {
   final Animation<double> progress;
   final ThemeTransition kind;
   final Offset? origin;
-  final Brightness to;
+  final ui.Brightness to;
   final Curve? curve;
 
   @override
