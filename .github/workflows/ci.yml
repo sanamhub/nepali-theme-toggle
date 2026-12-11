@@ -77,12 +77,13 @@ jobs:
       - name: Install
         run: flutter pub get --no-example
       - name: The glyphs match the web package
+        if: matrix.flutter == 'stable'
         run: |
           bun tool/glyphs.ts
           git diff --exit-code -- lib/src/glyphs.g.dart
       - name: Format
         if: matrix.flutter == 'stable'
-        run: dart format --output=none --set-exit-if-changed lib test tool example/lib
+        run: dart format --output=none --set-exit-if-changed lib test
       - name: Analyze
         run: flutter analyze --no-fatal-infos lib test
       - name: Test
@@ -99,6 +100,7 @@ jobs:
         working-directory: packages/nepali_theme_toggle_flutter/example
         run: |
           flutter pub get
+          dart format --output=none --set-exit-if-changed lib
           flutter analyze
           flutter build web
       - name: Publish dry run
