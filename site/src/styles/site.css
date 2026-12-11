@@ -181,32 +181,35 @@ pre {
 }
 
 /* Header */
-/* Header: fixed to the top, the page's sky showing through, with a rule that only appears once
-   the page has scrolled under it. */
+/* Header: fixed to the top. Over the hero it is clear, so the sky runs up behind it; once the page
+   scrolls under it, it takes the page's sky, blurred, with a rule. Without scroll-driven animations
+   it has the sky and the rule from the start. */
 .top {
   position: sticky;
   top: 0;
   z-index: 50;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid var(--rule);
   background: color-mix(in srgb, var(--sky) 82%, transparent);
   -webkit-backdrop-filter: blur(14px) saturate(1.6);
   backdrop-filter: blur(14px) saturate(1.6);
 }
 @supports (animation-timeline: scroll()) {
   .top {
-    animation: top-rule linear both;
+    border-bottom-color: transparent;
+    background: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    animation: top-fill linear both;
     animation-timeline: scroll();
-    animation-range: 0 4rem;
+    animation-range: 0 5rem;
   }
 }
-@supports not (animation-timeline: scroll()) {
-  .top {
-    border-bottom-color: var(--rule);
-  }
-}
-@keyframes top-rule {
+@keyframes top-fill {
   to {
     border-bottom-color: var(--rule);
+    background: color-mix(in srgb, var(--sky) 82%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.6);
+    backdrop-filter: blur(14px) saturate(1.6);
   }
 }
 .top-in {
@@ -446,6 +449,12 @@ pre {
 }
 .hero-text {
   grid-area: text;
+}
+/* On a wide screen the hero fills the first view, so the next section starts below the fold. */
+@media (min-width: 58.01rem) and (min-height: 40rem) {
+  .hero {
+    min-height: calc(100svh - 4rem);
+  }
 }
 @media (max-width: 58rem) {
   .hero {
@@ -1593,27 +1602,45 @@ td:first-child {
     grid-column: 1 / -1;
   }
 }
+.foot {
+  --hill: color-mix(in srgb, var(--blue) 30%, var(--sky));
+  --near: color-mix(in srgb, var(--blue) 20%, var(--sky));
+  --far: color-mix(in srgb, var(--blue) 11%, var(--sky));
+}
+:root[data-theme="dark"] .foot {
+  --hill: color-mix(in srgb, var(--blue) 42%, var(--sky));
+  --near: color-mix(in srgb, var(--blue) 28%, var(--sky));
+  --far: color-mix(in srgb, var(--blue) 17%, var(--sky));
+}
 .scene {
   display: block;
   width: 100%;
-  height: clamp(9rem, 18vw, 15rem);
+  height: clamp(10rem, 16vw, 15rem);
+  margin: 1.5rem 0 -2px;
 }
-.scene-peaks {
-  fill: color-mix(in srgb, var(--blue) 16%, var(--sky));
+.scene-far {
+  fill: var(--far);
 }
 .scene-snow {
   fill: var(--raised);
 }
-.scene-hills {
-  fill: color-mix(in srgb, var(--blue) 30%, var(--sky));
+:root[data-theme="dark"] .scene-snow {
+  fill: color-mix(in srgb, #fff 45%, var(--sky));
 }
-.scene-rope,
-.scene-pole {
+.scene-near {
+  fill: var(--near);
+}
+.scene-hills {
+  fill: var(--hill);
+}
+.scene-rope {
   fill: none;
-  stroke: color-mix(in srgb, var(--ink) 55%, transparent);
+  stroke: color-mix(in srgb, var(--ink) 45%, transparent);
   stroke-width: 1.2;
 }
 .scene-pole {
+  fill: none;
+  stroke: color-mix(in srgb, var(--ink) 60%, var(--sky));
   stroke-width: 3;
   stroke-linecap: round;
 }
@@ -1630,17 +1657,35 @@ td:first-child {
 :root[data-theme="dark"] .scene-moon {
   display: inline;
 }
-:root[data-theme="dark"] .scene-peaks {
-  fill: color-mix(in srgb, var(--blue) 22%, var(--sky));
+:root[data-theme="dark"] .scene-flags {
+  opacity: 0.82;
 }
-:root[data-theme="dark"] .scene-snow {
-  fill: color-mix(in srgb, #fff 55%, var(--sky));
+/* The flags lift in a light wind, each a little after the one before. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene-flags rect {
+    transform-origin: 0 0;
+    animation: flutter 2.4s ease-in-out infinite alternate;
+  }
 }
-:root[data-theme="dark"] .scene-hills {
-  fill: color-mix(in srgb, var(--blue) 36%, var(--sky));
+@keyframes flutter {
+  to {
+    transform: skewY(-7deg) scaleX(0.9);
+  }
 }
-:root[data-theme="dark"] .scene rect {
-  opacity: 0.8;
+.foot-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  position: relative;
+  padding: 0.25rem max(var(--gutter), calc((100% - var(--wide)) / 2 + var(--gutter))) 1.75rem;
+  background: var(--hill);
+  color: var(--ink);
+  font-size: var(--step--1);
+}
+.foot-base a {
+  color: var(--ink);
+  font-weight: 600;
 }
 
 /* The playful page turns (src/scripts/fun.ts): their props move in a layer above the page with its

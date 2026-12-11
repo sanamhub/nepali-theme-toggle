@@ -7,29 +7,64 @@ import { FRAMEWORK_PAGES, NPM, RELEASES, REPO } from "../data/content";
 import { NE } from "../data/nepali";
 import Glyph from "./Glyph.astro";
 
+// The scene is 2400 units wide and drawn to fill the footer's height, so a wide screen shows more of
+// the range at its sides instead of cropping the peaks, and a phone shows the middle: the flags and
+// the sun or moon.
+type Point = readonly [number, number];
+const FAR: Point[] = [
+  [0, 120], [90, 96], [170, 112], [260, 62], [330, 92], [420, 72], [500, 90], [600, 40], [660, 70],
+  [720, 58], [820, 104], [900, 80], [980, 98], [1080, 28], [1140, 62], [1190, 52], [1280, 96],
+  [1360, 74], [1440, 92], [1540, 46], [1600, 74], [1660, 62], [1760, 100], [1840, 76], [1920, 94],
+  [2020, 52], [2080, 80], [2150, 68], [2250, 98], [2330, 82], [2400, 94],
+];
+const NEAR: Point[] = [
+  [0, 162], [120, 140], [240, 154], [360, 126], [480, 150], [620, 122], [760, 152], [900, 130],
+  [1040, 154], [1180, 128], [1320, 152], [1460, 124], [1600, 150], [1740, 128], [1880, 152],
+  [2020, 130], [2160, 152], [2300, 134], [2400, 148],
+];
+const ridge = (points: Point[]) => `M0 240V${points[0][1]}L${points.map(([x, y]) => `${x} ${y}`).join(" ")}V240Z`;
+// Snow on every far peak above y 64: a cap that follows both slopes down 15 units, with a ragged edge.
+const snow = FAR.flatMap(([x, y], i) => {
+  if (y > 64 || i === 0 || i === FAR.length - 1) return [];
+  const along = ([px, py]: Point, depth: number) => x + ((px - x) * depth) / (py - y);
+  const left = along(FAR[i - 1], 15);
+  const right = along(FAR[i + 1], 15);
+  const r = (n: number) => n.toFixed(1);
+  return [
+    `M${x} ${y}L${r(right)} ${y + 15}L${r(x + (right - x) * 0.45)} ${y + 12}L${r(x + (right - x) * 0.1)} ${y + 17}L${r(x - (x - left) * 0.3)} ${y + 12}L${r(left)} ${y + 15}Z`,
+  ];
+}).join("");
+
 // The prayer flags hang from a rope that sags between three poles, in the five colours in their
 // usual order: blue, white, red, green, yellow.
 const FLAG_COLOURS = ["#1f5fbf", "#f6f4ee", "#d7263d", "#2e9d5b", "#f2c12e"];
-const spans: ReadonlyArray<readonly [number, number, number, number, number, number]> = [
-  // x0, y0, control x, control y, x1, y1
-  [70, 112, 250, 168, 430, 118],
-  [430, 118, 640, 176, 850, 112],
+const POLES: Point[] = [
+  [800, 118],
+  [1200, 108],
+  [1600, 118],
 ];
+const SAG = 58;
+const spans = POLES.slice(1).map(([x1, y1], i) => {
+  const [x0, y0] = POLES[i];
+  return [x0, y0, (x0 + x1) / 2, Math.max(y0, y1) + SAG, x1, y1] as const;
+});
 const flags = spans.flatMap(([x0, y0, cx, cy, x1, y1], span) =>
-  Array.from({ length: 17 }, (_, i) => {
-    const t = (i + 1) / 18;
+  Array.from({ length: 19 }, (_, i) => {
+    const t = (i + 1) / 20;
     const x = (1 - t) ** 2 * x0 + 2 * (1 - t) * t * cx + t ** 2 * x1;
     const y = (1 - t) ** 2 * y0 + 2 * (1 - t) * t * cy + t ** 2 * y1;
-    const slope = (2 * (1 - t) * (cy - y0) + 2 * t * (y1 - cy)) / (2 * (1 - t) * (cx - x0) + 2 * t * (x1 - cx));
+    const slope = ((1 - t) * (cy - y0) + t * (y1 - cy)) / ((1 - t) * (cx - x0) + t * (x1 - cx));
     return {
       x: x.toFixed(1),
       y: y.toFixed(1),
       angle: ((Math.atan(slope) * 180) / Math.PI).toFixed(1),
-      fill: FLAG_COLOURS[(i + span * 2) % FLAG_COLOURS.length],
+      fill: FLAG_COLOURS[(i + span * 4) % FLAG_COLOURS.length],
+      delay: `${((i * 0.37 + span * 0.2) % 2.4).toFixed(2)}s`,
     };
   }),
 );
 const ropes = spans.map(([x0, y0, cx, cy, x1, y1]) => `M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}`).join("");
+const poles = POLES.map(([x, y]) => `M${x} ${y - 4}V214`).join("");
 ---
 
 <footer class="foot">
@@ -51,7 +86,7 @@ const ropes = spans.map(([x0, y0, cx, cy, x1, y1]) => `M${x0} ${y0}Q${cx} ${cy} 
           ></path></svg
         > by <a href="https://sanam.me" rel="author">Sanam Pakuwal</a>, first for <a href="https://nepdate.com"
           >nepdate.com</a
-        >. MIT license.
+        >.
       </p>
     </div>
     <nav class="foot-col" aria-labelledby="foot-guides">
@@ -73,31 +108,34 @@ const ropes = spans.map(([x0, y0, cx, cy, x1, y1]) => `M${x0} ${y0}Q${cx} ${cy} 
     </nav>
   </div>
 
-  <svg class="scene" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
-    <g class="scene-sun" transform="translate(1150 38) scale(2)">
+  <svg class="scene" viewBox="0 0 2400 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <g class="scene-sun" transform="translate(1440 52) scale(1.9)">
       <circle r={sun.disc.r} />
       <path d={sun.rays} />
     </g>
-    <g class="scene-moon" transform="translate(1150 38) scale(2) translate(0 -28.2)">
+    <g class="scene-moon" transform="translate(1440 52) scale(1.9) translate(0 -28.2)">
       <path d={moon.crescent} />
       <circle cy={moon.disc.cy} r={moon.disc.r} />
       <path d={moon.rays} />
     </g>
-    <path
-      class="scene-peaks"
-      d="M0 240V150L70 124 130 138 210 80 256 110 320 82 372 100 450 26 490 58 524 46 600 104 660 82 718 112 790 50 834 76 874 66 950 116 1020 60 1056 82 1108 70 1150 96 1200 84V240Z"
-    />
-    <path
-      class="scene-snow"
-      d="M210 80 231 94 222 92 214 97 205 92 191 94ZM450 26 472 44 462 41 454 47 446 41 431 44ZM790 50 815 65 805 62 797 68 788 62 773 65ZM1020 60 1043 74 1033 71 1025 77 1016 71 1002 74Z"
-    />
-    <path class="scene-hills" d="M0 240v-56c90-24 170-8 250-22s150-30 240-10 170 26 260 6 180-30 270-8 120 20 180 8v82Z" />
+    <path class="scene-far" d={ridge(FAR)} />
+    <path class="scene-snow" d={snow} />
+    <path class="scene-near" d={ridge(NEAR)} />
+    <path class="scene-pole" d={poles} />
     <path class="scene-rope" d={ropes} />
-    <path class="scene-pole" d="M70 112v128M430 118v122M850 112v128" />
-    {
-      flags.map((f) => (
-        <rect x={f.x} y={f.y} width="15" height="19" fill={f.fill} transform={`rotate(${f.angle} ${f.x} ${f.y})`} />
-      ))
-    }
+    <g class="scene-flags">
+      {
+        flags.map((f) => (
+          <g transform={`translate(${f.x} ${f.y}) rotate(${f.angle})`}>
+            <rect width="15" height="19" fill={f.fill} style={`animation-delay:${f.delay}`} />
+          </g>
+        ))
+      }
+    </g>
+    <path class="scene-hills" d="M0 240V196C300 170 520 210 820 188S1300 168 1600 190 2100 208 2400 184V240Z" />
   </svg>
+  <div class="foot-base">
+    <p>Drawn to Schedule 1 of the Constitution of Nepal. MIT license.</p>
+    <a href="#main">Back to top</a>
+  </div>
 </footer>
