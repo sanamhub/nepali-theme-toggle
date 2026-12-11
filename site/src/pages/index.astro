@@ -5,15 +5,18 @@ import { renderToggle } from "nepali-theme-toggle";
 import Footer from "../components/Footer.astro";
 import Glyph from "../components/Glyph.astro";
 import Header from "../components/Header.astro";
+import Icon from "../components/Icon.astro";
 import Base from "../layouts/Base.astro";
 import {
   AGENT_PROMPT,
   DEFAULT_CHOICE,
   FAQ,
   FEATURES,
+  FRAMEWORK_PAGES,
   FRAMEWORKS,
   FUN_INFO,
   NPM,
+  PACKAGE_MANAGERS,
   REGISTRY_ITEM,
   REPO,
   SKILL,
@@ -77,16 +80,33 @@ const first = snippet("html", DEFAULT_CHOICE);
           The sun for light, the moon for dark, drawn to the construction in Nepal's constitution. One web component
           for any framework, with React bindings, a shadcn/ui item, and no flash of the wrong theme on load.
         </p>
-        <div class="get">
-          <div class="cmd">
-            <code>npm i nepali-theme-toggle</code>
-            <button class="copy" type="button" data-copy="npm i nepali-theme-toggle">Copy</button>
+        <div class="cta">
+          <a class="button" href="#playground">Open the playground</a>
+          <a class="button button-quiet" href={REPO}><Icon name="github" />GitHub</a>
+          <a class="button button-quiet" href={NPM}><Icon name="npm" />npm</a>
+        </div>
+        <div class="hero-install" data-pm>
+          <div class="pm" role="group" aria-label="Package manager">
+            {
+              PACKAGE_MANAGERS.map((pm, i) => (
+                <button type="button" data-pm-pick={pm.id} aria-pressed={i === 0 ? "true" : "false"}>
+                  {pm.id}
+                </button>
+              ))
+            }
           </div>
-          <a class="button" href="#agents">Set it up with your AI agent</a>
+          <div class="cmd">
+            <code data-pm-cmd>{PACKAGE_MANAGERS[0].add} nepali-theme-toggle</code>
+            <button class="copy" type="button" data-copy-from="[data-pm-cmd]">Copy</button>
+          </div>
         </div>
         <p class="meta">
-          Version {VERSION}, MIT. 6 KB gzipped, no dependencies. <a href={NPM}>npm</a>, <a href={REPO}>source</a>.
+          Version {VERSION}, MIT, 6 KB gzipped, no dependencies. Or <a href="#agents">hand it to your AI agent</a>.
         </p>
+        <nav class="works" aria-label="Setup guides">
+          <span>Setup guides</span>
+          {FRAMEWORK_PAGES.map((page) => <a href={`/${page.slug}/`}>{page.short}</a>)}
+        </nav>
       </div>
     </section>
 

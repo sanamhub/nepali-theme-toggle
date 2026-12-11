@@ -1,30 +1,110 @@
 ---
-// The site header: the name, the main links and a toggle. On the home page the links are anchors;
-// elsewhere they lead back to the home page's sections.
+// The site header, fixed to the top while the page scrolls: the name, the sections, the setup
+// guides in a menu, the version and the project's homes, and a toggle. On the home page the section
+// links are anchors; elsewhere they lead back to the home page. On a phone the links fold into one
+// menu and the icons stay.
 import { renderToggle } from "nepali-theme-toggle";
-import { DEFAULT_CHOICE, REPO } from "../data/content";
+import { DEFAULT_CHOICE, FRAMEWORK_PAGES, NPM, RELEASES, REPO, VERSION } from "../data/content";
 import { NE } from "../data/nepali";
 import Glyph from "./Glyph.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   home?: boolean;
   transition?: string;
+  /** The guide this page is, marked as the current page in the guides menu. */
+  current?: string;
 }
-const { home = false, transition = DEFAULT_CHOICE.transition } = Astro.props;
+const { home = false, transition = DEFAULT_CHOICE.transition, current } = Astro.props;
 const base = home ? "" : "/";
+const sections = [
+  ["variants", "Shapes"],
+  ["playground", "Playground"],
+  ["api", "API"],
+  ["agents", "AI agents"],
+] as const;
 ---
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="top">
-  <a class="brand" href="/" aria-label="Nepali Theme Toggle, home">
-    <Glyph name="flag" class="brand-flag" />
-    <span class="brand-name">nepali-theme-toggle</span>
-    <span class="brand-ne" lang="ne">{NE.name}</span>
-  </a>
-  <nav aria-label="Site">
-    <a href={`${base}#playground`}>Playground</a>
-    <a href={`${base}#api`}>API</a>
-    <a href={REPO}>GitHub</a>
-    <Fragment set:html={renderToggle({ transition, label: "Dark theme", attributes: { class: "top-toggle" } })} />
-  </nav>
+  <div class="top-in">
+    <a class="brand" href="/" aria-label="Nepali Theme Toggle, home">
+      <Glyph name="flag" class="brand-flag" />
+      <span class="brand-name">nepali-theme-toggle</span>
+      <span class="brand-ne" lang="ne">{NE.name}</span>
+    </a>
+
+    <nav class="top-links" aria-label="Site">
+      <a href={`${base}#${sections[0][0]}`}>{sections[0][1]}</a>
+      <a href={`${base}#${sections[1][0]}`}>{sections[1][1]}</a>
+      <details class="drop" data-drop>
+        <summary>Guides <Icon name="chevron" class="drop-chevron" /></summary>
+        <ul class="drop-panel">
+          {
+            FRAMEWORK_PAGES.map((page) => (
+              <li>
+                <a href={`/${page.slug}/`} aria-current={page.slug === current ? "page" : undefined}>
+                  {page.short}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </details>
+      <a href={`${base}#${sections[2][0]}`}>{sections[2][1]}</a>
+      <a href={`${base}#${sections[3][0]}`}>{sections[3][1]}</a>
+    </nav>
+
+    <div class="top-tools">
+      <a class="version" href={RELEASES} aria-label={`Version ${VERSION}, release notes`}>v{VERSION}</a>
+      <a class="icon-link home-link" href={REPO} aria-label="Source on GitHub" title="GitHub"><Icon name="github" /></a>
+      <a class="icon-link home-link" href={NPM} aria-label="Package on npm" title="npm"><Icon name="npm" /></a>
+      <details class="drop top-menu" data-drop>
+        <summary class="icon-link" aria-label="Menu"><Icon name="menu" /></summary>
+        <div class="drop-panel menu-panel">
+          <nav aria-label="Sections">
+            {sections.map(([id, name]) => <a href={`${base}#${id}`}>{name}</a>)}
+            <a class="menu-home" href={REPO}>GitHub</a>
+            <a class="menu-home" href={NPM}>npm</a>
+          </nav>
+          <nav aria-label="Setup guides">
+            {
+              FRAMEWORK_PAGES.map((page) => (
+                <a href={`/${page.slug}/`} aria-current={page.slug === current ? "page" : undefined}>
+                  {page.short}
+                </a>
+              ))
+            }
+          </nav>
+        </div>
+      </details>
+      <span class="top-rule" aria-hidden="true"></span>
+      <Fragment set:html={renderToggle({ transition, label: "Dark theme", attributes: { class: "top-toggle" } })} />
+    </div>
+  </div>
 </header>
+
+<script>
+  // The menus are <details>, so they open without script; this closes them on Escape, on a click
+  // outside, on following a link inside, and when another one opens.
+  const drops = [...document.querySelectorAll<HTMLDetailsElement>("[data-drop]")];
+  const closeAll = (except?: HTMLDetailsElement) => {
+    for (const drop of drops) if (drop !== except) drop.open = false;
+  };
+  for (const drop of drops) {
+    drop.addEventListener("toggle", () => drop.open && closeAll(drop));
+    drop.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) drop.open = false;
+    });
+  }
+  document.addEventListener("click", (event) => {
+    if (!(event.target as Element).closest("[data-drop]")) closeAll();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    const open = drops.find((drop) => drop.open);
+    if (!open) return;
+    open.open = false;
+    open.querySelector("summary")?.focus();
+  });
+</script>

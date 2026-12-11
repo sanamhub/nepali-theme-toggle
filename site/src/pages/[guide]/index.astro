@@ -18,7 +18,7 @@ const others = FRAMEWORK_PAGES.filter((other) => other.id !== page.id);
 ---
 
 <Base title={page.title} description={page.description} graph={guideGraph(page)} markdown={`/${page.slug}.md`}>
-  <Header />
+  <Header current={page.slug} />
   <main id="main" class="guide">
     <nav class="crumbs" aria-label="Breadcrumb">
       <a href="/">Nepali Theme Toggle</a>
