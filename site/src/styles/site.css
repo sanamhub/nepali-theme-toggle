@@ -230,6 +230,7 @@ pre {
 }
 .top-in {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
   gap: 1rem;
   max-width: var(--wide);
@@ -272,7 +273,6 @@ pre {
   display: flex;
   align-items: center;
   gap: 0.25rem;
-  margin-left: auto;
 }
 .icon {
   width: 1.1em;
