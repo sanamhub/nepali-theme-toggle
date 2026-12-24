@@ -1,22 +1,38 @@
 version: 2
 updates:
+  # The cooldown gives a bad release two weeks to be pulled before a pull request opens. Minor and
+  # patch updates arrive as one pull request per ecosystem; a major gets its own.
   - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
     groups:
-      dependencies:
-        patterns: ["*"]
+      minor-and-patch:
+        update-types: [minor, patch]
     ignore:
-      # astro check does not support TypeScript 7, so the site stays on 6 until Astro's checker
-      # does. The package is already on 7; its minor and patch releases still come through.
+      # Bumped by hand. The package is on TypeScript 7 and the site stays on 6, because astro check
+      # does not support 7. Dependabot updates both workspaces to one version and breaks the site.
       - dependency-name: typescript
-        update-types: ["version-update:semver-major"]
   - package-ecosystem: pub
     directory: /packages/nepali_theme_toggle_flutter
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 14
+    groups:
+      # init and analyze must move together, or CodeQL fails on the version mismatch.
+      codeql:
+        patterns: ["github/codeql-action*"]
+      minor-and-patch:
+        update-types: [minor, patch]
